@@ -1,4 +1,4 @@
-# Permis B Belgique
+# Permis Go
 
 Site gratuit et statique pour préparer l'examen théorique du permis B (Flandre, en français). Sans compte, sans serveur, utilisable hors connexion.
 

@@ -6,7 +6,7 @@ const page=(titre,html)=>{ main.innerHTML=`<h1 tabindex="-1">${titre}</h1>${html
 
 function accueil(){
   const g=P.stats.global(), nb=P.data.questions.filter(q=>q.type==='situation').length, np=P.data.panneaux.length;
-  page('Permis B Belgique',`<section class="hero"><p class="accroche">Votre théorie,<br><em>en toute confiance.</em></p><p class="sous">Gratuit, sans compte, même hors connexion.</p>
+  page('Permis Go',`<section class="hero"><p class="accroche">Votre théorie,<br><em>en toute confiance.</em></p><p class="sous">Gratuit, sans compte, même hors connexion.</p>
   <svg class="route" viewBox="0 0 320 90" aria-hidden="true"><path d="M0 90L130 8h60l130 82z" fill="#26344f"/><path d="M160 12v10M160 32v16M160 60v30" stroke="#fff" stroke-width="4"/><circle cx="62" cy="30" r="16" fill="#fff" stroke="#e11d2e" stroke-width="6"/><path d="M62 46v30M260 40v36" stroke="#8fa3c4" stroke-width="4"/><path d="M260 8l22 36h-44z" fill="#fff" stroke="#e11d2e" stroke-width="5" stroke-linejoin="round"/></svg>
   <a class="bouton principal grand" href="#/apprendre">Commencer à apprendre</a></section>
   <div class="tuiles">${[['examens','examen','Examen blanc','50 questions, 41 pour réussir'],['panneaux','panneau',np+' panneaux','Catalogue illustré'],['questions','liste',P.data.questions.length+' questions',nb+' situations et '+np+' sur les panneaux'],['accessibilite','acces','Accessibilité','Voix, grand texte, dyslexie']].map(([h,i,t,d])=>`<a href="#/${h}">${P.icone(i)}<b>${t}</b><span>${d}</span></a>`).join('')}</div>
@@ -141,10 +141,11 @@ function parametres(){
   <label>Vitesse de lecture : <output id="v">${p.vitesse}×</output><input type="range" data-p="vitesse" min="0.6" max="1.6" step="0.1" value="${p.vitesse}"></label>
   ${sel('voixNom','Voix française',[['','Automatique'],...P.voix.liste().map(v=>[v.name,v.name+' ('+v.lang+')'])])}
   <button type="button" id="essai">Tester la voix</button>
+  <p class="note" id="diagnostic" role="status">${E(P.voix.dispo?P.voix.etat():'Lecture vocale indisponible dans ce navigateur.')}</p>
   ${chk('raccourcis','Raccourcis clavier à une touche')}${chk('sansChrono','Examen sans chronomètre (entraînement adapté, non officiel)')}</form>`);
   brancherModes(parametres);
   main.querySelectorAll('[data-p]').forEach(el=>el.oninput=()=>{ const k=el.dataset.p; p[k]=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value; P.savePrefs(); P.a11y.appliquer(); if(k==='taille') document.getElementById('t').textContent=p.taille+' %'; if(k==='vitesse') document.getElementById('v').textContent=p.vitesse+'×'; if(k==='voix'&&!p.voix) P.voix.stop(); });
-  document.getElementById('essai').onclick=()=>P.voix.lire('Bonjour. Ceci est la voix de Permis B Belgique.');
+  document.getElementById('essai').onclick=()=>P.voix.lire('Bonjour. Ceci est la voix de Permis Go.');
 }
 
 P.router=function(){
@@ -154,7 +155,7 @@ P.router=function(){
   if(r==='serie') demarrerSerie(a,b); else { if(r==='panneau') fiche(a); else (vues[r]||accueil)(); focus(); }
   document.querySelectorAll('nav.menu a').forEach(x=>{ const on=x.getAttribute('href')==='#/'+(r==='panneau'?'panneaux':r==='serie'?'apprendre':r||'accueil'); on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'); });
   document.getElementById('menu').classList.remove('ouvert'); document.getElementById('burger').setAttribute('aria-expanded','false');
-  document.title=(main.querySelector('h1')?.textContent||'Accueil')+' · Permis B Belgique';
+  document.title=(main.querySelector('h1')?.textContent||'Accueil')+' · Permis Go';
 };
 
 document.addEventListener('click',ev=>{
