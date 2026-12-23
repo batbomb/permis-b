@@ -22,9 +22,9 @@ try:
     bad=g.evaluate("""async()=>{const f=[...P.data.panneaux.map(x=>x.image),...Object.values(P.data.illustrations).map(x=>x.src)];const r=[];for(const s of f){const i=new Image();i.src=s;try{await i.decode()}catch(e){r.push(s)}}return r}""")
     t('toutes les images se chargent',not bad)
     # apprentissage, favori, sauvegarde
-    go('serie/cat/1'); g.click('#fav'); g.click('.rep >> nth=0'); t('correction affichée',g.is_visible('.explication')); g.click('#suivant'); t('question suivante','Question 2' in g.inner_text('main'))
+    go('serie/cat/1'); t('suivant caché avant réponse',not g.is_visible('#suivant')); g.click('#fav'); g.click('.rep >> nth=0'); t('correction affichée',g.is_visible('.explication')); g.click('#suivant'); t('question suivante','2 / ' in g.inner_text('.pastille'))
     g.reload(); g.wait_for_selector('main h1'); s=g.evaluate('P.stats.get()'); t('statistiques sauvegardées',len(s['q'])==1 and len(s['favoris'])==1)
-    go('serie/cat/2'); g.keyboard.press('1'); t('raccourci 1',g.is_visible('.explication')); g.keyboard.press('n'); t('raccourci n','Question 2' in g.inner_text('main'))
+    go('serie/cat/2'); g.keyboard.press('1'); t('raccourci 1',g.is_visible('.explication')); g.keyboard.press('n'); t('raccourci n','2 / ' in g.inner_text('.pastille'))
     g.click('[data-v=lire]'); g.wait_for_timeout(600); t('lecture vocale appelée',g.evaluate('__dit.length>0')); t('toutes les phrases lues',g.evaluate('__dit.length>=4')); g.click('[data-v=lire]'); g.click('[data-v=pause]'); n0=g.evaluate('__dit.length'); g.wait_for_timeout(300); t('pause',g.evaluate('__dit.length')==n0); g.click('[data-v=reprendre]'); g.wait_for_timeout(600); t('reprise',g.evaluate('__dit.length')>n0)
     go('questions'); g.fill('#rech','autoroute'); t('recherche','question(s)' in g.inner_text('#compte'))
     go('panneaux'); g.fill('#rech','stop'); t('recherche panneau',g.locator('.panneaux a').count()>=1)

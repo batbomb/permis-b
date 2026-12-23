@@ -6,9 +6,10 @@ const page=(titre,html)=>{ main.innerHTML=`<h1 tabindex="-1">${titre}</h1>${html
 
 function accueil(){
   const g=P.stats.global(), nb=P.data.questions.filter(q=>q.type==='situation').length, np=P.data.panneaux.length;
-  page('Permis B Belgique',`<section class="hero"><p class="accroche">Préparez l'examen théorique, gratuitement et sans compte.</p>
+  page('Permis B Belgique',`<section class="hero"><p class="accroche">Votre théorie,<br><em>en toute confiance.</em></p><p class="sous">Gratuit, sans compte, même hors connexion.</p>
+  <svg class="route" viewBox="0 0 320 90" aria-hidden="true"><path d="M0 90L130 8h60l130 82z" fill="#26344f"/><path d="M160 12v10M160 32v16M160 60v30" stroke="#fff" stroke-width="4"/><circle cx="62" cy="30" r="16" fill="#fff" stroke="#e11d2e" stroke-width="6"/><path d="M62 46v30M260 40v36" stroke="#8fa3c4" stroke-width="4"/><path d="M260 8l22 36h-44z" fill="#fff" stroke="#e11d2e" stroke-width="5" stroke-linejoin="round"/></svg>
   <a class="bouton principal grand" href="#/apprendre">Commencer à apprendre</a></section>
-  <div class="tuiles"><a href="#/examens"><b>Examen blanc</b><span>50 questions, 41 pour réussir</span></a><a href="#/panneaux"><b>${np} panneaux</b><span>Catalogue illustré</span></a><a href="#/questions"><b>${P.data.questions.length} questions</b><span>${nb} situations et ${np} sur les panneaux</span></a><a href="#/accessibilite"><b>Accessibilité</b><span>Voix, grand texte, dyslexie</span></a></div>
+  <div class="tuiles">${[['examens','examen','Examen blanc','50 questions, 41 pour réussir'],['panneaux','panneau',np+' panneaux','Catalogue illustré'],['questions','liste',P.data.questions.length+' questions',nb+' situations et '+np+' sur les panneaux'],['accessibilite','acces','Accessibilité','Voix, grand texte, dyslexie']].map(([h,i,t,d])=>`<a href="#/${h}">${P.icone(i)}<b>${t}</b><span>${d}</span></a>`).join('')}</div>
   ${g.reponses?`<p>Vous avez répondu ${g.reponses} fois, avec ${g.pct} % de bonnes réponses. <a href="#/resultats">Voir ma progression</a></p>`:''}
   <p class="note">Questions d'entraînement originales : ce ne sont pas des questions officielles d'examen. Ce site n'est lié à aucune autorité ni à aucun centre d'examen.</p>`);
 }
@@ -37,10 +38,11 @@ function question(){
   if(!s.qs.length){ page(s.titre,'<p>Aucune question ici pour le moment.</p><a class="bouton" href="#/apprendre">Retour</a>'); return focus(); }
   if(s.i>=s.qs.length){ const t=`Série terminée : ${s.ok} bonne(s) réponse(s) sur ${s.qs.length}.`; page(s.titre,`<p class="score">${s.ok} / ${s.qs.length}</p><p>${t}</p><div class="actions"><button class="principal" id="re">Recommencer la série</button><a class="bouton" href="#/apprendre">Autre catégorie</a></div>`); document.getElementById('re').onclick=()=>demarrerSerie(s.type,s.arg); P.a11y.annoncer(t); return focus(); }
   const q=s.qs[s.i], ordre=P.ordre(q), fav=P.stats.estFavori(q.id);
-  main.innerHTML=`<h1 tabindex="-1">${E(s.titre)}</h1><p>Question ${s.i+1} sur ${s.qs.length}</p><progress max="${s.qs.length}" value="${s.i}" aria-label="Progression de la série"></progress>
+  main.innerHTML=`<div class="entete"><h1 tabindex="-1">${E(s.titre)}</h1><p class="pastille">${s.i+1} / ${s.qs.length}<span class="sr"> questions</span></p></div><progress max="${s.qs.length}" value="${s.i}" aria-label="Progression de la série"></progress>
   <article class="carte">${P.media(q)}<h2>${E(q.enonce)}</h2><div class="reponses" role="group" aria-label="Réponses">${ordre.map((r,i)=>`<button class="rep" data-r="${r}"><b>${i+1}</b> ${E(q.reponses[r])}</button>`).join('')}</div>
   <div id="retour"></div>
-  <div class="actions"><button id="fav" aria-pressed="${fav}">${fav?'★ En favori':'☆ Ajouter aux favoris'}</button><button id="melanger">Mélanger</button><button id="suivant" class="principal" hidden>Question suivante</button></div>${P.barreVoix()}</article>`;
+  <button id="suivant" class="principal grand" hidden>Question suivante</button>
+  <div class="outils"><button id="fav" aria-pressed="${fav}">${P.icone('etoile')}<span>${fav?'En favori':'Favori'}</span></button><button id="melanger">${P.icone('melanger')}<span>Mélanger</span></button></div>${P.barreVoix()}</article>`;
   P.texteCourant=P.texteQuestion(q,ordre);
   main.querySelectorAll('.rep').forEach(b=>b.onclick=()=>{
     if(b.getAttribute('aria-disabled')) return;
@@ -53,7 +55,7 @@ function question(){
     const n=document.getElementById('suivant'); n.hidden=false; n.focus({preventScroll:true}); n.scrollIntoView({block:'nearest'});
   });
   document.getElementById('suivant').onclick=()=>{ P.voix.stop(); s.i++; question(); };
-  document.getElementById('fav').onclick=ev=>{ const on=P.stats.favori(q.id); ev.target.setAttribute('aria-pressed',on); ev.target.textContent=on?'★ En favori':'☆ Ajouter aux favoris'; };
+  document.getElementById('fav').onclick=ev=>{ const on=P.stats.favori(q.id); const b=ev.currentTarget; b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=on?'En favori':'Favori'; };
   document.getElementById('melanger').onclick=()=>{ s.qs=s.qs.slice(0,s.i).concat(P.melanger(s.qs.slice(s.i))); question(); };
   focus(); if(P.prefs.auto) P.voix.lire(P.texteCourant);
 }
