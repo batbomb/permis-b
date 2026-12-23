@@ -1,0 +1,67 @@
+"""Test de bout en bout : sert le site sous un sous-dossier (comme GitHub Pages) et le parcourt."""
+import pathlib,subprocess,time,shutil,tempfile,json
+from playwright.sync_api import sync_playwright
+R=pathlib.Path(__file__).resolve().parent.parent
+d=pathlib.Path(tempfile.mkdtemp()); shutil.copytree(R,d/'permis-b',ignore=shutil.ignore_patterns('.git'))
+srv=subprocess.Popen(['python3','-m','http.server','8765','-d',str(d)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
+U='http://localhost:8765/permis-b/'; ok=[];ko=[]
+def t(nom,c): (ok if c else ko).append(nom)
+try:
+ with sync_playwright() as p:
+    b=p.chromium.launch(); c=b.new_context(viewport={'width':390,'height':844})
+    c.add_init_script("""window.__dit=[];const s={speaking:false,paused:false,getVoices:()=>[{name:'Test',lang:'fr-BE'}],speak(u){__dit.push(u.text);setTimeout(()=>u.onend&&u.onend(),20)},cancel(){},pause(){this.paused=true},resume(){this.paused=false}};Object.defineProperty(window,'speechSynthesis',{value:s});window.SpeechSynthesisUtterance=function(t){this.text=t};""")
+    g=c.new_page(); errs=[]; g.on('pageerror',lambda e:errs.append(str(e))); g.on('console',lambda m:errs.append(m.text) if m.type=='error' else None); g.on('dialog',lambda x:x.accept())
+    def go(h):
+        same=g.url==U+'#/'+h; g.goto(U+'#/'+h); g.wait_for_selector('main h1')
+        if same: g.evaluate('P.router()')
+        g.wait_for_timeout(100)
+    def large(nom): t('pas de débordement horizontal '+nom, g.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+    for h in ['accueil','apprendre','questions','panneaux','panneau/B5','examens','resultats','favoris','accessibilite','parametres','serie/cat/13','serie/tout','serie/progressif','serie/erreurs']:
+        go(h); large(h)
+    # toutes les images et les données
+    bad=g.evaluate("""async()=>{const f=[...P.data.panneaux.map(x=>x.image),...Object.values(P.data.illustrations).map(x=>x.src)];const r=[];for(const s of f){const i=new Image();i.src=s;try{await i.decode()}catch(e){r.push(s)}}return r}""")
+    t('toutes les images se chargent',not bad)
+    # apprentissage, favori, sauvegarde
+    go('serie/cat/1'); g.click('#fav'); g.click('.rep >> nth=0'); t('correction affichée',g.is_visible('.explication')); g.click('#suivant'); t('question suivante','Question 2' in g.inner_text('main'))
+    g.reload(); g.wait_for_selector('main h1'); s=g.evaluate('P.stats.get()'); t('statistiques sauvegardées',len(s['q'])==1 and len(s['favoris'])==1)
+    go('serie/cat/2'); g.keyboard.press('1'); t('raccourci 1',g.is_visible('.explication')); g.keyboard.press('n'); t('raccourci n','Question 2' in g.inner_text('main'))
+    g.click('[data-v=lire]'); t('lecture vocale appelée',g.evaluate('__dit.length>0'))
+    go('questions'); g.fill('#rech','autoroute'); t('recherche','question(s)' in g.inner_text('#compte'))
+    go('panneaux'); g.fill('#rech','stop'); t('recherche panneau',g.locator('.panneaux a').count()>=1)
+    go('panneau/C43'); g.click('.zoom'); t('image agrandie',g.is_visible('#loupe')); g.keyboard.press('Escape')
+    # barème
+    n=g.evaluate("""()=>{const q=Array.from({length:50},(_,i)=>({correcte:0,grave:i<5}));const f=i=>P.examen.noter(q,q.map((_,k)=>i.includes(k)?1:0));return [f([]).score,f([0]).score,f([0,10,11,12,13]).reussi,f([0,10,11,12,13,14]).reussi,f([0,1]).reussi,P.examen.noter(q,[]).score,f([10,11,12,13,14,15,16,17,18]).score]}""")
+    t('barème',n==[50,45,True,False,False,0,41])
+    comp=g.evaluate("""()=>{const a=P.examen.composer(),b=P.examen.composer();return [a.length,new Set(a.map(q=>q.id)).size,a.filter(q=>q.type==='panneau').length,a.map(q=>q.id).join()!==b.map(q=>q.id).join()]}""")
+    t('composition et tirage différent',comp==[50,50,10,True])
+    # examen complet : réponses correctes
+    go('examens'); g.click('#go')
+    for i in range(50):
+        r=g.evaluate('P.examen.e.qs[P.examen.e.i].correcte'); g.click(f'.rep[data-r="{r}"]')
+        if i==0: t('pas de correction pendant l\'examen',g.locator('.explication').count()==0)
+        g.click('#valider')
+    t('examen sans faute = 50','50 / 50' in g.inner_text('main'))
+    # chronomètre
+    go('examens'); g.click('#go'); g.click('#pret'); g.wait_for_timeout(1200); t('chrono décompte',any(x in g.inner_text('#chrono') for x in ['14 s','13 s']))
+    g.wait_for_timeout(14500); t('passage automatique après 15 s','Question 2 sur 50' in g.inner_text('main'))
+    go('accueil'); t('examen arrêté en quittant',g.evaluate('P.examen.e===null'))
+    # modes, taille, thème
+    for m in ['aveugle','malvoyant','dyslexie','simplifie','standard']:
+        go('accessibilite'); g.click(f'[data-mode={m}]'); t('mode '+m,g.evaluate('document.documentElement.dataset.mode')==m); go('serie/cat/11'); large(m)
+    go('parametres'); g.fill('input[data-p=taille]','200'); g.select_option('select[data-p=theme]','sombre')
+    for h in ['accueil','serie/cat/13','panneaux','parametres','accessibilite','resultats']: go(h); large('200% '+h)
+    g.reload(); g.wait_for_selector('main h1'); t('préférences sauvegardées',g.evaluate('P.prefs.taille==200&&P.prefs.theme=="sombre"'))
+    # liens internes
+    go('accueil'); g.keyboard.press('Tab'); t('navigation clavier',g.evaluate('document.activeElement!==document.body'))
+    # hors connexion
+    g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
+    c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)
+    t('hors connexion',g.locator('.panneaux a').count()>200)
+    t('image hors connexion',g.evaluate("async()=>{const i=new Image();i.src='assets/signs/F99c.svg';try{await i.decode();return true}catch(e){return false}}"))
+    t('aucune erreur JavaScript',not errs); 
+    if errs: print(errs[:5])
+    # captures
+    b.close()
+finally: srv.terminate(); shutil.rmtree(d)
+print(len(ok),'réussis'); print('ÉCHECS :',ko)
+raise SystemExit(bool(ko))

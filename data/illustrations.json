@@ -1,0 +1,152 @@
+{
+ "priorite_droite": {
+  "titre": "Priorité de droite",
+  "desc": "Vue de dessus d'un carrefour sans signalisation. Votre voiture bleue arrive par le bas. Une voiture rouge arrive par la droite.",
+  "src": "assets/illustrations/priorite_droite.svg"
+ },
+ "rond_point": {
+  "titre": "Rond-point",
+  "desc": "Rond-point vu de dessus, à quatre branches. Des signaux cédez-le-passage sont placés aux entrées. Une voiture rouge circule dans l'anneau, votre voiture bleue attend à l'entrée du bas.",
+  "src": "assets/illustrations/rond_point.svg"
+ },
+ "tourne_gauche": {
+  "titre": "Tourner à gauche",
+  "desc": "Carrefour vu de dessus. Votre voiture bleue, en bas, tourne à gauche. Une voiture rouge arrive en face et va tout droit.",
+  "src": "assets/illustrations/tourne_gauche.svg"
+ },
+ "cycliste_droite": {
+  "titre": "Virage à droite et cycliste",
+  "desc": "Votre voiture bleue se prépare à tourner à droite. Un cycliste roule à votre droite sur une piste cyclable rouge et continue tout droit.",
+  "src": "assets/illustrations/cycliste_droite.svg"
+ },
+ "passage_pieton": {
+  "titre": "Passage pour piétons",
+  "desc": "Route à deux bandes avec un passage pour piétons. Un piéton est au bord du passage. Votre voiture bleue approche par la gauche.",
+  "src": "assets/illustrations/passage_pieton.svg"
+ },
+ "depassement": {
+  "titre": "Dépassement",
+  "desc": "Route à double sens. Votre voiture bleue dépasse une voiture orange par la gauche. Une voiture rouge arrive au loin en face.",
+  "src": "assets/illustrations/depassement.svg"
+ },
+ "depassement_velo": {
+  "titre": "Dépasser un cycliste",
+  "desc": "Un cycliste roule à droite de la route. Votre voiture bleue le dépasse en s'écartant ; une double flèche indique la distance latérale.",
+  "src": "assets/illustrations/depassement_velo.svg"
+ },
+ "croisement": {
+  "titre": "Croisement avec obstacle",
+  "desc": "Un véhicule en panne encombre votre bande. Une voiture rouge arrive en face.",
+  "src": "assets/illustrations/croisement.svg"
+ },
+ "ligne_continue": {
+  "titre": "Ligne blanche continue",
+  "desc": "Route à double sens séparée par une ligne blanche continue. Votre voiture bleue suit un camion lent.",
+  "src": "assets/illustrations/ligne_continue.svg"
+ },
+ "feu": {
+  "titre": "Feu tricolore",
+  "desc": "Un feu tricolore au bord d'un carrefour. La couleur exacte est précisée dans la question.",
+  "src": "assets/illustrations/feu.svg"
+ },
+ "feu_rouge": {
+  "titre": "Feu rouge",
+  "desc": "Un feu tricolore allumé au rouge au bord d'un carrefour. Votre voiture approche.",
+  "src": "assets/illustrations/feu_rouge.svg"
+ },
+ "autoroute": {
+  "titre": "Autoroute",
+  "desc": "Autoroute à trois bandes dans le même sens avec, à droite de la ligne pleine, une bande d'arrêt d'urgence.",
+  "src": "assets/illustrations/autoroute.svg"
+ },
+ "tirette": {
+  "titre": "Tirette",
+  "desc": "Deux files lentes. La file de droite se termine à cause d'un chantier ; les véhicules s'intercalent un par un au rétrécissement.",
+  "src": "assets/illustrations/tirette.svg"
+ },
+ "stationnement_passage": {
+  "titre": "Stationnement près d'un passage",
+  "desc": "Une voiture est à l'arrêt juste avant un passage pour piétons ; une flèche indique la distance entre les deux.",
+  "src": "assets/illustrations/stationnement_passage.svg"
+ },
+ "arret_bus": {
+  "titre": "Arrêt de bus",
+  "desc": "Un panneau d'arrêt de bus au bord de la route, un bus jaune, et une voiture qui cherche à se garer à proximité.",
+  "src": "assets/illustrations/arret_bus.svg"
+ },
+ "disque": {
+  "titre": "Disque de stationnement",
+  "desc": "Un disque de stationnement bleu avec une flèche sur l'heure d'arrivée.",
+  "src": "assets/illustrations/disque.svg"
+ },
+ "distance": {
+  "titre": "Distance de sécurité",
+  "desc": "Deux voitures se suivent. Une flèche montre l'espace entre elles.",
+  "src": "assets/illustrations/distance.svg"
+ },
+ "meteo": {
+  "titre": "Mauvais temps",
+  "desc": "Route sous la pluie et le brouillard. Deux voitures se suivent.",
+  "src": "assets/illustrations/meteo.svg"
+ },
+ "prioritaire": {
+  "titre": "Véhicule prioritaire",
+  "desc": "Une ambulance avec gyrophare bleu arrive derrière votre voiture.",
+  "src": "assets/illustrations/prioritaire.svg"
+ },
+ "rue_cyclable": {
+  "titre": "Rue cyclable",
+  "desc": "Rue au revêtement rouge avec deux cyclistes au milieu et votre voiture derrière eux.",
+  "src": "assets/illustrations/rue_cyclable.svg"
+ },
+ "passage_niveau": {
+  "titre": "Passage à niveau",
+  "desc": "Une voie ferrée traverse la route, avec des barrières rayées et des feux rouges. Votre voiture s'approche.",
+  "src": "assets/illustrations/passage_niveau.svg"
+ },
+ "alcool": {
+  "titre": "Alcool et conduite",
+  "desc": "Un verre et une clé de voiture, symbole du choix entre boire et conduire.",
+  "src": "assets/illustrations/alcool.svg"
+ },
+ "telephone": {
+  "titre": "Téléphone au volant",
+  "desc": "Un volant et un téléphone tenu à côté.",
+  "src": "assets/illustrations/telephone.svg"
+ },
+ "fatigue": {
+  "titre": "Fatigue",
+  "desc": "Un croissant de lune et des lettres Z évoquent la somnolence.",
+  "src": "assets/illustrations/fatigue.svg"
+ },
+ "ceinture": {
+  "titre": "Ceinture de sécurité",
+  "desc": "Une personne assise, ceinture passant de l'épaule à la hanche.",
+  "src": "assets/illustrations/ceinture.svg"
+ },
+ "triangle": {
+  "titre": "Panne et triangle",
+  "desc": "Une voiture en panne sur le bord de la route et un triangle rouge placé à distance derrière elle.",
+  "src": "assets/illustrations/triangle.svg"
+ },
+ "accident": {
+  "titre": "Accident",
+  "desc": "Deux voitures accidentées sur la route et une personne en gilet fluorescent.",
+  "src": "assets/illustrations/accident.svg"
+ },
+ "tunnel": {
+  "titre": "Tunnel",
+  "desc": "L'entrée d'un tunnel avec une voiture qui s'y engage.",
+  "src": "assets/illustrations/tunnel.svg"
+ },
+ "enfant": {
+  "titre": "Enfant en voiture",
+  "desc": "Un enfant assis dans un siège adapté avec harnais.",
+  "src": "assets/illustrations/enfant.svg"
+ },
+ "angle_mort": {
+  "titre": "Angle mort",
+  "desc": "Un camion tourne à droite. Une zone colorée à côté de lui montre ce que le chauffeur ne voit pas ; un cycliste s'y trouve.",
+  "src": "assets/illustrations/angle_mort.svg"
+ }
+}

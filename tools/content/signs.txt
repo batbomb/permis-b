@@ -1,0 +1,226 @@
+## danger|Danger|A|Ralentissez, observez et adaptez votre conduite au danger annoncé. Hors agglomération, le danger se trouve en principe à environ 150 m.|Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.|art. 66 du Code de la route ; AR du 11/10/1976
+A1a|Virage dangereux à gauche|Un virage dangereux vers la gauche approche.|Sur une route de campagne, vous freinez avant d'entrer dans la courbe.
+A1b|Virage dangereux à droite|Un virage dangereux vers la droite approche.|Vous réduisez votre vitesse avant un virage masqué par des arbres.
+A1c|Double virage, premier à gauche|Succession de virages dont le premier tourne à gauche.|En Ardenne, la route enchaîne une courbe à gauche puis à droite.
+A1d|Double virage, premier à droite|Succession de virages dont le premier tourne à droite.|Vous restez à droite et ne coupez aucune des courbes.
+A3|Descente dangereuse|Forte descente ; le pourcentage indique la pente.|Vous rétrogradez pour utiliser le frein moteur.
+A5|Montée à forte inclinaison|Forte montée ; le pourcentage indique la pente.|Vous rétrogradez avant que le moteur ne peine.
+A7a|Rétrécissement des deux côtés|La chaussée se rétrécit à gauche et à droite.|Avant un pont étroit, vous ralentissez et observez le trafic en face.
+A7b|Rétrécissement à gauche|La chaussée se rétrécit du côté gauche.|Un îlot réduit la largeur disponible à gauche.
+A7c|Rétrécissement à droite|La chaussée se rétrécit du côté droit.|Vous anticipez un décalage vers la gauche sans gêner.
+A9|Pont mobile|Pont mobile ou tournant : la circulation peut être arrêtée.|Près d'un canal, vous vous préparez à vous arrêter aux feux.
+A11|Quai ou berge|La route débouche sur un quai ou une berge.|Dans une zone portuaire, vous ralentissez fortement.
+A13|Chaussée inégale|Cassis, dos d'âne ou revêtement déformé.|Vous ralentissez pour garder les roues au sol.
+A14|Ralentisseur|Un ou plusieurs dispositifs surélevés sont annoncés.|Près d'une école, vous ralentissez avant le plateau.
+A15|Chaussée glissante|L'adhérence peut être fortement réduite.|Par temps de pluie, vous augmentez la distance et évitez les gestes brusques.
+A17|Projection de gravillons|Des gravillons peuvent être projetés.|Après des travaux, vous ralentissez et laissez plus de distance.
+A19|Chute de pierres|Des pierres peuvent tomber ou encombrer la route.|Le long d'une paroi rocheuse, vous restez attentif et évitez de vous arrêter.
+A21|Passage pour piétons|Annonce d'un passage pour piétons.|Vous surveillez les trottoirs et préparez votre freinage.
+A23|Enfants|Endroit fréquenté par des enfants.|Près d'une plaine de jeux, vous ralentissez : un enfant peut surgir.
+A25|Passage pour cyclistes|Annonce d'une traversée de cyclistes et de cyclomotoristes.|Une piste cyclable traverse la route après une courbe.
+A27|Animaux sauvages|Risque de traversée de gibier.|Au crépuscule en forêt, vous réduisez votre vitesse.
+A29|Bétail|Risque de traversée de bétail.|Près d'une ferme, vous êtes prêt à vous arrêter.
+A31|Travaux|Travaux sur la voie publique.|Vous suivez le marquage temporaire et protégez les ouvriers en ralentissant.
+A33|Feux de signalisation|Des feux tricolores sont annoncés.|Après un sommet de côte, vous anticipez une file au feu.
+A35|Avions à basse altitude|Des avions peuvent surprendre par leur passage.|Près d'un aéroport, vous gardez les yeux sur la route.
+A37|Vent latéral|Risque de fortes rafales de côté.|Sur un viaduc, vous tenez fermement le volant.
+A39|Circulation à double sens|Vous allez croiser des véhicules venant en face.|Après un sens unique, vous serrez à droite.
+A41|Passage à niveau avec barrières|Passage à niveau équipé de barrières.|Vous n'entrez sur les voies que si vous pouvez les dégager entièrement.
+A43|Passage à niveau sans barrières|Passage à niveau sans barrières.|Vous ralentissez, regardez des deux côtés et respectez les feux.
+A45|Passage à niveau à une voie|Croix de Saint-André placée au passage à niveau, voie unique.|Vous vous arrêtez avant la croix si un train approche.|Croire qu'il s'agit d'un simple avertissement placé loin du passage.
+A47|Passage à niveau à plusieurs voies|Double croix de Saint-André : au moins deux voies ferrées.|Après le passage d'un train, vous vérifiez qu'aucun autre n'arrive.|Repartir dès que le premier train est passé.
+A49|Voies de tram|Des rails de tram croisent la route sur la chaussée.|En ville, vous ne vous arrêtez jamais sur les rails.
+A50|File|Risque d'embouteillage.|Sur autoroute, vous ralentissez tôt et surveillez votre rétroviseur.
+A51|Autre danger|Danger précisé par un panneau additionnel.|Le panneau sous le signal indique par exemple une sortie d'usine.
+## priority|Priorité|B|Appliquez la règle de priorité indiquée et ne poursuivez que si vous pouvez le faire sans gêner.|Penser que la priorité dispense de regarder.|art. 12 et 67 du Code de la route
+B1|Cédez le passage|Vous devez céder le passage aux conducteurs de la route que vous abordez.|En arrivant sur une nationale, vous ralentissez et laissez passer le trafic.|S'arrêter systématiquement alors que ce n'est obligatoire que si nécessaire, ou forcer le passage.
+B3|Préavis de cédez le passage|Placé en amont avec un panneau de distance : un « cédez le passage » approche.|Vous adaptez déjà votre vitesse 200 m avant le carrefour.
+B5|Stop|Arrêt complet obligatoire, puis céder le passage.|Vous immobilisez la voiture à la ligne d'arrêt même si la route semble libre.|Franchir lentement la ligne sans arrêt complet.
+B7|Préavis de stop|Placé en amont avec un panneau de distance : un stop approche.|Vous commencez à ralentir avant le carrefour.
+B9|Route prioritaire|Vous circulez sur une voie prioritaire jusqu'au signal de fin.|Aux carrefours suivants, les conducteurs des routes latérales vous cèdent le passage.
+B11|Fin de route prioritaire|La voie prioritaire se termine.|Au carrefour suivant, vous appliquez la priorité de droite si rien d'autre n'est indiqué.|Continuer à se croire prioritaire.
+B13|Préavis de fin de route prioritaire|La fin de la voie prioritaire est proche.|Vous vous préparez à retrouver d'autres règles de priorité.
+B15|Priorité au prochain carrefour|Vous êtes prioritaire à ce carrefour uniquement.|Une petite rue rejoint votre route : ses usagers doivent vous céder le passage.|Croire que la priorité vaut aussi aux carrefours suivants.
+B17|Priorité de droite|Au prochain carrefour, la priorité de droite s'applique.|Vous ralentissez et laissez passer le véhicule venant de droite.
+B19|Céder le passage au trafic venant en face|Dans un passage étroit, les véhicules venant en face sont prioritaires.|Devant un pont étroit, vous attendez que la voie soit libre.|Confondre avec le panneau bleu B21.
+B21|Priorité sur le trafic venant en face|Dans un passage étroit, vous êtes prioritaire.|Vous avancez prudemment après avoir vérifié que l'autre s'arrête.
+B22|Cyclistes : tourner à droite au feu|Les cyclistes peuvent tourner à droite au feu rouge ou orange en cédant le passage.|En tant qu'automobiliste, vous restez arrêté au feu rouge.|Croire que le panneau concerne aussi les voitures.
+B23|Cyclistes : tout droit au feu|Les cyclistes peuvent continuer tout droit au feu rouge ou orange en cédant le passage.|En voiture, vous attendez le vert.|Imiter le cycliste.
+## prohibition|Interdiction|C|Respectez l'interdiction à partir du signal. Sauf indication contraire, elle s'arrête au carrefour suivant ou au signal de fin.|Ignorer le panneau additionnel qui précise ou limite l'interdiction.|art. 68 du Code de la route
+C1|Sens interdit|Accès interdit à tout conducteur dans ce sens.|La sortie d'une rue à sens unique porte ce panneau.|Entrer « juste quelques mètres » pour se garer.
+C3|Accès interdit dans les deux sens|Accès interdit aux conducteurs dans les deux sens.|Une rue réservée porte souvent la mention « excepté circulation locale ».
+C5|Interdit aux voitures|Interdit aux véhicules à moteur à plus de deux roues et aux motos avec side-car.|En voiture, vous cherchez un autre itinéraire.
+C5___C7|Interdit aux voitures et motos|Interdit aux véhicules à moteur à plus de deux roues et aux motocyclettes.|Les cyclistes passent, pas les voitures ni les motos.
+C5___C7___C9|Interdit à tous les véhicules à moteur|Voitures, motos et cyclomoteurs interdits.|Un chemin reste ouvert aux cyclistes.
+C6|Interdit aux quads|Accès interdit aux quads.|Le conducteur d'un quad doit faire demi-tour.
+C7|Interdit aux motos|Accès interdit aux motocyclettes.|Une moto ne peut pas emprunter la rue.
+C9|Interdit aux cyclomoteurs|Accès interdit aux cyclomoteurs.|Un scooter classe B doit passer ailleurs.
+C11|Interdit aux cyclistes|Accès interdit aux cyclistes.|Un cycliste doit descendre ou changer d'itinéraire.
+C11___C9|Interdit aux vélos et cyclomoteurs|Accès interdit aux cyclistes et cyclomotoristes.|Un tunnel routier est interdit aux deux-roues légers.
+C13|Interdit aux véhicules attelés|Accès interdit aux attelages.|Une calèche ne peut pas entrer.
+C15|Interdit aux cavaliers|Accès interdit aux cavaliers.|Un chemin urbain interdit le passage à cheval.
+C17|Interdit aux charrettes à bras|Accès interdit aux conducteurs de charrettes à bras.|Une charrette ne peut pas emprunter cette voie.
+C19|Interdit aux piétons|Accès interdit aux piétons.|À l'entrée d'une voie rapide, les piétons ne passent pas.
+C21|Masse maximale|Accès interdit aux véhicules dont la masse en charge dépasse la valeur indiquée.|Un petit pont est limité à 5,5 t.
+C22|Interdit aux autocars|Accès interdit aux autocars.|Un car de tourisme doit contourner un centre historique.
+C23|Interdit aux camions|Accès interdit aux véhicules de transport de marchandises concernés.|Une rue résidentielle refuse le transit des camions.
+C24a|Interdit aux marchandises dangereuses|Accès interdit aux véhicules transportant des marchandises dangereuses signalés.|Avant un tunnel, un camion-citerne prend la déviation.
+C24b|Interdit aux matières inflammables ou explosives|Accès interdit à certains transports explosifs ou inflammables.|Un chargement explosif ne traverse pas le village.
+C24c|Interdit aux marchandises polluant les eaux|Protection d'une zone de captage.|Une citerne de produit polluant évite la zone.
+C25|Longueur maximale|Accès interdit aux véhicules plus longs que la valeur indiquée, chargement compris.|Avec une remorque, vous vérifiez la longueur totale.|Oublier la remorque ou le chargement.
+C27|Largeur maximale|Accès interdit aux véhicules plus larges que la valeur indiquée.|Une chicane limite la largeur à 2,50 m.
+C29|Hauteur maximale|Accès interdit aux véhicules plus hauts que la valeur indiquée.|Avec un coffre de toit, vous vérifiez la hauteur avant un parking.|Oublier le porte-vélos ou le coffre de toit.
+C31|Interdiction de tourner|Interdiction de tourner dans le sens de la flèche au prochain carrefour.|La flèche barrée vers la gauche vous oblige à passer plus loin.
+C33|Demi-tour interdit|Demi-tour interdit jusqu'au prochain carrefour inclus.|Vous faites le tour du pâté de maisons.
+C35|Dépassement interdit|Interdit de dépasser par la gauche un véhicule à plus de deux roues ou un attelage, jusqu'au prochain carrefour.|Vous restez derrière une voiture lente avant un virage.|Croire que dépasser une moto est aussi interdit par ce seul panneau.
+C37|Fin d'interdiction de dépasser|L'interdiction de dépasser prend fin.|Vous pouvez dépasser si les autres conditions sont réunies.|Dépasser sans vérifier la visibilité.
+C39|Dépassement interdit aux camions|Les conducteurs de véhicules lourds (plus de 3,5 t) ne peuvent pas dépasser.|En voiture, vous pouvez dépasser le camion si c'est sûr.
+C41|Fin d'interdiction de dépasser pour camions|Les camions peuvent de nouveau dépasser.|Vous anticipez le déboîtement d'un camion.
+C43|Vitesse maximale|Interdiction de dépasser la vitesse indiquée.|Un panneau 70 annonce une section limitée.|Considérer la limite comme un objectif à atteindre même par mauvais temps.
+C45|Fin de limitation de vitesse|La limitation locale indiquée prend fin ; les règles générales s'appliquent.|Hors agglomération en Flandre, vous revenez à la limite générale de 70 km/h.|Croire que la vitesse devient libre.
+C46|Fin de toutes les interdictions|Fin des interdictions locales imposées aux véhicules en mouvement.|Après un chantier, les règles générales reprennent.|Penser que les limites générales disparaissent.
+C47|Péage|Arrêt obligatoire au poste de péage.|Au péage du tunnel Liefkenshoek, vous vous arrêtez ou suivez la voie automatique prévue.
+C48|Régulateur de vitesse interdit|Interdiction d'utiliser le régulateur de vitesse.|Sur une portion dense, vous désactivez le cruise control.
+C49|Fin d'interdiction du régulateur|Le régulateur de vitesse est de nouveau autorisé.|Vous pouvez le réactiver si les conditions s'y prêtent.
+## mandatory|Obligation|D|Suivez l'obligation indiquée par le signal bleu rond.|Choisir une autre direction ou ignorer à qui le chemin est réservé.|art. 69 du Code de la route
+D1|Direction obligatoire|Vous devez suivre la direction indiquée par la flèche.|À la sortie d'un parking, vous suivez la flèche.
+D3|Directions obligatoires|Vous devez suivre l'une des deux directions indiquées.|Au carrefour, vous allez tout droit ou tournez à droite selon les flèches.
+D4|Itinéraire des marchandises dangereuses|Direction obligatoire pour les véhicules transportant des marchandises dangereuses.|Une citerne suit l'itinéraire imposé avant le tunnel.
+D5|Sens giratoire|Vous devez contourner l'îlot dans le sens indiqué.|À un rond-point, vous tournez dans le sens inverse des aiguilles d'une montre.|Croire que ce panneau seul donne la priorité sur l'anneau.
+D7|Piste cyclable obligatoire|Les cyclistes doivent emprunter la piste indiquée.|En voiture, vous ne roulez ni ne stationnez sur la piste.
+D9|Piétons et cyclistes séparés|Chemin partagé avec une partie pour les cyclistes et une pour les piétons.|Vous n'y circulez pas en voiture.
+D10|Chemin piétons et cyclistes|Chemin commun aux piétons et cyclistes.|Les cyclistes y adaptent leur vitesse aux piétons.
+D11|Chemin pour piétons|Chemin obligatoire réservé aux piétons.|Les vélos et voitures ne l'empruntent pas.
+D13|Chemin pour cavaliers|Chemin réservé et obligatoire pour les cavaliers.|Vous surveillez la traversée de chevaux à proximité.
+## parking|Arrêt et stationnement|E|Respectez les jours, heures, catégories et flèches indiqués sur les panneaux additionnels.|Confondre « arrêt » (le temps d'embarquer ou charger) et « stationnement ».|art. 23 à 27 et 70 du Code de la route
+E1|Stationnement interdit|Stationnement interdit ; l'arrêt pour embarquer ou charger reste permis.|Vous déposez un passager et repartez aussitôt.|Quitter la voiture pour faire une course.
+E3|Arrêt et stationnement interdits|Ni arrêt volontaire ni stationnement.|Sur un axe chargé, vous ne vous arrêtez pas même pour déposer quelqu'un.|S'arrêter « avec les quatre clignotants ».
+E5|Interdit du 1er au 15|Stationnement interdit de ce côté du 1er au 15 du mois.|Le 10 du mois, vous vous garez ailleurs.
+E7|Interdit du 16 à la fin du mois|Stationnement interdit de ce côté du 16 à la fin du mois.|Le 20, vous ne vous garez pas de ce côté.
+E11|Stationnement alterné semi-mensuel|Dans toute l'agglomération : côté des numéros impairs du 1er au 15, côté pair ensuite.|Le 3 du mois, vous vous garez du côté impair.|Oublier de changer de côté entre 19 h 30 et 20 h.
+E9a|Stationnement autorisé|Stationnement autorisé, selon les éventuelles conditions additionnelles.|Un additionnel impose le disque de stationnement.
+E9b|Réservé aux voitures|Stationnement réservé aux motos, voitures, voitures mixtes et minibus.|Un camion ne peut pas s'y garer.
+E9c|Réservé aux camionnettes et camions|Stationnement réservé aux véhicules de marchandises.|En voiture particulière, vous cherchez une autre place.
+E9d|Réservé aux autocars|Stationnement réservé aux autocars.|Une voiture ne peut pas y stationner.
+E9e|Sur l'accotement ou le trottoir|Stationnement obligatoire entièrement sur l'accotement ou le trottoir désigné.|Vous placez la voiture comme le montre le dessin.|Laisser moins de 1,50 m aux piétons.
+E9f|En partie sur l'accotement|Stationnement à cheval sur l'accotement ou le trottoir et la chaussée.|Deux roues sur le trottoir, deux sur la chaussée.
+E9g|Sur la chaussée|Stationnement obligatoire sur la chaussée.|Vous ne montez pas sur le trottoir.
+E9h|Réservé aux motor-homes|Stationnement réservé aux véhicules de camping.|En voiture, vous n'utilisez pas cet emplacement.
+E9i|Réservé aux motos|Stationnement réservé aux motocyclettes.|Vous ne prenez pas la place en voiture.
+E9j|Usage partagé vélos et voitures|Emplacement réservé aux vélos ou aux voitures selon les heures indiquées.|En soirée, les voitures peuvent l'utiliser selon l'horaire.|Ne pas lire les heures.
+## info|Indication|F|Lisez l'information et adaptez votre choix de voie, de direction ou de conduite.|Lire le panneau trop tard et changer de voie brusquement.|art. 71 du Code de la route
+F1|Début d'agglomération (nom)|Entrée en agglomération : 50 km/h maximum sauf autre signalisation.|En entrant dans un village, vous descendez à 50.|Attendre les premières maisons pour ralentir.
+F1a|Début d'agglomération|Entrée en agglomération : règles de l'agglomération.|Vous ne dépassez plus 50 km/h.
+F1b|Début d'agglomération (variante)|Entrée en agglomération.|La limite d'agglomération commence au panneau.
+F3|Fin d'agglomération (nom)|Fin de l'agglomération : les règles hors agglomération reprennent.|En Flandre, la limite générale passe à 70 km/h.|Accélérer à 90 en Flandre.
+F3a|Fin d'agglomération|Fin de l'agglomération.|Vous appliquez à nouveau les règles hors agglomération.
+F3b|Fin d'agglomération (variante)|Fin de l'agglomération.|La limite générale de la Région s'applique.
+F4a|Début de zone 30|Vitesse limitée à 30 km/h dans toute la zone.|La limite reste valable après chaque carrefour.|Croire qu'elle cesse au premier carrefour.
+F4b|Fin de zone 30|La zone 30 se termine.|Vous revenez à la limite applicable.
+F5|Début d'autoroute|Les règles des autoroutes s'appliquent.|Vous utilisez la bande d'accélération et cédez le passage.|S'arrêter ou faire marche arrière.
+F7|Fin d'autoroute|Les règles des autoroutes cessent.|Vous vous préparez à des carrefours et à une vitesse plus basse.
+F8|Tunnel|Entrée d'un tunnel signalé.|Vous allumez vos feux et augmentez la distance.
+F9|Route pour automobiles|Route réservée notamment aux véhicules à moteur, avec règles particulières.|Piétons et cyclistes n'y circulent pas.|La confondre avec une autoroute.
+F11|Fin de route pour automobiles|Fin de la route pour automobiles.|Des usagers lents peuvent réapparaître.
+F12a|Zone résidentielle|20 km/h maximum ; les piétons peuvent utiliser toute la voie et les enfants jouer.|Vous roulez au pas derrière un enfant à vélo.|Stationner hors des emplacements marqués P.
+F12b|Fin de zone résidentielle|Fin de la zone résidentielle ; vous cédez le passage en sortant.|Avant de rejoindre la route, vous laissez passer les usagers.
+F13|Choix des bandes|Annonce les flèches de direction peintes au sol.|Vous vous placez tôt dans la bande de gauche.
+F14|Zone avancée pour cyclistes|Sas vélo devant les feux.|Au rouge, vous vous arrêtez à la première ligne.|S'arrêter dans le sas.
+F15|Présélection par direction|Indique la bande à choisir selon la destination.|Vous changez de bande avant les lignes continues.
+F17|Bande réservée aux bus|Indique la bande de circulation réservée aux autobus.|En voiture, vous n'y circulez pas, sauf pour tourner là où c'est permis.
+F18|Site pour bus et trams|Bande ou site réservé aux transports en commun.|Vous ne l'empruntez pas pour éviter la file.
+F19|Sens unique|Voie à sens unique.|Pour tourner à gauche, vous serrez à gauche.|Oublier que des cyclistes peuvent venir en face.
+F21|Passage des deux côtés|L'obstacle peut être contourné à gauche ou à droite.|Vous choisissez le côté adapté à votre direction.
+F23a|Numéro de route nationale|Numéro de la route.|La N3 relie Bruxelles à Liège.
+F23b|Numéro d'autoroute|Numéro d'une autoroute.|Vous suivez l'A54.
+F23c|Route européenne|Numéro d'un itinéraire international.|La E40 traverse la Belgique d'ouest en est.
+F23d|Numéro de ring|Numéro d'un ring.|Le R0 est le ring de Bruxelles.
+F25|Signal de direction|Présignale les directions à un carrefour.|Vous repérez votre destination et choisissez votre bande.
+F27|Signal de direction avec routes|Directions et numéros de routes.|Vous anticipez le changement de direction.
+F29|Direction d'une localité|Flèche indiquant la direction d'une localité.|Vous suivez la flèche vers Tongres.
+F31|Direction par autoroute|Direction vers une destination par autoroute.|La flèche verte indique l'accès autoroutier.
+F33a|Direction d'un ring ou lieu d'intérêt|Direction d'un établissement ou d'une zone particulière.|Vous suivez « Ring ».
+F33b|Direction d'un cours d'eau ou site|Direction d'un site particulier.|Vous suivez la direction d'une rivière touristique.
+F33c|Direction touristique|Direction d'un lieu touristique.|Un panneau brun guide vers un site.
+F34b1|Itinéraire cyclable|Direction conseillée aux cyclistes.|Les cyclistes suivent Tervuren.
+F34b2|Itinéraire cyclable (vertical)|Indication d'itinéraire pour cyclistes.|Un cycliste peut tourner à gauche devant vous.
+F34c1|Direction cyclable touristique|Direction touristique pour cyclistes.|Vous surveillez les vélos sur l'itinéraire.
+F34c2|Direction cyclable touristique (vertical)|Indication touristique pour cyclistes.|Des promeneurs à vélo suivent ce panneau.
+F35|Attraction touristique|Direction d'un site touristique.|Le panneau mène à la butte de Waterloo.
+F37|Direction d'un établissement|Direction d'une auberge, d'un restaurant ou d'un service.|Vous suivez la flèche jaune.
+F39|Préavis de déviation|Annonce une déviation et son itinéraire.|Un chantier vous détourne vers Deinze.
+F41|Déviation|Itinéraire de déviation temporaire.|Vous suivez les flèches orange.|Suivre le GPS vers la route fermée.
+F43|Nom de commune ou lieu|Indique une localité ou une commune, sans créer d'agglomération.|Le panneau annonce Rupelmonde.|Le prendre pour le début d'une agglomération à 50 km/h.
+F45|Voie sans issue|La rue ne permet pas de ressortir.|Vous évitez d'y entrer avec une remorque si vous ne savez pas manœuvrer.
+F45b|Sans issue sauf piétons et cyclistes|Sans issue pour les véhicules à moteur.|Un vélo peut continuer au bout de la rue.
+F47|Fin des travaux|Fin de la zone de travaux.|Les règles normales reprennent selon les autres panneaux.
+F49|Passage pour piétons|Emplacement d'un passage pour piétons.|Vous laissez traverser le piéton qui s'engage.|Dépasser une voiture arrêtée devant le passage.
+F50|Passage pour cyclistes|Emplacement d'un passage pour cyclistes.|Vous approchez avec prudence sans mettre les cyclistes en danger.
+F50bis|Attention en tournant|En tournant, attention aux cyclistes ou piétons qui traversent.|Avant de tourner à droite, vous contrôlez l'angle mort.
+F51a|Passage souterrain ou passerelle|Indique un franchissement pour piétons.|Les piétons traversent par le tunnel à 100 m.
+F52|Issue de secours|Porte d'évacuation d'urgence, notamment en tunnel.|En cas d'incendie, vous quittez la voiture et rejoignez l'issue.|Rester dans la voiture.
+F52bis|Direction d'issue de secours|Direction et distance de l'issue de secours.|En cas de fumée, vous suivez la flèche.
+F53|Hôpital|Indique un établissement hospitalier.|Vous évitez le bruit inutile à proximité.
+F55|Poste de secours|Indique un poste de premiers secours.|Vous y conduisez un blessé léger si c'est sûr.
+F56|Extincteur|Indique un extincteur.|Dans un tunnel, un extincteur est placé dans la niche signalée.
+F57|Cours d'eau|Nom d'un cours d'eau.|Vous franchissez la Meuse.
+F59|Parking|Direction d'un parking.|Vous suivez la flèche.
+F60|Parking couvert|Indique un parking couvert.|Vous vérifiez la hauteur maximale avant d'entrer.
+F61|Téléphone|Indique un téléphone.|Une borne d'appel se trouve à proximité.
+F62|Téléphone d'urgence|Indique un poste d'appel d'urgence.|En panne en tunnel, vous appelez depuis ce poste.
+F63|Station-service|Indique une station de ravitaillement.|Vous faites le plein sur l'aire suivante.
+F65|Hôtel|Indique un hôtel.|Vous pouvez vous y reposer.
+F67|Restaurant|Indique un restaurant.|Vous faites une pause.
+F69|Café ou buvette|Indique un débit de boissons.|Vous prenez une pause sans alcool.
+F71|Camping pour tentes|Indique un terrain de camping.|Vous suivez la direction du camping.
+F73|Camping pour caravanes|Indique un terrain pour caravanes.|Avec une caravane, vous suivez ce panneau.
+F75|Auberge de jeunesse|Indique une auberge de jeunesse.|Le panneau guide les voyageurs.
+F77|Information|Indique un point d'information.|Un office du tourisme est proche.
+F79|Fin d'une bande (chantier)|Annonce la fermeture temporaire d'une bande.|Vous vous préparez à la tirette.|Se rabattre très tôt en force ou refuser le passage.
+F81|Déviation de bandes|Annonce un décalage temporaire des bandes.|Vous suivez les flèches sans changer brusquement.
+F83|Passage sur l'autre chaussée|Annonce une traversée temporaire de la berme centrale.|Dans un chantier autoroutier, vous ralentissez.
+F85|Double sens temporaire|Circulation dans les deux sens sur une chaussée habituellement à sens unique.|Vous ne dépassez pas sur la voie d'en face.
+F87|Dispositif surélevé|Emplacement d'un ralentisseur.|Vous franchissez le plateau lentement.
+F89|Préavis de limitation par bande|Annonce des limites différentes selon la bande.|Vous lisez la limite de votre bande.
+F91|Limitation par bande|Vitesse maximale propre à chaque bande.|La bande de droite est limitée à 70.
+F93|Radio d'information|Fréquence d'information routière.|Vous réglez la radio avant le tunnel.
+F95|Voie de détresse|Voie destinée à arrêter un véhicule dont les freins lâchent.|En descente, un camion sans freins l'utilise.|S'y arrêter ou y stationner.
+F97|Modification du nombre de bandes|Indique une modification des bandes disponibles.|Vous adaptez votre position sans gêner.
+F98|Refuge d'urgence|Aire de garage d'urgence avec poste SOS.|En panne, vous vous y mettez à l'abri.|L'utiliser pour une pause.
+F99a|Chemin réservé|Chemin réservé aux piétons, cyclistes, cavaliers et speed pedelecs selon les symboles.|Vous n'y entrez pas en voiture.
+F99b|Chemin réservé avec parties séparées|Chemin réservé avec une partie pour chaque catégorie.|Chacun reste dans sa partie.
+F99c|Chemin agricole réservé|Réservé aux véhicules agricoles, piétons, cyclistes et cavaliers.|Vous ne l'utilisez pas comme raccourci.|Croire que « agricole » autorise les voitures.
+F101c|Fin de chemin agricole réservé|Fin du chemin réservé.|La circulation générale reprend.
+_|Fin de chemin réservé|Fin d'un chemin réservé.|Vous surveillez les usagers qui rejoignent la chaussée.
+F103|Début de zone piétonne|Zone réservée aux piétons ; les véhicules n'y entrent que dans les cas autorisés.|Les livraisons sont permises aux heures indiquées.
+F105|Fin de zone piétonne|La zone piétonne se termine.|Vous cédez le passage en sortant.
+F107|Dépassement autorisé aux poids lourds|Autorise les véhicules lourds à dépasser dans la situation visée.|Vous anticipez un camion qui déboîte.
+F109|Fin de l'autorisation pour poids lourds|L'autorisation donnée par F107 prend fin.|Les camions reprennent les règles normales.
+F111|Rue cyclable|Les cyclistes utilisent toute la voie ; les véhicules à moteur ne les dépassent pas et roulent à 30 km/h maximum.|Vous restez derrière le groupe de vélos.|Dépasser un cycliste.
+F113|Fin de rue cyclable|Fin de la rue cyclable.|Les règles normales reprennent.
+ZF111|Début de zone cyclable|Zone où les règles des rues cyclables s'appliquent.|Dans tout le quartier, vous ne dépassez pas les vélos.
+ZF111_|Fin de zone cyclable|Fin de la zone cyclable.|Les règles normales reprennent.
+F117|Zone de basses émissions|Entrée dans une zone où l'accès dépend des émissions du véhicule.|À Anvers ou Gand, vous vérifiez avant d'entrer que votre voiture est admise.|Supposer que toutes les voitures sont admises.
+F118|Fin de zone de basses émissions|Sortie de la zone de basses émissions.|Les conditions d'accès ne s'appliquent plus.
+## additional|Panneaux additionnels|M|Lisez le panneau additionnel avec le signal qu'il complète : il précise qui est concerné.|Lire le signal principal sans son complément.|AR du 11/10/1976
+M1|Concerne les cyclistes|Le signal vise les cyclistes.|Sous un signal, il limite son application aux vélos.
+M2|Excepté cyclistes|Les cyclistes ne sont pas concernés.|Sous un sens interdit, les vélos peuvent entrer.
+M3|Excepté cyclistes et cyclomoteurs classe A|Vélos et cyclomoteurs A exemptés.|Ils peuvent entrer malgré le sens interdit.
+M3bis|Excepté cyclistes et cyclomoteurs|Vélos et cyclomoteurs représentés exemptés.|Le signal principal ne les vise pas.
+M4|Cyclistes dans les deux sens|Des cyclistes peuvent venir en face.|À l'entrée d'un sens unique, vous gardez votre droite.
+M5|Cyclistes et cyclomoteurs A dans les deux sens|Vélos et cyclomoteurs A peuvent venir en face.|Dans la rue à sens unique, vous les attendez si nécessaire.
+M6|Cyclomoteurs B obligés|Obligation pour les cyclomoteurs de classe B.|Ils doivent prendre la piste indiquée.
+M7|Cyclomoteurs B interdits|Interdiction pour les cyclomoteurs de classe B.|Ils restent sur la chaussée.
+M8|Cyclistes et cyclomoteurs|Le signal concerne aussi les deux-roues représentés.|Au carrefour, attendez vélos et cyclomoteurs.
+M9|Cyclistes venant des deux côtés|Des cyclistes arrivent dans les deux sens.|Sous un cédez le passage, vous regardez à gauche et à droite.
+M10|Cyclistes et cyclomoteurs des deux côtés|Deux-roues venant des deux directions.|Vous contrôlez les deux côtés de la piste.
+M11|Excepté cyclistes et speed pedelecs|Vélos et speed pedelecs exemptés.|Un speed pedelec peut passer.
+M12|Excepté cyclistes, classe A et speed pedelecs|Ces deux-roues sont exemptés.|Ils peuvent emprunter la voie.
+M13|Speed pedelecs obligés|Obligation pour les speed pedelecs.|Ils suivent la piste indiquée.
+M14|Cyclomoteurs B et speed pedelecs obligés|Obligation pour ces deux catégories.|Ils prennent la piste.
+M15|Speed pedelecs interdits|Interdiction pour les speed pedelecs.|Ils restent sur la chaussée.
+M16|Classe B et speed pedelecs interdits|Interdiction pour ces catégories.|La piste leur est fermée.
+M17|Vélos et speed pedelecs dans les deux sens|Ils peuvent venir en face.|Dans un sens unique, vous les surveillez.
+M18|Vélos, classe A et speed pedelecs dans les deux sens|Ces deux-roues peuvent venir en face.|Vous gardez une distance latérale suffisante.
+M19|Concerne les speed pedelecs|Le signal vise les speed pedelecs.|La règle affichée s'applique à eux.
+M20|Cyclistes et speed pedelecs|Le signal vise ces deux catégories.|Ils sont concernés par la règle au-dessus.

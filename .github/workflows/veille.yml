@@ -1,0 +1,22 @@
+name: Veille réglementaire
+on:
+  schedule: [{cron: '0 6 * * 1'}]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_sources.py
+      - name: Ouvrir un signalement
+        if: hashFiles('rapport.md') != ''
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh issue create --title "Sources officielles modifiées : à vérifier" --body-file rapport.md
+      - name: Mémoriser l'état des pages
+        run: |
+          git config user.name veille && git config user.email veille@users.noreply.github.com
+          git add data/sources-state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "veille : état des sources" && git push)
