@@ -25,7 +25,7 @@ try:
     go('serie/cat/1'); g.click('#fav'); g.click('.rep >> nth=0'); t('correction affichée',g.is_visible('.explication')); g.click('#suivant'); t('question suivante','Question 2' in g.inner_text('main'))
     g.reload(); g.wait_for_selector('main h1'); s=g.evaluate('P.stats.get()'); t('statistiques sauvegardées',len(s['q'])==1 and len(s['favoris'])==1)
     go('serie/cat/2'); g.keyboard.press('1'); t('raccourci 1',g.is_visible('.explication')); g.keyboard.press('n'); t('raccourci n','Question 2' in g.inner_text('main'))
-    g.click('[data-v=lire]'); t('lecture vocale appelée',g.evaluate('__dit.length>0'))
+    g.click('[data-v=lire]'); g.wait_for_timeout(600); t('lecture vocale appelée',g.evaluate('__dit.length>0')); t('toutes les phrases lues',g.evaluate('__dit.length>=4')); g.click('[data-v=lire]'); g.click('[data-v=pause]'); n0=g.evaluate('__dit.length'); g.wait_for_timeout(300); t('pause',g.evaluate('__dit.length')==n0); g.click('[data-v=reprendre]'); g.wait_for_timeout(600); t('reprise',g.evaluate('__dit.length')>n0)
     go('questions'); g.fill('#rech','autoroute'); t('recherche','question(s)' in g.inner_text('#compte'))
     go('panneaux'); g.fill('#rech','stop'); t('recherche panneau',g.locator('.panneaux a').count()>=1)
     go('panneau/C43'); g.click('.zoom'); t('image agrandie',g.is_visible('#loupe')); g.keyboard.press('Escape')

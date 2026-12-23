@@ -24,7 +24,7 @@ function demarrerSerie(type,arg){
   if(type==='cat'){ qs=qs.filter(q=>q.cat===+arg); titre=P.categorie(+arg); trier=true; }
   else if(type==='erreurs'){ qs=P.stats.erreurs(); titre='Mes erreurs'; }
   else if(type==='favoris'){ const f=P.stats.get().favoris; qs=qs.filter(q=>f.includes(q.id)); titre='Mes favoris'; }
-  else if(type==='une'){ qs=[P.data.parId[arg]].filter(Boolean); titre='Question '+arg; }
+  else if(type==='une'){ qs=[P.data.parId[arg]].filter(Boolean); titre='Question'; }
   else if(type==='progressif'){ titre='Difficulté progressive'; trier=true; }
   qs=P.melanger(qs);
   if(trier) qs.sort((a,b)=>a.difficulte-b.difficulte);
@@ -167,10 +167,12 @@ document.addEventListener('keydown',ev=>{
   const k=ev.key.toLowerCase(), clic=id=>{ const b=document.getElementById(id); if(b&&!b.hidden) b.click(); };
   if('123'.includes(k)){ const b=main.querySelectorAll('.carte .rep')[+k-1]; if(b){ b.focus(); b.click(); } }
   else if(k==='v') clic('valider'); else if(k==='n') clic('suivant'); else if(k==='f') clic('fav');
-  else if(k==='l') P.voix.lire(P.texteCourant); else if(k==='p') (window.speechSynthesis&&speechSynthesis.paused)?P.voix.reprendre():P.voix.pause();
+  else if(k==='l') P.voix.lire(P.texteCourant); else if(k==='p') P.voix.enPause?P.voix.reprendre():P.voix.pause();
   else if(k==='r') P.voix.repeter(); else if(k==='s'||k==='escape') P.voix.stop();
 });
 document.getElementById('burger').onclick=ev=>{ const o=document.getElementById('menu').classList.toggle('ouvert'); ev.currentTarget.setAttribute('aria-expanded',o); };
+document.getElementById('fermer-son').onclick=()=>{ document.getElementById('aide-son').hidden=true; };
+if(P.voix.dispo) speechSynthesis.onvoiceschanged=()=>{ if(location.hash==='#/parametres'){ const s=main.querySelector('[data-p=voixNom]'); if(s && s.options.length===1) P.voix.liste().forEach(v=>s.add(new Option(v.name+' ('+v.lang+')',v.name))); } };
 document.getElementById('passer').onclick=ev=>{ ev.preventDefault(); main.focus(); };
 window.addEventListener('beforeunload',ev=>{ if(P.examen.e){ ev.preventDefault(); ev.returnValue=''; } });
 if(new Date()>=new Date('2027-06-01')) document.getElementById('alerte').innerHTML='<strong>Attention :</strong> le nouveau Code de la voie publique est entré en vigueur le 1er juin 2027. Ce contenu suit l\'ancien code et doit être mis à jour.';

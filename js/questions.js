@@ -19,7 +19,7 @@ P.media = function(q){
   return `<figure class="media ${q.panneau?'panneau':''}"><button type="button" class="zoom" data-zoom="${src}" data-desc="${P.esc(desc)}" aria-label="Agrandir l'image. ${P.esc(titre)} : ${P.esc(desc)}"><img src="${src}" alt=""><span aria-hidden="true">Agrandir</span></button><details ${P.prefs.mode==='aveugle'?'open':''}><summary>Description de l'image</summary><p>${P.esc(desc)}</p></details></figure>`;
 };
 P.texteQuestion = function(q, ordre){
-  let d=''; if(q.panneau) d='Image : '+P.data.panneau[q.panneau].visuel+'. '; else if(q.illustration && P.prefs.mode==='aveugle') d='Illustration : '+P.data.illustrations[q.illustration].desc+' ';
+  let d=''; if(q.panneau && P.prefs.mode==='aveugle') d='Image : '+P.data.panneau[q.panneau].visuel+'. '; else if(q.illustration && P.prefs.mode==='aveugle') d='Illustration : '+P.data.illustrations[q.illustration].desc+' ';
   return q.enonce+' '+d+ordre.map((r,i)=>`Réponse ${i+1} : ${q.reponses[r]}.`).join(' ');
 };
 P.barreVoix = () => !P.prefs.voix ? '' : P.voix.dispo ? `<div class="voix" role="group" aria-label="Lecture vocale"><button data-v="lire">🔊 Lire</button><button data-v="pause">Pause</button><button data-v="reprendre">Reprendre</button><button data-v="repeter">Répéter</button><button data-v="stop">Arrêter</button></div>` : '<p class="note">La lecture vocale n\'est pas disponible dans ce navigateur.</p>';
