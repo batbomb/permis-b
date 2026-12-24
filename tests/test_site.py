@@ -99,6 +99,9 @@ try:
         bx=g.locator('.onglets').bounding_box(); t(f'{w} menu sur le côté',bx['x']==0 and bx['height']>=h-1 and bx['width']<=240)
         go('serie/cat/9'); g.click('.rep >> nth=0'); g.click('#suivant'); t(f'{w} question suivante','2 / ' in g.inner_text('.pastille'))
     g.set_viewport_size({'width':390,'height':780}); go('accueil'); bx=g.locator('.onglets').bounding_box(); t('téléphone : menu en bas',bx['y']>600)
+    g.evaluate("P.prefs.animations=true; P.fete()"); t('confettis',g.locator('.confetti').count()==70)
+    g.evaluate("document.querySelectorAll('.confetti').forEach(x=>x.remove()); P.prefs.animations=false; P.fete()"); t('animations coupées',g.locator('.confetti').count()==0)
+    go('accueil'); t('scène animée et icônes',g.locator('.scene').count()==1 and g.locator('.lignes .puce').count()==2)
     # hors connexion
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
     c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)

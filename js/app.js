@@ -4,13 +4,19 @@ const main=document.getElementById('contenu');
 const E=P.esc;
 const page=(titre,html)=>{ main.innerHTML=`<h1 tabindex="-1">${titre}</h1>${html}`; P.texteCourant=titre+'. '+[...main.querySelectorAll('p,li')].slice(0,12).map(x=>x.textContent).join('. '); };
 P.ui={page, E, main};
+// Confettis de réussite, coupés si les animations sont désactivées.
+P.fete=()=>{ if(!P.prefs.animations || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const c=['#4ade80','#fbbf24','#60a5fa','#f472b6','#a78bfa'];
+  for(let i=0;i<70;i++){ const d=document.createElement('i'); d.className='confetti'; d.setAttribute('aria-hidden','true'); d.style.cssText=`left:${Math.random()*100}%;background:${c[i%c.length]};--dx:${Math.random()*16-8}vw;animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s`; document.body.append(d); setTimeout(()=>d.remove(),4000); } };
+const ICONES={pret:'cible',examens:'examen','serie/tout':'melanger',panneaux:'panneau',jeu:'etoile',defi:'coeur',resultats:'graphe','serie/erreurs':'melanger',favoris:'etoile',badges:'coupe',parametres:'son',accessibilite:'acces',sauvegarde:'disque',questions:'liste',partager:'lien',merci:'coeur'};
 // Liste de liens, la seule forme de navigation à l'intérieur des pages.
-const lignes=l=>`<ul class="lignes">${l.map(([h,t,d])=>`<li><a href="#/${h}"><b>${t}</b>${d?`<span>${d}</span>`:''}</a></li>`).join('')}</ul>`;
+const lignes=l=>`<ul class="lignes">${l.map(([h,t,d])=>`<li><a href="#/${h}"><span class="puce" aria-hidden="true">${P.icone(ICONES[h]||'liste')}</span><b>${t}</b>${d?`<span>${d}</span>`:''}</a></li>`).join('')}</ul>`;
 P.ui.lignes=lignes;
 
 function accueil(){
   const s=P.seance.serie(), r=P.texteRebours(), p=P.preparation();
   page('Permis Go',`<section class="hero jour"><p class="accroche">${L('Votre théorie,','Jouw theorie,')}<br><em>${L('en toute confiance.','met vertrouwen.')}</em></p>
+  <svg class="scene" viewBox="0 0 320 84" aria-hidden="true"><circle cx="276" cy="18" r="11" fill="#fbbf24"/><path d="M0 68h320" stroke="#3b4a6b" stroke-width="20"/><path class="bandes" d="M0 68h340" stroke="#fff" stroke-width="2.500"/><g class="auto"><path d="M108 62v-13l15-4 14-17h40l20 18 17 4v12z" fill="#4ade80"/><path d="M130 45l10-12h17v12zM163 33h12l13 12h-25z" fill="#0b1f3a"/><g class="roue"><circle cx="132" cy="62" r="9" fill="#0b1f3a" stroke="#fff" stroke-width="3"/><path d="M132 55v14" stroke="#fff" stroke-width="2"/></g><g class="roue"><circle cx="190" cy="62" r="9" fill="#0b1f3a" stroke="#fff" stroke-width="3"/><path d="M190 55v14" stroke="#fff" stroke-width="2"/></g></g></svg>
   ${r?`<p class="rebours">${r}</p>`:''}<a class="bouton principal grand" href="#/serie/jour">${L('Séance du jour : 10 questions','Sessie van de dag: 10 vragen')}</a>
   ${s?`<p class="sous">🔥 ${L(`${s} jour${s>1?'s':''} d'affilée`,`${s} dag${s>1?'en':''} op rij`)}</p>`:''}</section>
   ${lignes([['pret',L('Suis-je prêt ?','Ben ik klaar?'),p.ok+' / 3'],['examens',L('Examen blanc','Proefexamen'),L('50 questions','50 vragen')]])}
@@ -53,7 +59,7 @@ function demarrerSerie(type,arg){
 function question(){
   const s=serie;
   if(!s.qs.length){ page(s.titre,L('<p>Aucune question ici pour le moment.</p><a class="bouton" href="#/apprendre">Retour</a>','<p>Hier staan nog geen vragen.</p><a class="bouton" href="#/apprendre">Terug</a>')); return focus(); }
-  if(s.i>=s.qs.length){ const t=L(`Série terminée : ${s.ok} bonne(s) réponse(s) sur ${s.qs.length}.`,`Reeks klaar: ${s.ok} van de ${s.qs.length} juist.`); page(s.titre,`<p class="score">${s.ok} / ${s.qs.length}</p><p>${t}</p><div class="actions"><button class="principal" id="re">${L('Recommencer la série','Reeks opnieuw')}</button><a class="bouton" href="#/apprendre">${L('Autre catégorie','Andere categorie')}</a></div>`); document.getElementById('re').onclick=()=>demarrerSerie(s.type,s.arg); P.a11y.annoncer(t); return focus(); }
+  if(s.i>=s.qs.length){ const t=L(`Série terminée : ${s.ok} bonne(s) réponse(s) sur ${s.qs.length}.`,`Reeks klaar: ${s.ok} van de ${s.qs.length} juist.`); page(s.titre,`<p class="score">${s.ok} / ${s.qs.length}</p><p>${t}</p><div class="actions"><button class="principal" id="re">${L('Recommencer la série','Reeks opnieuw')}</button><a class="bouton" href="#/apprendre">${L('Autre catégorie','Andere categorie')}</a></div>`); document.getElementById('re').onclick=()=>demarrerSerie(s.type,s.arg); P.a11y.annoncer(t); if(s.ok>=s.qs.length*0.8) P.fete(); return focus(); }
   const q=s.qs[s.i], ordre=P.ordre(q), fav=P.stats.estFavori(q.id);
   main.innerHTML=`<div class="entete"><h1 tabindex="-1">${E(s.titre)}</h1><p class="pastille">${s.i+1} / ${s.qs.length}<span class="sr"> ${L('questions','vragen')}</span></p></div><progress max="${s.qs.length}" value="${s.i}" aria-label="${L('Progression de la série','Voortgang van de reeks')}"></progress>
   <article class="carte">${P.media(q)}<h2>${E(q.enonce)}</h2><div class="reponses" role="group" aria-label="${L('Réponses','Antwoorden')}">${ordre.map((r,i)=>`<button class="rep" data-r="${r}"><b>${i+1}</b> ${E(q.reponses[r])}</button>`).join('')}</div>

@@ -181,3 +181,52 @@ body:not([data-vue=accueil]):not([data-vue=profil]) footer{display:none}
 /* Texte agrandi : le menu latéral ne doit pas manger l'écran. */
 @media(min-width:48rem){body{--cote:min(7rem,130px)}.onglets a{font-size:min(.8rem,18px)}}
 @media(min-width:62rem){body{--cote:min(12rem,240px)}.onglets a{font-size:min(1rem,24px)}}
+
+/* ---------- Habillage et effets ---------- */
+header{background:linear-gradient(115deg,var(--nuit),color-mix(in srgb,var(--nuit) 70%,#2457a6))}
+.principal{background-image:linear-gradient(180deg,#ffffff2b,transparent);box-shadow:0 8px 18px -8px var(--accent)}
+button,.bouton,.lignes a,.categories a,.panneaux a,.onglets a,.theme-cat summary{transition:transform .15s,box-shadow .2s,background-color .2s,border-color .2s}
+button:active,.bouton:active,.categories a:active,.panneaux a:active,.onglets a:active{transform:scale(.97)}
+@media(hover:hover){
+  .bouton:hover,button:not([aria-disabled]):hover{transform:translateY(-2px)}
+  .categories a:hover,.panneaux a:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px #0b1f3a80;border-color:var(--accent)}
+  .lignes a:hover,.theme-cat summary:hover{background-color:color-mix(in srgb,var(--accent) 8%,transparent)}
+  .rep:not([aria-disabled]):hover{border-color:var(--accent)}
+}
+.lignes,.theme-cat{background:var(--carte);box-shadow:0 10px 26px -20px #0b1f3a}
+.lignes a{justify-content:flex-start;gap:.85rem}.lignes a::after{transition:transform .2s}.lignes a:hover::after{transform:translateX(4px)}
+.puce{--t:#15803d}
+.puce,.theme-cat summary::before{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:.8rem;background:color-mix(in srgb,var(--t) 16%,transparent);color:var(--t)}
+.lignes span.puce{opacity:1}.puce svg{width:1.35rem;height:1.35rem}
+.lignes li:nth-child(4n+2) .puce{--t:#2563eb}.lignes li:nth-child(4n+3) .puce{--t:#d97706}.lignes li:nth-child(4n+4) .puce{--t:#9333ea}
+.theme-cat summary{align-items:center}.theme-cat summary::before{content:"";width:.8rem;height:2rem;border-radius:1rem;background:var(--t)}
+.theme-cat[data-t="1"] summary{--t:#dc2626}.theme-cat[data-t="0"] summary{--t:#2563eb}.theme-cat[data-t="2"] summary{--t:#d97706}.theme-cat[data-t="3"] summary{--t:#9333ea}.theme-cat[data-t="4"] summary{--t:#0d9488}.theme-cat[data-t="5"] summary{--t:#db2777}
+[data-theme=sombre] .puce{color:color-mix(in srgb,var(--t) 55%,#fff)}
+
+/* Accueil : route animée */
+.hero{position:relative;overflow:hidden}.scene{display:block;width:100%;max-width:22rem;margin:.6rem auto -.4rem}
+.scene .bandes{stroke-dasharray:18 16;animation:rouler .9s linear infinite}.scene .auto{animation:vibrer .5s ease-in-out infinite alternate}
+.scene .roue{transform-box:fill-box;transform-origin:center;animation:tourner .8s linear infinite}
+@keyframes rouler{to{stroke-dashoffset:34}}@keyframes vibrer{to{transform:translateY(-1.5px)}}@keyframes tourner{to{transform:rotate(360deg)}}
+
+/* Entrée des pages */
+main{animation:none}
+main>*{animation:monte .4s cubic-bezier(.2,.8,.2,1) backwards}
+main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(4){animation-delay:.15s}main>:nth-child(n+5){animation-delay:.2s}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}}
+details[open]>:not(summary){animation:monte .3s backwards}
+
+/* Réponses */
+.rep.juste{animation:bravo .5s}.rep.faux{animation:secoue .4s}.explication,#resultat>*{animation:monte .35s backwards}
+@keyframes bravo{40%{transform:scale(1.035);box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 22%,transparent)}}
+@keyframes secoue{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.score{font-size:3.4rem;font-weight:700;text-align:center;animation:bravo .6s}
+.badges .obtenu .embleme{animation:bravo 1s}.etoiles{animation:bravo 1.2s}
+.onglets a[aria-current] svg{animation:saut .4s}@keyframes saut{40%{transform:translateY(-5px)}}
+.confetti{position:fixed;top:-1rem;width:.55rem;height:.9rem;z-index:60;pointer-events:none;animation:tombe linear forwards}
+@keyframes tombe{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+
+.contraste .principal,.contraste header{background-image:none;box-shadow:none}
+.contraste .lignes,.contraste .theme-cat{box-shadow:none}
+.sans-anim *::before,.sans-anim *::after,.sans-anim .confetti{animation:none!important;transition:none!important}.sans-anim .confetti{display:none}
+@media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}

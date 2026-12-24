@@ -22,7 +22,8 @@ function partie(titre, cle, intro, tirer){
       a.onclick=()=>{ if(vies) { tour(); P.ui.main.querySelector('h2').focus(); } else fin(); };
     });
   };
-  const fin=()=>{ page(titre,`<p class="score">${score}</p><p>${L('Partie terminée. Record','Spel afgelopen. Record')} : ${record(cle)}</p><div class="actions"><button class="principal" id="encore">${L('Rejouer','Opnieuw spelen')}</button><a class="bouton" href="#/accueil">${L('Accueil','Start')}</a></div>`); $('encore').onclick=()=>partie(titre,cle,intro,tirer); };
+  const depart=record(cle);
+  const fin=()=>{ if(score>depart) P.fete(); page(titre,`<p class="score">${score}</p><p>${L('Partie terminée. Record','Spel afgelopen. Record')} : ${record(cle)}</p><div class="actions"><button class="principal" id="encore">${L('Rejouer','Opnieuw spelen')}</button><a class="bouton" href="#/accueil">${L('Accueil','Start')}</a></div>`); $('encore').onclick=()=>partie(titre,cle,intro,tirer); };
   page(titre,`<p>${intro}</p><p>${L('Record','Record')} : ${record(cle)}</p><button class="principal grand" id="jouer">${L('Jouer','Spelen')}</button>`);
   $('jouer').onclick=tour;
 }

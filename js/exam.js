@@ -64,6 +64,7 @@ P.examen = {
     P.stats.examen({date:new Date().toISOString(), score:n.score, reussi:n.reussi, fautes:n.fautes, graves:n.graves, adapte:P.prefs.sansChrono});
     this.e=null;
     const main=document.getElementById('contenu');
+    if(n.reussi) P.fete();
     const resume=L(`${n.reussi?'Réussi':'Échec'}. ${n.score} sur 50. ${n.fautes} erreurs, dont ${n.graves} graves.`,`${n.reussi?'Geslaagd':'Niet geslaagd'}. ${n.score} op 50. ${n.fautes} fouten, waarvan ${n.graves} zware.`);
     main.innerHTML=`<h1 tabindex="-1">${n.reussi?L('✅ Examen réussi','✅ Geslaagd'):L('❌ Examen non réussi','❌ Niet geslaagd')}</h1>
       <p class="score">${n.score} / 50</p><p>${L(`${n.fautes} erreur(s), dont ${n.graves} grave(s). Il faut 41 sur 50.`,`${n.fautes} fout(en), waarvan ${n.graves} zware. Je hebt 41 op 50 nodig.`)}</p>
