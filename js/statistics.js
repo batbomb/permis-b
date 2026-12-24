@@ -2,7 +2,11 @@
 P.stats = {
   get(){ return P.store.lire('stats', {q:{}, examens:[], favoris:[]}); },
   set(s){ P.store.ecrire('stats', s); },
-  repondre(id, juste){ const s=this.get(); const e=s.q[id]||{n:0,ok:0}; e.n++; if(juste)e.ok++; e.dernier=juste; e.t=Date.now(); s.q[id]=e; this.set(s); },
+  repondre(id, juste){ const s=this.get(); const e=s.q[id]||{n:0,ok:0}; e.n++; if(juste)e.ok++; e.dernier=juste; e.t=Date.now();
+    // Répétition espacée : la question revient après 1, 2, 4, 8, 16 puis 30 jours.
+    e.b=juste?Math.min((e.b||0)+1,5):0; const du=new Date(); du.setHours(0,0,0,0); du.setDate(du.getDate()+[1,2,4,8,16,30][e.b]); e.du=du.getTime();
+    s.jours=s.jours||[]; if(!s.jours.includes(P.jour())) s.jours=[...s.jours,P.jour()].slice(-400);
+    s.q[id]=e; this.set(s); },
   favori(id){ const s=this.get(); const i=s.favoris.indexOf(id); i<0?s.favoris.push(id):s.favoris.splice(i,1); this.set(s); return i<0; },
   estFavori(id){ return this.get().favoris.includes(id); },
   examen(r){ const s=this.get(); s.examens.unshift(r); s.examens=s.examens.slice(0,50); this.set(s); },

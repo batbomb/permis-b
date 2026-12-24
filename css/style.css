@@ -107,3 +107,7 @@ footer{padding:1.5rem 1.1rem 2rem;text-align:center;line-height:1.6}
 @media(max-width:30rem){.sr-mobile{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header{gap:.5rem;padding-left:.9rem;padding-right:.9rem}.marque{font-size:1rem}}
 .merci{text-align:center}.etoiles{font-size:2.4rem;color:#f5b301;letter-spacing:.2rem;margin:0}.merci-lien{width:100%;margin-top:.9rem}
 .tuiles>*{min-width:0;overflow-wrap:anywhere;hyphens:auto}@media(max-width:30rem){html[lang^=nl] .tuiles b,html[lang^=nl] .tuiles strong{font-size:.92rem}}
+.jour{text-align:center;margin:1rem 0}.jour .actions{justify-content:center}.rebours{font-weight:700;font-size:1.2rem;margin-top:0}
+.criteres,.retenir,.mini{list-style:none;padding:0}.criteres li{margin:.6rem 0}.retenir li{margin:.8rem 0}.bonne{font-weight:700}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.7rem}.mini a{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;overflow-wrap:anywhere}.mini img{width:4.5rem;height:4.5rem;object-fit:contain;background:#fff;border-radius:.5rem;padding:.3rem}
+.qr{width:min(15rem,80%);height:auto;background:#fff;padding:.6rem;border-radius:.8rem}.signaler{font-size:.85rem}.signalement code{overflow-wrap:anywhere}

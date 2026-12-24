@@ -3,12 +3,14 @@
 const main=document.getElementById('contenu');
 const E=P.esc;
 const page=(titre,html)=>{ main.innerHTML=`<h1 tabindex="-1">${titre}</h1>${html}`; P.texteCourant=titre+'. '+[...main.querySelectorAll('p,li')].slice(0,12).map(x=>x.textContent).join('. '); };
+P.ui={page, E, main};
 
 function accueil(){
   const g=P.stats.global(), nb=P.data.questions.filter(q=>q.type==='situation').length, np=P.data.panneaux.length;
   page('Permis Go',`<section class="hero"><p class="accroche">${L('Votre théorie,','Jouw theorie,')}<br><em>${L('en toute confiance.','met vertrouwen.')}</em></p><p class="sous">${L('Gratuit, sans compte, même hors connexion.','Gratis, zonder account, ook offline.')}</p>
   <svg class="route" viewBox="0 0 320 90" aria-hidden="true"><path d="M0 90L130 8h60l130 82z" fill="#26344f"/><path d="M160 12v10M160 32v16M160 60v30" stroke="#fff" stroke-width="4"/><circle cx="62" cy="30" r="16" fill="#fff" stroke="#e11d2e" stroke-width="6"/><path d="M62 46v30M260 40v36" stroke="#8fa3c4" stroke-width="4"/><path d="M260 8l22 36h-44z" fill="#fff" stroke="#e11d2e" stroke-width="5" stroke-linejoin="round"/></svg>
   <a class="bouton principal grand" href="#/apprendre">${L('Commencer à apprendre','Begin met leren')}</a></section>
+  ${P.blocAccueil()}
   <div class="tuiles">${[['examens','examen',L('Examen blanc','Proefexamen'),L('50 questions, 41 pour réussir','50 vragen, 41 om te slagen')],['panneaux','panneau',np+L(' panneaux',' borden'),L('Catalogue illustré','Geïllustreerde catalogus')],['questions','liste',P.data.questions.length+L(' questions',' vragen'),nb+L(' situations et ',' situaties en ')+np+L(' sur les panneaux',' over borden')],['accessibilite','acces',L('Accessibilité','Toegankelijkheid'),L('Voix, grand texte, dyslexie','Stem, grote tekst, dyslexie')]].map(([h,i,t,d])=>`<a href="#/${h}">${P.icone(i)}<b>${t}</b><span>${d}</span></a>`).join('')}</div>
   ${g.reponses?`<p>${L(`Vous avez répondu ${g.reponses} fois, avec ${g.pct} % de bonnes réponses.`,`Je hebt ${g.reponses} keer geantwoord, met ${g.pct} % juiste antwoorden.`)} <a href="#/resultats">${L('Voir ma progression','Mijn vooruitgang bekijken')}</a></p>`:''}
   <a class="bouton merci-lien" href="#/merci">⭐ ${L('Remercier Adil','Adil bedanken')}</a>
@@ -16,7 +18,7 @@ function accueil(){
 }
 
 function apprendre(){
-  page(L('Apprendre','Leren'),`<div class="actions"><a class="bouton principal" href="#/serie/tout">${L('Toutes les matières mélangées','Alle onderwerpen gemengd')}</a><a class="bouton" href="#/serie/progressif">${L(L('Difficulté progressive','Oplopende moeilijkheid'),'Oplopende moeilijkheid')}</a><a class="bouton" href="#/serie/erreurs">${L('Revoir mes erreurs','Mijn fouten herhalen')}</a></div>
+  page(L('Apprendre','Leren'),`<div class="actions"><a class="bouton principal" href="#/serie/tout">${L('Toutes les matières mélangées','Alle onderwerpen gemengd')}</a><a class="bouton" href="#/serie/progressif">${L('Difficulté progressive','Oplopende moeilijkheid')}</a><a class="bouton" href="#/serie/erreurs">${L('Revoir mes erreurs','Mijn fouten herhalen')}</a></div>
   <ul class="categories">${P.data.categories.map(c=>{ const s=P.stats.categorie(c.id); return `<li><a href="#/serie/cat/${c.id}"><b>${E(c.nom)}</b><span>${s.vues}/${s.total} ${L('vues','gezien')}${s.vues?' · '+s.pct+L(' % justes',' % juist'):''}${s.maitrisee?L(' · ✅ maîtrisée',' · ✅ beheerst'):''}</span><progress max="${s.total}" value="${s.justes}" aria-hidden="true"></progress></a></li>`; }).join('')}</ul>`);
 }
 
@@ -27,6 +29,7 @@ function demarrerSerie(type,arg){
   else if(type==='erreurs'){ qs=P.stats.erreurs(); titre=L('Mes erreurs','Mijn fouten'); }
   else if(type==='favoris'){ const f=P.stats.get().favoris; qs=qs.filter(q=>f.includes(q.id)); titre=L('Mes favoris','Mijn favorieten'); }
   else if(type==='une'){ qs=[P.data.parId[arg]].filter(Boolean); titre=L('Question','Vraag'); }
+  else if(type==='jour'){ qs=P.seance.composer(); titre=L('Séance du jour','Sessie van de dag'); }
   else if(type==='progressif'){ titre=L('Difficulté progressive','Oplopende moeilijkheid'); trier=true; }
   qs=P.melanger(qs);
   if(trier) qs.sort((a,b)=>a.difficulte-b.difficulte);
@@ -177,7 +180,7 @@ P.router=function(){
   const [r='accueil',a,b]=location.hash.replace(/^#\/?/,'').split('/');
   P.examen.arreter(); P.voix.stop(); document.getElementById('loupe').close();
   const vues={merci,accueil,apprendre,questions:banque,panneaux,examens,resultats,favoris,accessibilite,parametres};
-  if(r==='serie') demarrerSerie(a,b); else { if(r==='panneau') fiche(a); else (vues[r]||accueil)(); focus(); }
+  if(r==='serie') demarrerSerie(a,b); else { if(r==='panneau') fiche(a); else if(P.vues[r]) P.vues[r](a); else (vues[r]||accueil)(); focus(); }
   document.querySelectorAll('nav.menu a').forEach(x=>{ const on=x.getAttribute('href')==='#/'+(r==='panneau'?'panneaux':r==='serie'?'apprendre':r||'accueil'); on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'); });
   document.getElementById('menu').classList.remove('ouvert'); document.getElementById('burger').setAttribute('aria-expanded','false');
   document.title=(main.querySelector('h1')?.textContent||L('Accueil','Start'))+' · Permis Go';
