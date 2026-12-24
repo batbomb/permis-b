@@ -36,7 +36,7 @@ P.texteRebours = () => { const n=P.joursAvantExamen(); if(n==null||n<0) return '
 P.blocAccueil = () => { const s=P.seance.serie(), r=P.texteRebours();
   return `<section class="carte jour">${r?`<p class="rebours">${r}</p>`:''}<a class="bouton principal grand" href="#/serie/jour">${L('Séance du jour : 10 questions','Sessie van de dag: 10 vragen')}</a>
   ${s?`<p>🔥 ${L(`${s} jour${s>1?'s':''} d'affilée`,`${s} dag${s>1?'en':''} op rij`)}</p>`:''}
-  <div class="actions"><a class="bouton" href="#/pret">${L('Suis-je prêt ?','Ben ik klaar?')}</a><a class="bouton" href="#/cours">${L('Fiches de révision','Samenvattingen')}</a><a class="bouton" href="#/partager">${L('Partager','Delen')}</a></div></section>`; };
+  <div class="actions"><a class="bouton" href="#/pret">${L('Suis-je prêt ?','Ben ik klaar?')}</a><a class="bouton" href="#/cours">${L('Fiches de révision','Samenvattingen')}</a><a class="bouton" href="#/jeu">${L('Jeu des panneaux','Bordenspel')}</a><a class="bouton" href="#/defi">${L('Défi 3 vies','3-levens-uitdaging')}</a><a class="bouton" href="#/badges">${L('Mes badges','Mijn badges')}</a><a class="bouton" href="#/partager">${L('Partager','Delen')}</a></div></section>`; };
 
 P.vues = {
   pret(){

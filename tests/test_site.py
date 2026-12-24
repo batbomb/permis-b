@@ -70,6 +70,20 @@ try:
     go('cours/1'); t('fiche panneaux',g.locator('.mini img').count()>0); large('cours/1')
     go('cours/9'); t('fiche à retenir',g.locator('.retenir li').count()>5); large('cours/9')
     go('partager'); t('qr',g.evaluate("document.querySelector('.qr').decode().then(()=>true)")); large('partager')
+    g.evaluate('P.store.effacer()')
+    for h,k in [('jeu','panneaux'),('defi','defi')]:
+        go(h); g.click('#jouer'); t(h+' 4 ou 3 choix',g.locator('.rep').count()>=2); large(h)
+        for i in range(12):
+            if g.locator('#jouer,#encore').count(): break
+            g.click('.rep >> nth=0'); g.click('#apres')
+        for i in range(60):
+            if g.locator('#encore').count(): break
+            g.click('.rep >> nth=0'); g.click('#apres')
+        t(h+' se termine',g.locator('#encore').count()==1)
+    go('badges'); t('badges',g.locator('.badges li').count()==7 and g.locator('.badges .obtenu').count()>=1); large('badges')
+    go('sauvegarde'); large('sauvegarde')
+    t('sauvegarde restaurée',g.evaluate("(()=>{const x=P.exporter(), n=Object.keys(P.stats.get().q).length; P.store.effacer(); P.importer(x); return n>0 && Object.keys(P.stats.get().q).length===n})()"))
+    t('fichier étranger refusé',g.evaluate("(()=>{try{P.importer('{}');return false}catch(e){return true}})()"))
     # hors connexion
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
     c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)
