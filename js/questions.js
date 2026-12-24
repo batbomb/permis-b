@@ -1,7 +1,8 @@
 'use strict';
 P.data = {};
+const VERSION = document.currentScript ? new URL(document.currentScript.src).search : '';
 P.charger = async function(){
-  const lire = async n => { const r = await fetch('data/'+L('','nl/')+n+'.json'); if(!r.ok) throw new Error(n); return r.json(); };
+  const lire = async n => { const r = await fetch('data/'+L('','nl/')+n+'.json'+VERSION); if(!r.ok) throw new Error(n); return r.json(); };
   const [q,s,c,i] = await Promise.all(['questions','signs','categories','illustrations'].map(lire));
   Object.assign(P.data, {questions:q, groupes:s.groupes, panneaux:s.panneaux, categories:c, illustrations:i});
   P.data.parId = Object.fromEntries(q.map(x=>[x.id,x]));

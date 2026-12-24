@@ -60,9 +60,15 @@ dump('data/questions.json',qs); dump('data/signs.json',{"groupes":groups,"pannea
 for i in range(1,39): assert any(q['cat']==i for q in qs),i
 files=['./','index.html','manifest.json','css/style.css']+sorted(glob.glob('js/*.js'))+sorted(glob.glob('data/*.json')+glob.glob('data/nl/*.json'))+sorted(f for f in glob.glob('assets/**/*',recursive=True) if os.path.isfile(f))
 files=[f for f in files if f!='data/sources-state.json']
+# Chaque version a ses propres adresses (?v=…) : un navigateur ne peut pas mélanger anciens et nouveaux fichiers.
+page=re.sub(r'\?v=[0-9a-f]{10}','',open('index.html').read())
+open('index.html','w').write(page)
 h=hashlib.sha1()
-for f in files[1:]:
+for f in files[1:]+['tools/sw.template.js']:
     if os.path.exists(f): h.update(open(f,'rb').read())
+v=h.hexdigest()[:10]
+open('index.html','w').write(re.sub(r'((?:src|href)="(?:js|css)/[^"?]+)"',lambda m:m[1]+'?v='+v+'"',page))
+files=[f+'?v='+v if f.startswith(('js/','css/','data/')) else f for f in files]
 if os.path.exists('tools/sw.template.js'):
-    open('service-worker.js','w').write(open('tools/sw.template.js').read().replace('__V__',h.hexdigest()[:10]).replace('__FILES__',json.dumps(files)))
+    open('service-worker.js','w').write(open('tools/sw.template.js').read().replace('__V__',v).replace('__FILES__',json.dumps(files)))
 print(len(qs),'questions dont',sum(q['type']=='situation' for q in qs),'de situation;',len(signs),'panneaux;',len(ill),'illustrations;',sum(q['grave'] for q in qs),'graves')
