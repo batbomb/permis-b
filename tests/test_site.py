@@ -92,6 +92,13 @@ try:
     ids=g.evaluate("[...document.querySelectorAll('.theme-cat a')].map(a=>+a.getAttribute('href').split('/').pop()).sort((a,b)=>a-b)"); t('38 catégories rangées une fois',ids==list(range(1,39)))
     g.click('.theme-cat >> nth=1 >> summary'); g.click('.theme-cat >> nth=1 >> a >> nth=0'); g.wait_for_selector('#arriere:not([hidden])'); g.click('#arriere'); g.wait_for_timeout(300); t('retour garde le thème ouvert',g.locator('.theme-cat >> nth=1').get_attribute('open') is not None)
     go('accueil'); t('pas de retour à la racine',g.is_hidden('#arriere'))
+    g.evaluate('P.store.effacer()')
+    for w,h in [(820,1100),(1366,768)]:
+        g.set_viewport_size({'width':w,'height':h})
+        for x in ['accueil','apprendre','serie/cat/9','panneaux','profil','examens','parametres','badges']: go(x); large(f'{w} {x}')
+        bx=g.locator('.onglets').bounding_box(); t(f'{w} menu sur le côté',bx['x']==0 and bx['height']>=h-1 and bx['width']<=240)
+        go('serie/cat/9'); g.click('.rep >> nth=0'); g.click('#suivant'); t(f'{w} question suivante','2 / ' in g.inner_text('.pastille'))
+    g.set_viewport_size({'width':390,'height':780}); go('accueil'); bx=g.locator('.onglets').bounding_box(); t('téléphone : menu en bas',bx['y']>600)
     # hors connexion
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
     c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)

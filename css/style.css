@@ -139,3 +139,45 @@ body:not([data-vue=accueil]):not([data-vue=profil]) footer{display:none}
 .theme-cat{border:1px solid var(--bord);border-radius:1rem;margin:.6rem 0;padding:0 1rem}
 .theme-cat summary{display:flex;justify-content:space-between;gap:1rem;list-style:none}.theme-cat summary::-webkit-details-marker{display:none}
 .theme-cat summary::after{content:"+";font-size:1.3rem;line-height:1}.theme-cat[open] summary::after{content:"−"}.theme-cat summary span{flex:1}.theme-cat small{opacity:.7;font-weight:400}
+
+/* Tablette et ordinateur : les onglets passent sur le côté, le contenu s'élargit. */
+@media(min-width:48rem){
+  body{--l:52rem;--cote:7rem;padding:0 0 0 var(--cote)}
+  .onglets{left:0;right:auto;top:0;bottom:0;transform:none;width:var(--cote);border-radius:0;display:flex;flex-direction:column;justify-content:flex-start;gap:.5rem;padding:5rem .5rem 1rem;overflow-y:auto}
+  .onglets a{padding:.8rem .2rem;font-size:.8rem}.onglets svg{width:1.7rem;height:1.7rem}
+  body:has(#chrono){padding-left:0}
+  main{max-width:var(--l);padding:1.5rem 2rem 3rem}
+  #arriere{display:block;box-sizing:border-box;max-width:var(--l);margin:1rem auto 0;padding:.5rem 2rem}#arriere[hidden]{display:none}#arriere+main{padding-top:0}
+  #maj{left:calc(var(--cote) + 1rem);bottom:1rem;right:1rem;max-width:30rem}
+  body[data-vue=accueil],body[data-vue=apprendre],body[data-vue=panneaux],body[data-vue=profil],body[data-vue=cours],body:has(.carte .media){--l:68rem}
+  body[data-vue=apprendre] main>.lignes{display:grid;grid-template-columns:1fr 1fr}
+  body[data-vue=apprendre] main>.lignes li{border-bottom:1px solid var(--bord)}
+  body[data-vue=apprendre] main>.lignes li:nth-child(odd){border-right:1px solid var(--bord)}
+  body[data-vue=apprendre] main>.lignes li:nth-child(n+3){border-bottom:0}
+  .theme-cat[open] .categories,.retenir{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:start}
+  .theme-cat .categories li,.retenir li{margin:0}
+}
+@media(min-width:62rem){
+  body{--cote:12rem}
+  .onglets a{flex-direction:row;justify-content:flex-start;gap:.8rem;padding:.9rem 1rem;font-size:1rem}
+  body[data-vue=accueil] main{display:grid;grid-template-columns:1.2fr 1fr;column-gap:1.5rem;align-content:start}
+  body[data-vue=accueil] main>h1{grid-column:1/-1}
+  body[data-vue=accueil] main>.hero{grid-row:2/span 2;align-self:start;padding-top:3rem;padding-bottom:3rem}
+  body[data-vue=accueil] main>.lignes{margin-top:0}
+  body[data-vue=accueil] main>.note{grid-column:2}
+  body[data-vue=profil] main{columns:2;column-gap:1.5rem}
+  body[data-vue=profil] main>h1{column-span:all}
+  body[data-vue=profil] main>h2{margin-top:0;break-after:avoid}body[data-vue=profil] main>.lignes{break-inside:avoid}
+  /* Question : l'image à gauche, les réponses à droite. */
+  article.carte:has(>.media){display:flow-root}
+  article.carte>.media{float:left;width:45%;margin:0 1.5rem 1rem 0}
+  article.carte>.media~h2,article.carte>.media~.reponses,article.carte>.media~#retour,article.carte>.media~#resultat{display:flow-root}
+  article.carte>.media~.reponses{display:grid;margin-left:calc(45% + 1.5rem)}
+  article.carte>.media~.outils,article.carte>.media~.voix{clear:both}
+}
+@media(min-width:62rem){body[data-vue=accueil] main{grid-template-rows:auto auto 1fr}body[data-vue=accueil] main>.lignes,body[data-vue=accueil] main>.note{align-self:start}}
+.panneaux a{hyphens:auto}
+@media(min-width:48rem){.puces{flex-wrap:wrap;overflow:visible}.panneaux{grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))}}
+/* Texte agrandi : le menu latéral ne doit pas manger l'écran. */
+@media(min-width:48rem){body{--cote:min(7rem,130px)}.onglets a{font-size:min(.8rem,18px)}}
+@media(min-width:62rem){body{--cote:min(12rem,240px)}.onglets a{font-size:min(1rem,24px)}}
