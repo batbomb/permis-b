@@ -2,10 +2,10 @@
 P.voix = {
   dispo: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
   dernier:'', jeton:0, file:[], i:0, enPause:false, fin:null, courant:null, garde:null,
-  liste(){ return this.dispo ? speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('fr')) : []; },
+  liste(){ return this.dispo ? speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(L('fr','nl'))) : []; },
   journal:[],
   noter(m){ this.journal.push(m); this.journal=this.journal.slice(-6); const z=document.getElementById('diagnostic'); if(z) z.textContent=this.etat(); },
-  etat(){ return `Voix françaises détectées : ${this.liste().length}. Événements : ${this.journal.join(', ')||'aucun'}.`; },
+  etat(){ return `${L('Voix françaises détectées','Nederlandse stemmen gevonden')} : ${this.liste().length}. ${L('Événements','Gebeurtenissen')} : ${this.journal.join(', ')||L('aucun','geen')}.`; },
   decouper(t){ const r=[]; (t.match(/[^.!?;:]+[.!?;:]*/g)||[t]).forEach(p=>{ p=p.trim(); while(p.length>160){ let c=p.lastIndexOf(' ',160); if(c<1) c=160; r.push(p.slice(0,c)); p=p.slice(c).trim(); } if(p) r.push(p); }); return r; },
   lire(texte, fin){
     if(!this.dispo || !P.prefs.voix){ if(fin) fin(false); return; }
@@ -20,7 +20,7 @@ P.voix = {
     if(this.enPause) return;
     if(this.i>=this.file.length){ this.terminer(true); return; }
     const jeton=this.jeton, v=this.liste().find(x=>x.name===P.prefs.voixNom), u=new SpeechSynthesisUtterance(this.file[this.i]);
-    if(v){ u.voice=v; u.lang=v.lang.replace('_','-'); } else u.lang='fr-FR';   // voix par défaut de l'appareil : la plus fiable, surtout sur iPhone
+    if(v){ u.voice=v; u.lang=v.lang.replace('_','-'); } else u.lang=L('fr-FR','nl-BE');   // voix par défaut de l'appareil : la plus fiable, surtout sur iPhone
     u.rate=P.prefs.vitesse; u.volume=1;
     try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
     let parti=false;
@@ -32,7 +32,7 @@ P.voix = {
     this.garde=setTimeout(()=>{ if(!parti && jeton===this.jeton && !speechSynthesis.speaking) this.echec(); },4000);
   },
   echec(){
-    this.noter('pas de démarrage'); P.a11y.annoncer('La voix ne démarre pas.');
+    this.noter('pas de démarrage'); P.a11y.annoncer(L('La voix ne démarre pas.','De stem start niet.'));
     const z=document.getElementById('aide-son'); z.hidden=false;
     this.terminer(false);
   },

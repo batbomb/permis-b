@@ -41,7 +41,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "flèche courbée vers la gauche",
    "image": "assets/signs/A1a.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0001"
   },
@@ -56,7 +56,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "flèche courbée vers la droite",
    "image": "assets/signs/A1b.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0002"
   },
@@ -71,7 +71,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "flèche en S commençant à gauche",
    "image": "assets/signs/A1c.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0003"
   },
@@ -86,7 +86,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "flèche en S commençant à droite",
    "image": "assets/signs/A1d.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0004"
   },
@@ -101,7 +101,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "pente descendante marquée 10 %",
    "image": "assets/signs/A3.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0005"
   },
@@ -116,7 +116,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "pente montante marquée 10 %",
    "image": "assets/signs/A5.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0006"
   },
@@ -131,7 +131,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "deux bords qui se rapprochent",
    "image": "assets/signs/A7a.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0007"
   },
@@ -146,7 +146,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "bord gauche qui rentre",
    "image": "assets/signs/A7b.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0008"
   },
@@ -161,7 +161,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "bord droit qui rentre",
    "image": "assets/signs/A7c.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0009"
   },
@@ -176,7 +176,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "pont levant au-dessus de l'eau",
    "image": "assets/signs/A9.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0010"
   },
@@ -191,7 +191,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "voiture qui tombe d'un quai dans l'eau",
    "image": "assets/signs/A11.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0011"
   },
@@ -206,7 +206,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "deux bosses noires",
    "image": "assets/signs/A13.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0012"
   },
@@ -221,7 +221,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "une bosse noire arrondie",
    "image": "assets/signs/A14.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0013"
   },
@@ -236,7 +236,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "voiture avec traces de dérapage en zigzag",
    "image": "assets/signs/A15.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0014"
   },
@@ -251,7 +251,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "voiture projetant des gravillons",
    "image": "assets/signs/A17.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0015"
   },
@@ -266,7 +266,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "rochers tombant d'une paroi",
    "image": "assets/signs/A19.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0016"
   },
@@ -281,7 +281,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "piéton sur un passage",
    "image": "assets/signs/A21.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0017"
   },
@@ -296,7 +296,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "deux enfants qui marchent",
    "image": "assets/signs/A23.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0018"
   },
@@ -311,7 +311,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "cycliste",
    "image": "assets/signs/A25.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0019"
   },
@@ -326,7 +326,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "cerf bondissant",
    "image": "assets/signs/A27.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0020"
   },
@@ -341,7 +341,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "vache",
    "image": "assets/signs/A29.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0021"
   },
@@ -356,7 +356,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "ouvrier avec une pelle",
    "image": "assets/signs/A31.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0022"
   },
@@ -371,7 +371,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "feu tricolore rouge, jaune, vert",
    "image": "assets/signs/A33.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0023"
   },
@@ -386,7 +386,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "avion",
    "image": "assets/signs/A35.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0024"
   },
@@ -401,7 +401,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "manche à air",
    "image": "assets/signs/A37.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0025"
   },
@@ -416,7 +416,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "deux flèches opposées noires",
    "image": "assets/signs/A39.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0026"
   },
@@ -431,7 +431,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "barrière à claire-voie",
    "image": "assets/signs/A41.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0027"
   },
@@ -446,7 +446,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "locomotive à vapeur",
    "image": "assets/signs/A43.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0028"
   },
@@ -461,7 +461,7 @@
    "erreur": "Croire qu'il s'agit d'un simple avertissement placé loin du passage.",
    "visuel": "poteau rayé surmonté d'une croix de Saint-André",
    "image": "assets/signs/A45.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0029"
   },
@@ -476,7 +476,7 @@
    "erreur": "Repartir dès que le premier train est passé.",
    "visuel": "poteau rayé surmonté d'une double croix",
    "image": "assets/signs/A47.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0030"
   },
@@ -491,7 +491,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "tramway de face",
    "image": "assets/signs/A49.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0031"
   },
@@ -506,7 +506,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "voitures à la file",
    "image": "assets/signs/A50.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0032"
   },
@@ -521,7 +521,7 @@
    "erreur": "Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.",
    "visuel": "point d'exclamation",
    "image": "assets/signs/A51.svg",
-   "reference": "art. 66 du Code de la route ; AR du 11/10/1976",
+   "reference": "art. 66 du Code de la route ; AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0033"
   },
@@ -3011,7 +3011,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "plaque avec un vélo",
    "image": "assets/signs/M1.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0199"
   },
@@ -3026,7 +3026,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "UITGEZONDERD et un vélo",
    "image": "assets/signs/M2.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0200"
   },
@@ -3041,7 +3041,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "UITGEZONDERD, vélo et cyclomoteur A",
    "image": "assets/signs/M3.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0201"
   },
@@ -3056,7 +3056,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "UITGEZONDERD, vélo et cyclomoteur",
    "image": "assets/signs/M3bis.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0202"
   },
@@ -3071,7 +3071,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "vélo entre deux flèches opposées",
    "image": "assets/signs/M4.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0203"
   },
@@ -3086,7 +3086,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "vélo et cyclomoteur A entre deux flèches",
    "image": "assets/signs/M5.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0204"
   },
@@ -3101,7 +3101,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "cyclomoteur B, VERPLICHT",
    "image": "assets/signs/M6.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0205"
   },
@@ -3116,7 +3116,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "cyclomoteur B, VERBODEN",
    "image": "assets/signs/M7.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0206"
   },
@@ -3131,7 +3131,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "vélo et cyclomoteur",
    "image": "assets/signs/M8.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0207"
   },
@@ -3146,7 +3146,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "vélo et deux flèches gauche et droite",
    "image": "assets/signs/M9.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0208"
   },
@@ -3161,7 +3161,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "vélo, cyclomoteur et deux flèches opposées",
    "image": "assets/signs/M10.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0209"
   },
@@ -3176,7 +3176,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "UITGEZONDERD, vélo et cyclomoteur P",
    "image": "assets/signs/M11.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0210"
   },
@@ -3191,7 +3191,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "UITGEZONDERD, vélo et cyclomoteur A et P",
    "image": "assets/signs/M12.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0211"
   },
@@ -3206,7 +3206,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "cyclomoteur P, VERPLICHT",
    "image": "assets/signs/M13.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0212"
   },
@@ -3221,7 +3221,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "cyclomoteur B et P, VERPLICHT",
    "image": "assets/signs/M14.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0213"
   },
@@ -3236,7 +3236,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "cyclomoteur P, VERBODEN",
    "image": "assets/signs/M15.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0214"
   },
@@ -3251,7 +3251,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "cyclomoteur B et P, VERBODEN",
    "image": "assets/signs/M16.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0215"
   },
@@ -3266,7 +3266,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "vélo et P entre deux flèches",
    "image": "assets/signs/M17.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0216"
   },
@@ -3281,7 +3281,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "vélo, A et P entre deux flèches",
    "image": "assets/signs/M18.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0217"
   },
@@ -3296,7 +3296,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "cyclomoteur marqué P",
    "image": "assets/signs/M19.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0218"
   },
@@ -3311,7 +3311,7 @@
    "erreur": "Lire le signal principal sans son complément.",
    "visuel": "vélo et cyclomoteur P",
    "image": "assets/signs/M20.svg",
-   "reference": "AR du 11/10/1976",
+   "reference": "AM du 11/10/1976",
    "verifie": "2026-12-22",
    "question": "S0219"
   }

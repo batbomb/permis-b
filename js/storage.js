@@ -1,6 +1,7 @@
 'use strict';
 const P = {};
-P.DEFAUTS = { mode:'standard', taille:100, police:'atkinson', contraste:false, theme:'auto', couleur:'vert', voix:true, auto:false, vitesse:1, voixNom:'', animations:true, espLettres:false, espLignes:false, raccourcis:true, sansChrono:false };
+const L = (fr, nl) => P.prefs.langue==='nl' ? nl : fr;
+P.DEFAUTS = { mode:'standard', taille:100, police:'atkinson', contraste:false, theme:'auto', couleur:'vert', voix:true, auto:false, vitesse:1, voixNom:'', animations:true, espLettres:false, espLignes:false, raccourcis:true, sansChrono:false, langue:(navigator.language||'').startsWith('nl')?'nl':'fr' };
 P.store = {
   memoire:{},
   lire(k, d){ try{ const v = localStorage.getItem('permisb.'+k); return v ? JSON.parse(v) : (this.memoire[k] ?? d); }catch(e){ return this.memoire[k] ?? d; } },

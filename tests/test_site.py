@@ -43,7 +43,7 @@ try:
     t('examen sans faute = 50','50 / 50' in g.inner_text('main'))
     # chronomètre
     go('examens'); g.click('#go'); g.click('#pret'); g.wait_for_timeout(1200); t('chrono décompte',any(x in g.inner_text('#chrono') for x in ['14 s','13 s']))
-    g.wait_for_timeout(14500); t('passage automatique après 15 s','Question 2 sur 50' in g.inner_text('main'))
+    g.wait_for_timeout(14500); t('passage automatique après 15 s','Question 2 / 50' in g.inner_text('main'))
     go('accueil'); t('examen arrêté en quittant',g.evaluate('P.examen.e===null'))
     # modes, taille, thème
     for m in ['aveugle','malvoyant','dyslexie','simplifie','standard']:
@@ -53,6 +53,12 @@ try:
     g.reload(); g.wait_for_selector('main h1'); t('préférences sauvegardées',g.evaluate('P.prefs.taille==200&&P.prefs.theme=="sombre"'))
     # liens internes
     go('accueil'); g.keyboard.press('Tab'); t('navigation clavier',g.evaluate('document.activeElement!==document.body'))
+    go('merci'); t('page remerciement',g.locator('a[href="https://forms.gle/t68R6fGukWY1ep9J6"][target=_blank]').count()==1); large('merci')
+    th=g.evaluate('document.documentElement.dataset.theme'); g.click('#theme'); t('bouton thème',g.evaluate('document.documentElement.dataset.theme')!=th)
+    g.click('#langue'); g.wait_for_function("document.documentElement.lang=='nl-BE'"); g.wait_for_timeout(300); t('néerlandais',"Adil bedanken" in g.inner_text('main'))
+    for h in ['accueil','serie/cat/13','panneaux','examens','parametres','accessibilite','resultats']: go(h); large('NL '+h)
+    t('données néerlandaises',g.evaluate("P.data.questions.length===473&&P.data.categories[0].nom==='Gevaarsborden'"))
+    g.reload(); g.wait_for_selector('main h1'); t('langue sauvegardée',g.evaluate("P.prefs.langue==='nl'"))
     # hors connexion
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
     c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)

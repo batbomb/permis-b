@@ -1,0 +1,30 @@
+priorite_droite|Voorrang van rechts|Bovenaanzicht van een kruispunt zonder verkeersborden. Uw blauwe auto komt van onderen. Een rode auto komt van rechts.
+rond_point|Rotonde|Rotonde in bovenaanzicht, met vier armen. Aan de opritten staan borden voorrang verlenen. Een rode auto rijdt op de rotonde, uw blauwe auto wacht aan de onderste oprit.
+tourne_gauche|Links afslaan|Kruispunt in bovenaanzicht. Uw blauwe auto, onderaan, slaat links af. Een rode auto komt uit de tegenrichting en rijdt rechtdoor.
+cycliste_droite|Rechts afslaan en fietser|Uw blauwe auto maakt zich klaar om rechts af te slaan. Een fietser rijdt rechts van u op een rood fietspad en rijdt rechtdoor.
+passage_pieton|Oversteekplaats voor voetgangers|Weg met twee rijstroken en een oversteekplaats voor voetgangers. Een voetganger staat aan de rand van de oversteekplaats. Uw blauwe auto nadert van links.
+depassement|Inhalen|Weg met tweerichtingsverkeer. Uw blauwe auto haalt een oranje auto links in. In de verte komt een rode auto uit de tegenrichting.
+depassement_velo|Een fietser inhalen|Een fietser rijdt rechts op de weg. Uw blauwe auto haalt hem in en wijkt uit; een dubbele pijl geeft de zijdelingse afstand aan.
+croisement|Kruisen met een hindernis|Een voertuig met pech verspert uw rijstrook. Een rode auto komt uit de tegenrichting.
+ligne_continue|Doorlopende witte streep|Weg met tweerichtingsverkeer, gescheiden door een doorlopende witte streep. Uw blauwe auto volgt een trage vrachtwagen.
+feu|Verkeerslicht|Een driekleurig verkeerslicht aan de rand van een kruispunt. De juiste kleur staat in de vraag.
+feu_rouge|Rood licht|Een verkeerslicht op rood aan de rand van een kruispunt. Uw auto nadert.
+autoroute|Autosnelweg|Autosnelweg met drie rijstroken in dezelfde richting en, rechts van de doorlopende streep, een pechstrook.
+tirette|Ritsen|Twee trage files. De rechterrij eindigt door werken; de voertuigen voegen aan de versmalling om de beurt in.
+stationnement_passage|Parkeren bij een oversteekplaats|Een auto staat stil vlak voor een oversteekplaats voor voetgangers; een pijl geeft de afstand ertussen aan.
+arret_bus|Bushalte|Een bord van een bushalte langs de weg, een gele bus en een auto die in de buurt wil parkeren.
+disque|Parkeerschijf|Een blauwe parkeerschijf met een pijl op het aankomstuur.
+distance|Veiligheidsafstand|Twee auto's volgen elkaar. Een pijl toont de ruimte ertussen.
+meteo|Slecht weer|Weg in regen en mist. Twee auto's volgen elkaar.
+prioritaire|Prioritair voertuig|Een ziekenwagen met blauw zwaailicht komt achter uw auto aan.
+rue_cyclable|Fietsstraat|Straat met rood wegdek, met twee fietsers in het midden en uw auto achter hen.
+passage_niveau|Overweg|Een spoorweg kruist de weg, met gestreepte slagbomen en rode lichten. Uw auto nadert.
+alcool|Alcohol en rijden|Een glas en een autosleutel, symbool voor de keuze tussen drinken en rijden.
+telephone|Gsm aan het stuur|Een stuur en een telefoon die ernaast wordt vastgehouden.
+fatigue|Vermoeidheid|Een maansikkel en de letters Z roepen slaperigheid op.
+ceinture|Veiligheidsgordel|Een zittende persoon, met de gordel van de schouder tot de heup.
+triangle|Pech en gevarendriehoek|Een auto met pech langs de weg en een rode gevarendriehoek op afstand erachter.
+accident|Ongeval|Twee verongelukte auto's op de weg en een persoon met een fluohesje.
+tunnel|Tunnel|De ingang van een tunnel met een auto die erin rijdt.
+enfant|Kind in de auto|Een kind in een aangepast zitje met harnasgordel.
+angle_mort|Dode hoek|Een vrachtwagen slaat rechts af. Een gekleurde zone ernaast toont wat de chauffeur niet ziet; daar bevindt zich een fietser.

@@ -1,0 +1,152 @@
+{
+ "priorite_droite": {
+  "titre": "Voorrang van rechts",
+  "desc": "Bovenaanzicht van een kruispunt zonder verkeersborden. Uw blauwe auto komt van onderen. Een rode auto komt van rechts.",
+  "src": "assets/illustrations/nl/priorite_droite.svg"
+ },
+ "rond_point": {
+  "titre": "Rotonde",
+  "desc": "Rotonde in bovenaanzicht, met vier armen. Aan de opritten staan borden voorrang verlenen. Een rode auto rijdt op de rotonde, uw blauwe auto wacht aan de onderste oprit.",
+  "src": "assets/illustrations/nl/rond_point.svg"
+ },
+ "tourne_gauche": {
+  "titre": "Links afslaan",
+  "desc": "Kruispunt in bovenaanzicht. Uw blauwe auto, onderaan, slaat links af. Een rode auto komt uit de tegenrichting en rijdt rechtdoor.",
+  "src": "assets/illustrations/nl/tourne_gauche.svg"
+ },
+ "cycliste_droite": {
+  "titre": "Rechts afslaan en fietser",
+  "desc": "Uw blauwe auto maakt zich klaar om rechts af te slaan. Een fietser rijdt rechts van u op een rood fietspad en rijdt rechtdoor.",
+  "src": "assets/illustrations/nl/cycliste_droite.svg"
+ },
+ "passage_pieton": {
+  "titre": "Oversteekplaats voor voetgangers",
+  "desc": "Weg met twee rijstroken en een oversteekplaats voor voetgangers. Een voetganger staat aan de rand van de oversteekplaats. Uw blauwe auto nadert van links.",
+  "src": "assets/illustrations/nl/passage_pieton.svg"
+ },
+ "depassement": {
+  "titre": "Inhalen",
+  "desc": "Weg met tweerichtingsverkeer. Uw blauwe auto haalt een oranje auto links in. In de verte komt een rode auto uit de tegenrichting.",
+  "src": "assets/illustrations/nl/depassement.svg"
+ },
+ "depassement_velo": {
+  "titre": "Een fietser inhalen",
+  "desc": "Een fietser rijdt rechts op de weg. Uw blauwe auto haalt hem in en wijkt uit; een dubbele pijl geeft de zijdelingse afstand aan.",
+  "src": "assets/illustrations/nl/depassement_velo.svg"
+ },
+ "croisement": {
+  "titre": "Kruisen met een hindernis",
+  "desc": "Een voertuig met pech verspert uw rijstrook. Een rode auto komt uit de tegenrichting.",
+  "src": "assets/illustrations/nl/croisement.svg"
+ },
+ "ligne_continue": {
+  "titre": "Doorlopende witte streep",
+  "desc": "Weg met tweerichtingsverkeer, gescheiden door een doorlopende witte streep. Uw blauwe auto volgt een trage vrachtwagen.",
+  "src": "assets/illustrations/nl/ligne_continue.svg"
+ },
+ "feu": {
+  "titre": "Verkeerslicht",
+  "desc": "Een driekleurig verkeerslicht aan de rand van een kruispunt. De juiste kleur staat in de vraag.",
+  "src": "assets/illustrations/nl/feu.svg"
+ },
+ "feu_rouge": {
+  "titre": "Rood licht",
+  "desc": "Een verkeerslicht op rood aan de rand van een kruispunt. Uw auto nadert.",
+  "src": "assets/illustrations/nl/feu_rouge.svg"
+ },
+ "autoroute": {
+  "titre": "Autosnelweg",
+  "desc": "Autosnelweg met drie rijstroken in dezelfde richting en, rechts van de doorlopende streep, een pechstrook.",
+  "src": "assets/illustrations/nl/autoroute.svg"
+ },
+ "tirette": {
+  "titre": "Ritsen",
+  "desc": "Twee trage files. De rechterrij eindigt door werken; de voertuigen voegen aan de versmalling om de beurt in.",
+  "src": "assets/illustrations/nl/tirette.svg"
+ },
+ "stationnement_passage": {
+  "titre": "Parkeren bij een oversteekplaats",
+  "desc": "Een auto staat stil vlak voor een oversteekplaats voor voetgangers; een pijl geeft de afstand ertussen aan.",
+  "src": "assets/illustrations/nl/stationnement_passage.svg"
+ },
+ "arret_bus": {
+  "titre": "Bushalte",
+  "desc": "Een bord van een bushalte langs de weg, een gele bus en een auto die in de buurt wil parkeren.",
+  "src": "assets/illustrations/nl/arret_bus.svg"
+ },
+ "disque": {
+  "titre": "Parkeerschijf",
+  "desc": "Een blauwe parkeerschijf met een pijl op het aankomstuur.",
+  "src": "assets/illustrations/nl/disque.svg"
+ },
+ "distance": {
+  "titre": "Veiligheidsafstand",
+  "desc": "Twee auto's volgen elkaar. Een pijl toont de ruimte ertussen.",
+  "src": "assets/illustrations/nl/distance.svg"
+ },
+ "meteo": {
+  "titre": "Slecht weer",
+  "desc": "Weg in regen en mist. Twee auto's volgen elkaar.",
+  "src": "assets/illustrations/nl/meteo.svg"
+ },
+ "prioritaire": {
+  "titre": "Prioritair voertuig",
+  "desc": "Een ziekenwagen met blauw zwaailicht komt achter uw auto aan.",
+  "src": "assets/illustrations/nl/prioritaire.svg"
+ },
+ "rue_cyclable": {
+  "titre": "Fietsstraat",
+  "desc": "Straat met rood wegdek, met twee fietsers in het midden en uw auto achter hen.",
+  "src": "assets/illustrations/nl/rue_cyclable.svg"
+ },
+ "passage_niveau": {
+  "titre": "Overweg",
+  "desc": "Een spoorweg kruist de weg, met gestreepte slagbomen en rode lichten. Uw auto nadert.",
+  "src": "assets/illustrations/nl/passage_niveau.svg"
+ },
+ "alcool": {
+  "titre": "Alcohol en rijden",
+  "desc": "Een glas en een autosleutel, symbool voor de keuze tussen drinken en rijden.",
+  "src": "assets/illustrations/nl/alcool.svg"
+ },
+ "telephone": {
+  "titre": "Gsm aan het stuur",
+  "desc": "Een stuur en een telefoon die ernaast wordt vastgehouden.",
+  "src": "assets/illustrations/nl/telephone.svg"
+ },
+ "fatigue": {
+  "titre": "Vermoeidheid",
+  "desc": "Een maansikkel en de letters Z roepen slaperigheid op.",
+  "src": "assets/illustrations/nl/fatigue.svg"
+ },
+ "ceinture": {
+  "titre": "Veiligheidsgordel",
+  "desc": "Een zittende persoon, met de gordel van de schouder tot de heup.",
+  "src": "assets/illustrations/nl/ceinture.svg"
+ },
+ "triangle": {
+  "titre": "Pech en gevarendriehoek",
+  "desc": "Een auto met pech langs de weg en een rode gevarendriehoek op afstand erachter.",
+  "src": "assets/illustrations/nl/triangle.svg"
+ },
+ "accident": {
+  "titre": "Ongeval",
+  "desc": "Twee verongelukte auto's op de weg en een persoon met een fluohesje.",
+  "src": "assets/illustrations/nl/accident.svg"
+ },
+ "tunnel": {
+  "titre": "Tunnel",
+  "desc": "De ingang van een tunnel met een auto die erin rijdt.",
+  "src": "assets/illustrations/nl/tunnel.svg"
+ },
+ "enfant": {
+  "titre": "Kind in de auto",
+  "desc": "Een kind in een aangepast zitje met harnasgordel.",
+  "src": "assets/illustrations/nl/enfant.svg"
+ },
+ "angle_mort": {
+  "titre": "Dode hoek",
+  "desc": "Een vrachtwagen slaat rechts af. Een gekleurde zone ernaast toont wat de chauffeur niet ziet; daar bevindt zich een fietser.",
+  "src": "assets/illustrations/nl/angle_mort.svg"
+ }
+}

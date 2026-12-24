@@ -1,4 +1,4 @@
-## danger|Danger|A|Ralentissez, observez et adaptez votre conduite au danger annoncé. Hors agglomération, le danger se trouve en principe à environ 150 m.|Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.|art. 66 du Code de la route ; AR du 11/10/1976
+## danger|Danger|A|Ralentissez, observez et adaptez votre conduite au danger annoncé. Hors agglomération, le danger se trouve en principe à environ 150 m.|Continuer à la même vitesse et ne réagir qu'au moment où le danger apparaît.|art. 66 du Code de la route ; AM du 11/10/1976
 A1a|Virage dangereux à gauche|Un virage dangereux vers la gauche approche.|Sur une route de campagne, vous freinez avant d'entrer dans la courbe.
 A1b|Virage dangereux à droite|Un virage dangereux vers la droite approche.|Vous réduisez votre vitesse avant un virage masqué par des arbres.
 A1c|Double virage, premier à gauche|Succession de virages dont le premier tourne à gauche.|En Ardenne, la route enchaîne une courbe à gauche puis à droite.
@@ -202,7 +202,7 @@ ZF111|Début de zone cyclable|Zone où les règles des rues cyclables s'applique
 ZF111_|Fin de zone cyclable|Fin de la zone cyclable.|Les règles normales reprennent.
 F117|Zone de basses émissions|Entrée dans une zone où l'accès dépend des émissions du véhicule.|À Anvers ou Gand, vous vérifiez avant d'entrer que votre voiture est admise.|Supposer que toutes les voitures sont admises.
 F118|Fin de zone de basses émissions|Sortie de la zone de basses émissions.|Les conditions d'accès ne s'appliquent plus.
-## additional|Panneaux additionnels|M|Lisez le panneau additionnel avec le signal qu'il complète : il précise qui est concerné.|Lire le signal principal sans son complément.|AR du 11/10/1976
+## additional|Panneaux additionnels|M|Lisez le panneau additionnel avec le signal qu'il complète : il précise qui est concerné.|Lire le signal principal sans son complément.|AM du 11/10/1976
 M1|Concerne les cyclistes|Le signal vise les cyclistes.|Sous un signal, il limite son application aux vélos.
 M2|Excepté cyclistes|Les cyclistes ne sont pas concernés.|Sous un sens interdit, les vélos peuvent entrer.
 M3|Excepté cyclistes et cyclomoteurs classe A|Vélos et cyclomoteurs A exemptés.|Ils peuvent entrer malgré le sens interdit.

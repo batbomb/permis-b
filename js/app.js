@@ -6,27 +6,28 @@ const page=(titre,html)=>{ main.innerHTML=`<h1 tabindex="-1">${titre}</h1>${html
 
 function accueil(){
   const g=P.stats.global(), nb=P.data.questions.filter(q=>q.type==='situation').length, np=P.data.panneaux.length;
-  page('Permis Go',`<section class="hero"><p class="accroche">Votre théorie,<br><em>en toute confiance.</em></p><p class="sous">Gratuit, sans compte, même hors connexion.</p>
+  page('Permis Go',`<section class="hero"><p class="accroche">${L('Votre théorie,','Jouw theorie,')}<br><em>${L('en toute confiance.','met vertrouwen.')}</em></p><p class="sous">${L('Gratuit, sans compte, même hors connexion.','Gratis, zonder account, ook offline.')}</p>
   <svg class="route" viewBox="0 0 320 90" aria-hidden="true"><path d="M0 90L130 8h60l130 82z" fill="#26344f"/><path d="M160 12v10M160 32v16M160 60v30" stroke="#fff" stroke-width="4"/><circle cx="62" cy="30" r="16" fill="#fff" stroke="#e11d2e" stroke-width="6"/><path d="M62 46v30M260 40v36" stroke="#8fa3c4" stroke-width="4"/><path d="M260 8l22 36h-44z" fill="#fff" stroke="#e11d2e" stroke-width="5" stroke-linejoin="round"/></svg>
-  <a class="bouton principal grand" href="#/apprendre">Commencer à apprendre</a></section>
-  <div class="tuiles">${[['examens','examen','Examen blanc','50 questions, 41 pour réussir'],['panneaux','panneau',np+' panneaux','Catalogue illustré'],['questions','liste',P.data.questions.length+' questions',nb+' situations et '+np+' sur les panneaux'],['accessibilite','acces','Accessibilité','Voix, grand texte, dyslexie']].map(([h,i,t,d])=>`<a href="#/${h}">${P.icone(i)}<b>${t}</b><span>${d}</span></a>`).join('')}</div>
-  ${g.reponses?`<p>Vous avez répondu ${g.reponses} fois, avec ${g.pct} % de bonnes réponses. <a href="#/resultats">Voir ma progression</a></p>`:''}
-  <p class="note">Questions d'entraînement originales : ce ne sont pas des questions officielles d'examen. Ce site n'est lié à aucune autorité ni à aucun centre d'examen.</p>`);
+  <a class="bouton principal grand" href="#/apprendre">${L('Commencer à apprendre','Begin met leren')}</a></section>
+  <div class="tuiles">${[['examens','examen',L('Examen blanc','Proefexamen'),L('50 questions, 41 pour réussir','50 vragen, 41 om te slagen')],['panneaux','panneau',np+L(' panneaux',' borden'),L('Catalogue illustré','Geïllustreerde catalogus')],['questions','liste',P.data.questions.length+L(' questions',' vragen'),nb+L(' situations et ',' situaties en ')+np+L(' sur les panneaux',' over borden')],['accessibilite','acces',L('Accessibilité','Toegankelijkheid'),L('Voix, grand texte, dyslexie','Stem, grote tekst, dyslexie')]].map(([h,i,t,d])=>`<a href="#/${h}">${P.icone(i)}<b>${t}</b><span>${d}</span></a>`).join('')}</div>
+  ${g.reponses?`<p>${L(`Vous avez répondu ${g.reponses} fois, avec ${g.pct} % de bonnes réponses.`,`Je hebt ${g.reponses} keer geantwoord, met ${g.pct} % juiste antwoorden.`)} <a href="#/resultats">${L('Voir ma progression','Mijn vooruitgang bekijken')}</a></p>`:''}
+  <a class="bouton merci-lien" href="#/merci">⭐ ${L('Remercier Adil','Adil bedanken')}</a>
+  <p class="note">${L('Questions d\'entraînement originales : ce ne sont pas des questions officielles d\'examen. Ce site n\'est lié à aucune autorité ni à aucun centre d\'examen.','Eigen oefenvragen: dit zijn geen officiële examenvragen. Deze site is niet verbonden aan een overheid of examencentrum.')}</p>`);
 }
 
 function apprendre(){
-  page('Apprendre',`<div class="actions"><a class="bouton principal" href="#/serie/tout">Toutes les matières mélangées</a><a class="bouton" href="#/serie/progressif">Difficulté progressive</a><a class="bouton" href="#/serie/erreurs">Revoir mes erreurs</a></div>
-  <ul class="categories">${P.data.categories.map(c=>{ const s=P.stats.categorie(c.id); return `<li><a href="#/serie/cat/${c.id}"><b>${E(c.nom)}</b><span>${s.vues}/${s.total} vues${s.vues?' · '+s.pct+' % justes':''}${s.maitrisee?' · ✅ maîtrisée':''}</span><progress max="${s.total}" value="${s.justes}" aria-hidden="true"></progress></a></li>`; }).join('')}</ul>`);
+  page(L('Apprendre','Leren'),`<div class="actions"><a class="bouton principal" href="#/serie/tout">${L('Toutes les matières mélangées','Alle onderwerpen gemengd')}</a><a class="bouton" href="#/serie/progressif">${L(L('Difficulté progressive','Oplopende moeilijkheid'),'Oplopende moeilijkheid')}</a><a class="bouton" href="#/serie/erreurs">${L('Revoir mes erreurs','Mijn fouten herhalen')}</a></div>
+  <ul class="categories">${P.data.categories.map(c=>{ const s=P.stats.categorie(c.id); return `<li><a href="#/serie/cat/${c.id}"><b>${E(c.nom)}</b><span>${s.vues}/${s.total} ${L('vues','gezien')}${s.vues?' · '+s.pct+L(' % justes',' % juist'):''}${s.maitrisee?L(' · ✅ maîtrisée',' · ✅ beheerst'):''}</span><progress max="${s.total}" value="${s.justes}" aria-hidden="true"></progress></a></li>`; }).join('')}</ul>`);
 }
 
 let serie=null;
 function demarrerSerie(type,arg){
-  let qs=P.data.questions, titre='Toutes les matières', trier=false;
+  let qs=P.data.questions, titre=L('Toutes les matières','Alle onderwerpen'), trier=false;
   if(type==='cat'){ qs=qs.filter(q=>q.cat===+arg); titre=P.categorie(+arg); trier=true; }
-  else if(type==='erreurs'){ qs=P.stats.erreurs(); titre='Mes erreurs'; }
-  else if(type==='favoris'){ const f=P.stats.get().favoris; qs=qs.filter(q=>f.includes(q.id)); titre='Mes favoris'; }
-  else if(type==='une'){ qs=[P.data.parId[arg]].filter(Boolean); titre='Question'; }
-  else if(type==='progressif'){ titre='Difficulté progressive'; trier=true; }
+  else if(type==='erreurs'){ qs=P.stats.erreurs(); titre=L('Mes erreurs','Mijn fouten'); }
+  else if(type==='favoris'){ const f=P.stats.get().favoris; qs=qs.filter(q=>f.includes(q.id)); titre=L('Mes favoris','Mijn favorieten'); }
+  else if(type==='une'){ qs=[P.data.parId[arg]].filter(Boolean); titre=L('Question','Vraag'); }
+  else if(type==='progressif'){ titre=L('Difficulté progressive','Oplopende moeilijkheid'); trier=true; }
   qs=P.melanger(qs);
   if(trier) qs.sort((a,b)=>a.difficulte-b.difficulte);
   if(type==='tout'||type==='progressif') qs=type==='tout'?qs.slice(0,20):[1,2,3].flatMap(d=>qs.filter(q=>q.difficulte===d).slice(0,7));
@@ -35,134 +36,158 @@ function demarrerSerie(type,arg){
 }
 function question(){
   const s=serie;
-  if(!s.qs.length){ page(s.titre,'<p>Aucune question ici pour le moment.</p><a class="bouton" href="#/apprendre">Retour</a>'); return focus(); }
-  if(s.i>=s.qs.length){ const t=`Série terminée : ${s.ok} bonne(s) réponse(s) sur ${s.qs.length}.`; page(s.titre,`<p class="score">${s.ok} / ${s.qs.length}</p><p>${t}</p><div class="actions"><button class="principal" id="re">Recommencer la série</button><a class="bouton" href="#/apprendre">Autre catégorie</a></div>`); document.getElementById('re').onclick=()=>demarrerSerie(s.type,s.arg); P.a11y.annoncer(t); return focus(); }
+  if(!s.qs.length){ page(s.titre,L('<p>Aucune question ici pour le moment.</p><a class="bouton" href="#/apprendre">Retour</a>','<p>Hier staan nog geen vragen.</p><a class="bouton" href="#/apprendre">Terug</a>')); return focus(); }
+  if(s.i>=s.qs.length){ const t=L(`Série terminée : ${s.ok} bonne(s) réponse(s) sur ${s.qs.length}.`,`Reeks klaar: ${s.ok} van de ${s.qs.length} juist.`); page(s.titre,`<p class="score">${s.ok} / ${s.qs.length}</p><p>${t}</p><div class="actions"><button class="principal" id="re">${L('Recommencer la série','Reeks opnieuw')}</button><a class="bouton" href="#/apprendre">${L('Autre catégorie','Andere categorie')}</a></div>`); document.getElementById('re').onclick=()=>demarrerSerie(s.type,s.arg); P.a11y.annoncer(t); return focus(); }
   const q=s.qs[s.i], ordre=P.ordre(q), fav=P.stats.estFavori(q.id);
-  main.innerHTML=`<div class="entete"><h1 tabindex="-1">${E(s.titre)}</h1><p class="pastille">${s.i+1} / ${s.qs.length}<span class="sr"> questions</span></p></div><progress max="${s.qs.length}" value="${s.i}" aria-label="Progression de la série"></progress>
-  <article class="carte">${P.media(q)}<h2>${E(q.enonce)}</h2><div class="reponses" role="group" aria-label="Réponses">${ordre.map((r,i)=>`<button class="rep" data-r="${r}"><b>${i+1}</b> ${E(q.reponses[r])}</button>`).join('')}</div>
+  main.innerHTML=`<div class="entete"><h1 tabindex="-1">${E(s.titre)}</h1><p class="pastille">${s.i+1} / ${s.qs.length}<span class="sr"> ${L('questions','vragen')}</span></p></div><progress max="${s.qs.length}" value="${s.i}" aria-label="${L('Progression de la série','Voortgang van de reeks')}"></progress>
+  <article class="carte">${P.media(q)}<h2>${E(q.enonce)}</h2><div class="reponses" role="group" aria-label="${L('Réponses','Antwoorden')}">${ordre.map((r,i)=>`<button class="rep" data-r="${r}"><b>${i+1}</b> ${E(q.reponses[r])}</button>`).join('')}</div>
   <div id="retour"></div>
-  <button id="suivant" class="principal grand" hidden>Question suivante</button>
-  <div class="outils"><button id="fav" aria-pressed="${fav}">${P.icone('etoile')}<span>${fav?'En favori':'Favori'}</span></button><button id="melanger">${P.icone('melanger')}<span>Mélanger</span></button></div>${P.barreVoix()}</article>`;
+  <button id="suivant" class="principal grand" hidden>${L('Question suivante','Volgende vraag')}</button>
+  <div class="outils"><button id="fav" aria-pressed="${fav}">${P.icone('etoile')}<span>${fav?L('En favori','Favoriet'):L('Favori','Bewaren')}</span></button><button id="melanger">${P.icone('melanger')}<span>${L('Mélanger','Schudden')}</span></button></div>${P.barreVoix()}</article>`;
   P.texteCourant=P.texteQuestion(q,ordre);
   main.querySelectorAll('.rep').forEach(b=>b.onclick=()=>{
     if(b.getAttribute('aria-disabled')) return;
     const juste=+b.dataset.r===q.correcte; if(juste) s.ok++; P.stats.repondre(q.id,juste);
-    main.querySelectorAll('.rep').forEach(x=>{ x.setAttribute('aria-disabled','true'); if(+x.dataset.r===q.correcte){ x.classList.add('juste'); x.append(' ✓ bonne réponse'); } });
-    if(!juste){ b.classList.add('faux'); b.append(' ✗ votre réponse'); }
-    const t=(juste?'Bonne réponse. ':'Mauvaise réponse. La bonne réponse est : '+q.reponses[q.correcte]+'. ')+q.explication;
-    document.getElementById('retour').innerHTML=`<p class="verdict ${juste?'ok':'ko'}">${juste?'✅ Bonne réponse':'❌ Mauvaise réponse'}</p>${P.correction(q)}`;
+    main.querySelectorAll('.rep').forEach(x=>{ x.setAttribute('aria-disabled','true'); if(+x.dataset.r===q.correcte){ x.classList.add('juste'); x.append(L(' ✓ bonne réponse',' ✓ juist antwoord')); } });
+    if(!juste){ b.classList.add('faux'); b.append(L(' ✗ votre réponse',' ✗ jouw antwoord')); }
+    const t=(juste?L('Bonne réponse. ','Juist. '):L('Mauvaise réponse. La bonne réponse est : ','Fout. Het juiste antwoord is: ')+q.reponses[q.correcte]+'. ')+q.explication;
+    document.getElementById('retour').innerHTML=`<p class="verdict ${juste?'ok':'ko'}">${juste?L('✅ Bonne réponse','✅ Juist antwoord'):L('❌ Mauvaise réponse','❌ Fout antwoord')}</p>${P.correction(q)}`;
     P.texteCourant=t; P.a11y.annoncer(t); if(P.prefs.auto) P.voix.lire(t);
     const n=document.getElementById('suivant'); n.hidden=false; n.focus({preventScroll:true}); n.scrollIntoView({block:'nearest'});
   });
   document.getElementById('suivant').onclick=()=>{ P.voix.stop(); s.i++; question(); };
-  document.getElementById('fav').onclick=ev=>{ const on=P.stats.favori(q.id); const b=ev.currentTarget; b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=on?'En favori':'Favori'; };
+  document.getElementById('fav').onclick=ev=>{ const on=P.stats.favori(q.id); const b=ev.currentTarget; b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=on?L('En favori','Favoriet'):L('Favori','Bewaren'); };
   document.getElementById('melanger').onclick=()=>{ s.qs=s.qs.slice(0,s.i).concat(P.melanger(s.qs.slice(s.i))); question(); };
   focus(); if(P.prefs.auto) P.voix.lire(P.texteCourant);
 }
 function focus(){ const h=main.querySelector('h1'); if(h) h.focus({preventScroll:true}); window.scrollTo(0,0); }
 
 function banque(){
-  page('Toutes les questions',`<div class="filtres"><label>Rechercher <input type="search" id="rech"></label><label>Catégorie <select id="cat"><option value="">Toutes</option>${P.data.categories.map(c=>`<option value="${c.id}">${E(c.nom)}</option>`).join('')}</select></label></div><p id="compte" role="status"></p><ul class="liste" id="liste"></ul><button id="plus">Afficher plus</button>`);
+  page(L('Toutes les questions','Alle vragen'),`<div class="filtres"><label>${L('Rechercher <input type="search" id="rech"></label><label>','Zoeken <input type="search" id="rech"></label><label>')}${L('Catégorie','Categorie')} <select id="cat"><option value="">${L('Toutes','Alle')}</option>${P.data.categories.map(c=>`<option value="${c.id}">${E(c.nom)}</option>`).join('')}</select></label></div><p id="compte" role="status"></p><ul class="liste" id="liste"></ul><button id="plus">${L('Afficher plus','Meer tonen')}</button>`);
   let max=25;
   const maj=()=>{ const t=document.getElementById('rech').value.toLowerCase(), c=+document.getElementById('cat').value;
     const r=P.data.questions.filter(q=>(!c||q.cat===c)&&(!t||(q.enonce+' '+q.reponses[0]).toLowerCase().includes(t)));
-    document.getElementById('compte').textContent=r.length+' question(s)';
-    document.getElementById('liste').innerHTML=r.slice(0,max).map(q=>`<li><a href="#/serie/une/${q.id}">${q.panneau?`<img src="${P.data.panneau[q.panneau].image}" alt="${E(P.data.panneau[q.panneau].visuel)}" loading="lazy">`:''}<span><b>${E(q.enonce)}</b><small>${E(P.categorie(q.cat))} · niveau ${q.difficulte}</small></span></a></li>`).join('');
+    document.getElementById('compte').textContent=r.length+L(' question(s)',' vraag/vragen');
+    document.getElementById('liste').innerHTML=r.slice(0,max).map(q=>`<li><a href="#/serie/une/${q.id}">${q.panneau?`<img src="${P.data.panneau[q.panneau].image}" alt="${E(P.data.panneau[q.panneau].visuel)}" loading="lazy">`:''}<span><b>${E(q.enonce)}</b><small>${E(P.categorie(q.cat))} · ${L('niveau','niveau')} ${q.difficulte}</small></span></a></li>`).join('');
     document.getElementById('plus').hidden=r.length<=max; };
   document.getElementById('rech').oninput=()=>{max=25;maj();}; document.getElementById('cat').onchange=()=>{max=25;maj();};
   document.getElementById('plus').onclick=()=>{max+=50;maj();}; maj();
 }
 
 function panneaux(){
-  page('Panneaux de signalisation',`<div class="filtres"><label>Rechercher un nom ou un code <input type="search" id="rech"></label></div><nav class="puces" aria-label="Familles">${P.data.groupes.map(g=>`<button data-g="${g.id}">${g.nom}</button>`).join('')}</nav>
-  <p class="note">${P.data.panneaux.length} signaux et additionnels du code actuel. Ce catalogue n'est pas exhaustif : certaines variantes (distances, zones, vitesses), les marquages, les signaux lumineux et le matériel de chantier n'y figurent pas.</p><div id="grille"></div>`);
+  page(L('Panneaux de signalisation','Verkeersborden'),`<div class="filtres"><label>${L('Rechercher un nom ou un code','Zoek op naam of code')} <input type="search" id="rech"></label></div><nav class="puces" aria-label="${L('Familles','Families')}">${P.data.groupes.map(g=>`<button data-g="${g.id}">${g.nom}</button>`).join('')}</nav>
+  <p class="note">${P.data.panneaux.length} ${L('signaux et additionnels du code actuel. Ce catalogue n\'est pas exhaustif : certaines variantes (distances, zones, vitesses), les marquages, les signaux lumineux et le matériel de chantier n\'y figurent pas.','borden en onderborden van de huidige wegcode. Deze catalogus is niet volledig: sommige varianten (afstanden, zones, snelheden), wegmarkeringen, verkeerslichten en materiaal voor werken ontbreken.')}</p><div id="grille"></div>`);
   const maj=g=>{ const t=document.getElementById('rech').value.toLowerCase();
-    document.getElementById('grille').innerHTML=P.data.groupes.filter(x=>!g||x.id===g).map(gr=>{ const l=P.data.panneaux.filter(p=>p.groupe===gr.id&&(!t||(p.code+' '+p.nom+' '+p.signification).toLowerCase().includes(t))); return l.length?`<h2>${gr.nom} (${l.length})</h2><ul class="panneaux">${l.map(p=>`<li><a href="#/panneau/${p.id}"><img src="${p.image}" alt="" loading="lazy"><b>${E(p.code)}</b><span>${E(p.nom)}</span></a></li>`).join('')}</ul>`:''; }).join('')||'<p>Aucun panneau trouvé.</p>'; };
+    document.getElementById('grille').innerHTML=P.data.groupes.filter(x=>!g||x.id===g).map(gr=>{ const l=P.data.panneaux.filter(p=>p.groupe===gr.id&&(!t||(p.code+' '+p.nom+' '+p.signification).toLowerCase().includes(t))); return l.length?`<h2>${gr.nom} (${l.length})</h2><ul class="panneaux">${l.map(p=>`<li><a href="#/panneau/${p.id}"><img src="${p.image}" alt="" loading="lazy"><b>${E(p.code)}</b><span>${E(p.nom)}</span></a></li>`).join('')}</ul>`:''; }).join('')||L('<p>Aucun panneau trouvé.</p>','<p>Geen bord gevonden.</p>'); };
   let g='';
   main.querySelectorAll('.puces button').forEach(b=>b.onclick=()=>{ g=g===b.dataset.g?'':b.dataset.g; main.querySelectorAll('.puces button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===g)); maj(g); });
   document.getElementById('rech').oninput=()=>maj(g); maj(g);
 }
 function fiche(id){
   const p=P.data.panneau[id]; if(!p) return panneaux();
-  page(E(p.code+' · '+p.nom),`<article class="carte"><figure class="media panneau"><button class="zoom" data-zoom="${p.image}" data-desc="${E(p.visuel)}" aria-label="Agrandir : ${E(p.visuel)}"><img src="${p.image}" alt=""><span aria-hidden="true">Agrandir</span></button></figure>
-  <dl><dt>Aspect</dt><dd>${E(p.visuel)}</dd><dt>Signification</dt><dd>${E(p.signification)}</dd><dt>Sur la route</dt><dd>${E(p.exemple)}</dd><dt>Règle à respecter</dt><dd>${E(p.regle)}</dd><dt>Erreur fréquente</dt><dd>${E(p.erreur)}</dd><dt>Référence</dt><dd>Signal ${E(p.code)} ; ${E(p.reference)}</dd></dl>
-  <a class="bouton principal" href="#/serie/une/${p.question}">S'entraîner sur ce panneau</a>${P.barreVoix()}</article><p><a href="#/panneaux">← Tous les panneaux</a></p>`);
-  P.texteCourant=`${p.nom}. Aspect : ${p.visuel}. ${p.signification} Exemple : ${p.exemple} ${p.regle} Erreur fréquente : ${p.erreur}`;
+  page(E(p.code+' · '+p.nom),`<article class="carte"><figure class="media panneau"><button class="zoom" data-zoom="${p.image}" data-desc="${E(p.visuel)}" aria-label="${L('Agrandir','Vergroten')} : ${E(p.visuel)}"><img src="${p.image}" alt=""><span aria-hidden="true">${L('Agrandir','Vergroten')}</span></button></figure>
+  <dl><dt>${L('Aspect','Uitzicht')}</dt><dd>${E(p.visuel)}</dd><dt>${L('Signification','Betekenis')}</dt><dd>${E(p.signification)}</dd><dt>${L('Sur la route','Op de weg')}</dt><dd>${E(p.exemple)}</dd><dt>${L('Règle à respecter','Na te leven regel')}</dt><dd>${E(p.regle)}</dd><dt>${L('Erreur fréquente','Veelgemaakte fout')}</dt><dd>${E(p.erreur)}</dd><dt>${L('Référence','Verwijzing')}</dt><dd>${L('Signal','Bord')} ${E(p.code)} ; ${E(p.reference)}</dd></dl>
+  <a class="bouton principal" href="#/serie/une/${p.question}">${L('S\'entraîner sur ce panneau','Oefen met dit bord')}</a>${P.barreVoix()}</article><p><a href="#/panneaux">${L('← Tous les panneaux','← Alle borden')}</a></p>`);
+  P.texteCourant=`${p.nom}. ${L('Aspect','Uitzicht')} : ${p.visuel}. ${p.signification} ${L('Exemple','Voorbeeld')} : ${p.exemple} ${p.regle} ${L('Erreur fréquente','Veelgemaakte fout')} : ${p.erreur}`;
 }
 
 function examens(){
   const h=P.stats.get().examens;
-  page('Examens blancs',`<div class="carte"><ul><li>50 questions, tirées au hasard à chaque essai.</li><li>15 secondes pour répondre, une fois la question lue.</li><li>On part de 50 points : faute grave −5, autre erreur ou absence de réponse −1.</li><li>Réussite à partir de 41 sur 50.</li><li>Pas de retour en arrière, corrections à la fin.</li></ul>
-  <p class="note">Modalités pour la Flandre (et le barème commun belge). La composition exacte d'un examen réel (nombre de questions graves et de panneaux) n'est pas reproduite : ici, 8 questions graves et 10 panneaux.</p>
-  ${P.prefs.sansChrono?'<p><strong>Entraînement adapté activé : sans chronomètre. Ce n\'est pas la condition officielle.</strong></p>':''}
-  <button class="principal grand" id="go">Commencer un examen</button></div>
-  <h2>Historique</h2>${historique(h)}`);
+  page(L('Examens blancs','Proefexamens'),`<div class="carte">${L(`<ul><li>50 questions, tirées au hasard à chaque essai.</li><li>15 secondes pour répondre, une fois la question lue.</li><li>On part de 50 points : faute grave −5, autre erreur ou absence de réponse −1.</li><li>Réussite à partir de 41 sur 50.</li><li>Pas de retour en arrière, corrections à la fin.</li></ul>
+  <p class="note">Modalités pour la Flandre (et le barème commun belge). La composition exacte d'un examen réel (nombre de questions graves et de panneaux) n'est pas reproduite : ici, 8 questions graves et 10 panneaux.</p>`,`<ul><li>50 vragen, bij elke poging willekeurig gekozen.</li><li>15 seconden om te antwoorden nadat de vraag gelezen is.</li><li>Je start met 50 punten: zware fout −5, andere fout of geen antwoord −1.</li><li>Geslaagd vanaf 41 op 50.</li><li>Niet terugkeren, verbetering op het einde.</li></ul>
+  <p class="note">Regels voor Vlaanderen (en de gemeenschappelijke Belgische puntentelling). De exacte samenstelling van een echt examen (aantal zware vragen en borden) wordt niet nagebootst: hier 8 zware vragen en 10 borden.</p>`)}
+  ${P.prefs.sansChrono?L('<p><strong>Entraînement adapté activé : sans chronomètre. Ce n\'est pas la condition officielle.</strong></p>','<p><strong>Aangepaste oefening: zonder timer. Dit is niet de officiële voorwaarde.</strong></p>'):''}
+  <button class="principal grand" id="go">${L('Commencer un examen','Start een examen')}</button></div>
+  <h2>${L('Historique','Geschiedenis')}</h2>${historique(h)}`);
   document.getElementById('go').onclick=()=>P.examen.demarrer();
 }
-const historique=h=>h.length?`<ul class="liste">${h.map(e=>`<li><span>${new Date(e.date).toLocaleString('fr-BE')} : <strong>${e.score}/50</strong> ${e.reussi?'✅ réussi':'❌ échec'} (${e.graves} grave(s))${e.adapte?' · sans chrono':''}</span></li>`).join('')}</ul>`:'<p>Aucun examen pour le moment.</p>';
+const historique=h=>h.length?`<ul class="liste">${h.map(e=>`<li><span>${new Date(e.date).toLocaleString(L('fr-BE','nl-BE'))} : <strong>${e.score}/50</strong> ${e.reussi?L('✅ réussi','✅ geslaagd'):L('❌ échec','❌ niet geslaagd')} (${e.graves} ${L('grave(s)','zware')})${e.adapte?L(' · sans chrono',' · zonder timer'):''}</span></li>`).join('')}</ul>`:L('<p>Aucun examen pour le moment.</p>','<p>Nog geen examen.</p>');
 
 function resultats(){
   const g=P.stats.global(), cats=P.data.categories.map(c=>({c,s:P.stats.categorie(c.id)})), err=P.stats.erreurs().slice(0,8);
-  const liste=l=>l.length?`<ul>${l.map(x=>`<li><a href="#/serie/cat/${x.c.id}">${E(x.c.nom)}</a> (${x.s.pct} %)</li>`).join('')}</ul>`:'<p>Rien pour le moment.</p>';
-  page('Mes résultats',`<dl class="chiffres"><div><dt>Réponses données</dt><dd>${g.reponses}</dd></div><div><dt>Réussite</dt><dd>${g.pct} %</dd></div><div><dt>Examens</dt><dd>${g.examens}</dd></div><div><dt>Meilleur</dt><dd>${g.meilleur==null?'–':g.meilleur+'/50'}</dd></div></dl>
-  <p>Progression : ${g.distinctes} questions différentes sur ${P.data.questions.length}.</p><progress max="${P.data.questions.length}" value="${g.distinctes}" aria-label="Progression totale"></progress>
-  <h2>Catégories maîtrisées</h2>${liste(cats.filter(x=>x.s.maitrisee))}<h2>Catégories à améliorer</h2>${liste(cats.filter(x=>x.s.vues&&x.s.pct<80))}
-  <h2>Dernières erreurs</h2>${err.length?`<ul>${err.map(q=>`<li><a href="#/serie/une/${q.id}">${E(q.panneau?'Panneau '+P.data.panneau[q.panneau].code:q.enonce)}</a></li>`).join('')}</ul><a class="bouton" href="#/serie/erreurs">Revoir toutes mes erreurs</a>`:'<p>Aucune.</p>'}
-  <h2>Favoris</h2><p>${P.stats.get().favoris.length} question(s). <a href="#/favoris">Voir</a></p>
-  <h2>Historique des examens</h2>${historique(P.stats.get().examens)}<p><button id="raz">Effacer toutes mes données</button></p>`);
-  document.getElementById('raz').onclick=()=>{ if(confirm('Effacer statistiques, favoris et réglages sur cet appareil ?')){ P.store.effacer(); Object.assign(P.prefs,P.DEFAUTS); P.a11y.appliquer(); resultats(); } };
+  const liste=l=>l.length?`<ul>${l.map(x=>`<li><a href="#/serie/cat/${x.c.id}">${E(x.c.nom)}</a> (${x.s.pct} %)</li>`).join('')}</ul>`:L('<p>Rien pour le moment.</p>','<p>Nog niets.</p>');
+  page(L('Mes résultats','Mijn resultaten'),`<dl class="chiffres"><div><dt>${L('Réponses données','Antwoorden')}</dt><dd>${g.reponses}</dd></div><div><dt>${L('Réussite','Juist')}</dt><dd>${g.pct} %</dd></div><div><dt>${L('Examens','Examens')}</dt><dd>${g.examens}</dd></div><div><dt>${L('Meilleur','Beste')}</dt><dd>${g.meilleur==null?'–':g.meilleur+'/50'}</dd></div></dl>
+  <p>${L('Progression','Voortgang')} : ${g.distinctes} / ${P.data.questions.length}</p><progress max="${P.data.questions.length}" value="${g.distinctes}" aria-label="${L('Progression totale','Totale voortgang')}"></progress>
+  <h2>${L('Catégories maîtrisées','Beheerste categorieën')}</h2>${liste(cats.filter(x=>x.s.maitrisee))}<h2>${L('Catégories à améliorer','Te verbeteren categorieën')}</h2>${liste(cats.filter(x=>x.s.vues&&x.s.pct<80))}
+  <h2>${L('Dernières erreurs','Laatste fouten')}</h2>${err.length?`<ul>${err.map(q=>`<li><a href="#/serie/une/${q.id}">${E(q.panneau?L('Panneau ','Bord ')+P.data.panneau[q.panneau].code:q.enonce)}</a></li>`).join('')}</ul><a class="bouton" href="#/serie/erreurs">${L('Revoir toutes mes erreurs','Al mijn fouten herhalen')}</a>`:L('<p>Aucune.</p>','<p>Geen.</p>')}
+  <h2>${L('Favoris','Favorieten')}</h2><p>${P.stats.get().favoris.length} ${L('question(s).','vraag/vragen.')} <a href="#/favoris">${L('Voir','Bekijken')}</a></p>
+  <h2>${L('Historique des examens','Examengeschiedenis')}</h2>${historique(P.stats.get().examens)}<p><button id="raz">${L('Effacer toutes mes données','Al mijn gegevens wissen')}</button></p>`);
+  document.getElementById('raz').onclick=()=>{ if(confirm(L('Effacer statistiques, favoris et réglages sur cet appareil ?','Statistieken, favorieten en instellingen op dit toestel wissen?'))){ P.store.effacer(); Object.assign(P.prefs,P.DEFAUTS); P.a11y.appliquer(); resultats(); } };
 }
 function favoris(){
   const f=P.stats.get().favoris.map(i=>P.data.parId[i]).filter(Boolean);
-  page('Mes favoris',f.length?`<a class="bouton principal" href="#/serie/favoris">S'entraîner sur mes favoris</a><ul class="liste">${f.map(q=>`<li><a href="#/serie/une/${q.id}"><span><b>${E(q.panneau?'Panneau '+P.data.panneau[q.panneau].code:q.enonce)}</b></span></a></li>`).join('')}</ul>`:'<p>Aucun favori. Touchez « Ajouter aux favoris » sous une question.</p>');
+  page(L('Mes favoris','Mijn favorieten'),f.length?`<a class="bouton principal" href="#/serie/favoris">${L('S\'entraîner sur mes favoris','Oefen mijn favorieten')}</a><ul class="liste">${f.map(q=>`<li><a href="#/serie/une/${q.id}"><span><b>${E(q.panneau?L('Panneau ','Bord ')+P.data.panneau[q.panneau].code:q.enonce)}</b></span></a></li>`).join('')}</ul>`:L('<p>Aucun favori. Touchez « Ajouter aux favoris » sous une question.</p>','<p>Geen favorieten. Tik op « Bewaren » onder een vraag.</p>'));
 }
 
-function choixModes(){ return `<div class="modes">${Object.entries(P.MODES).map(([k,m])=>`<button data-mode="${k}" aria-pressed="${P.prefs.mode===k}"><b>Mode ${m.nom.toLowerCase()}</b><span>${m.d}</span></button>`).join('')}</div>`; }
-function brancherModes(refaire){ main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{ P.a11y.mode(b.dataset.mode); refaire(); P.a11y.annoncer('Mode '+P.MODES[b.dataset.mode].nom+' activé'); main.querySelector(`[data-mode="${b.dataset.mode}"]`).focus(); }); }
+function choixModes(){ return `<div class="modes">${Object.entries(P.modes()).map(([k,m])=>`<button data-mode="${k}" aria-pressed="${P.prefs.mode===k}"><b>${L('Mode','Modus')} ${m.nom.toLowerCase()}</b><span>${m.d}</span></button>`).join('')}</div>`; }
+function brancherModes(refaire){ main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{ P.a11y.mode(b.dataset.mode); refaire(); P.a11y.annoncer(P.modes()[b.dataset.mode].nom+L(' : activé',': actief')); main.querySelector(`[data-mode="${b.dataset.mode}"]`).focus(); }); }
 function accessibilite(){
-  page('Accessibilité',`${choixModes()}<p><a class="bouton" href="#/parametres">Réglages détaillés</a></p>
-  <h2>Raccourcis clavier</h2><table><tbody>${[['Tab / Maj+Tab','Élément suivant / précédent'],['Entrée ou Espace','Activer'],['1, 2, 3','Choisir une réponse'],['V','Valider (examen)'],['N','Question suivante'],['F','Favori'],['L','Lire'],['P','Pause ou reprise'],['R','Répéter'],['S ou Échap','Arrêter la voix']].map(r=>`<tr><th scope="row"><kbd>${r[0]}</kbd></th><td>${r[1]}</td></tr>`).join('')}</tbody></table>
-  <p>Les raccourcis à une lettre peuvent être désactivés dans les paramètres. Avec NVDA, ils fonctionnent en mode formulaire (NVDA+Espace).</p>
-  <h2>Lecteurs d'écran</h2><p>Le site utilise des titres, des boutons natifs et des annonces pour NVDA et VoiceOver. Si votre lecteur d'écran parle déjà, désactivez la lecture automatique pour éviter deux voix.</p>
-  <h2>Vocabulaire expliqué</h2><dl>${P.VOCABULAIRE.map(v=>`<dt>${v[0]}</dt><dd>${v[1]}</dd>`).join('')}</dl>`);
+  const rac=L([['Tab / Maj+Tab','Élément suivant / précédent'],['Entrée ou Espace','Activer'],['1, 2, 3','Choisir une réponse'],['V','Valider (examen)'],['N','Question suivante'],['F','Favori'],['L','Lire'],['P','Pause ou reprise'],['R','Répéter'],['S ou Échap','Arrêter la voix']],[['Tab / Shift+Tab','Volgend / vorig element'],['Enter of spatie','Activeren'],['1, 2, 3','Antwoord kiezen'],['V','Bevestigen (examen)'],['N','Volgende vraag'],['F','Favoriet'],['L','Voorlezen'],['P','Pauze of hervatten'],['R','Herhalen'],['S of Esc','Stem stoppen']]);
+  page(L('Accessibilité','Toegankelijkheid'),`${choixModes()}<p><a class="bouton" href="#/parametres">${L('Réglages détaillés','Alle instellingen')}</a></p>
+  <h2>${L('Raccourcis clavier','Sneltoetsen')}</h2><table><tbody>${rac.map(r=>`<tr><th scope="row"><kbd>${r[0]}</kbd></th><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+  <p>${L('Les raccourcis à une lettre peuvent être désactivés dans les paramètres. Avec NVDA, ils fonctionnent en mode formulaire (NVDA+Espace).','Sneltoetsen met één letter kun je uitschakelen in de instellingen. Met NVDA werken ze in de formuliermodus (NVDA+spatie).')}</p>
+  <h2>${L('Lecteurs d\'écran','Schermlezers')}</h2><p>${L('Le site utilise des titres, des boutons natifs et des annonces pour NVDA et VoiceOver. Si votre lecteur d\'écran parle déjà, désactivez la lecture automatique pour éviter deux voix.','De site gebruikt titels, echte knoppen en meldingen voor NVDA en VoiceOver. Spreekt je schermlezer al, zet dan automatisch voorlezen uit om twee stemmen te vermijden.')}</p>
+  <h2>${L('Vocabulaire expliqué','Uitleg van woorden')}</h2><dl>${P.vocabulaire().map(v=>`<dt>${v[0]}</dt><dd>${v[1]}</dd>`).join('')}</dl>`);
   brancherModes(accessibilite);
 }
 function parametres(){
   const p=P.prefs;
   const sel=(k,l,o)=>`<label>${l}<select data-p="${k}">${o.map(([v,n])=>`<option value="${E(String(v))}" ${String(p[k])===String(v)?'selected':''}>${E(n)}</option>`).join('')}</select></label>`;
   const chk=(k,l)=>`<label class="case"><input type="checkbox" data-p="${k}" ${p[k]?'checked':''}> ${l}</label>`;
-  page('Paramètres',`${choixModes()}<form class="reglages" onsubmit="return false">
-  <label>Taille du texte : <output id="t">${p.taille} %</output><input type="range" data-p="taille" min="90" max="220" step="5" value="${p.taille}"></label>
-  ${sel('police','Police',[['atkinson','Très lisible (Atkinson Hyperlegible)'],['dyslexic','Adaptée à la dyslexie (OpenDyslexic)'],['systeme','Police de l\'appareil']])}
-  ${sel('theme','Apparence',[['auto','Selon l\'appareil'],['clair','Claire'],['sombre','Mode sombre']])}
-  ${sel('couleur','Couleur principale',[['vert','Vert'],['bleu','Bleu'],['violet','Violet']])}
-  ${chk('contraste','Contraste élevé')}${chk('espLettres','Espacer les caractères')}${chk('espLignes','Espacer les lignes')}${chk('animations','Animations')}
-  ${chk('voix','Lecture vocale')}${chk('auto','Lecture automatique')}
-  <label>Vitesse de lecture : <output id="v">${p.vitesse}×</output><input type="range" data-p="vitesse" min="0.6" max="1.6" step="0.1" value="${p.vitesse}"></label>
-  ${sel('voixNom','Voix française',[['','Automatique'],...P.voix.liste().map(v=>[v.name,v.name+' ('+v.lang+')'])])}
-  <button type="button" id="essai">Tester la voix</button>
-  <p class="note" id="diagnostic" role="status">${E(P.voix.dispo?P.voix.etat():'Lecture vocale indisponible dans ce navigateur.')}</p>
-  ${chk('raccourcis','Raccourcis clavier à une touche')}${chk('sansChrono','Examen sans chronomètre (entraînement adapté, non officiel)')}</form>`);
+  page(L('Paramètres','Instellingen'),`${choixModes()}<form class="reglages" onsubmit="return false">
+  <label>${L('Taille du texte :','Tekstgrootte:')} <output id="t">${p.taille} %</output><input type="range" data-p="taille" min="90" max="220" step="5" value="${p.taille}"></label>
+  ${sel('police',L('Police','Lettertype'),[['atkinson',L('Très lisible (Atkinson Hyperlegible)','Zeer leesbaar (Atkinson Hyperlegible)')],['dyslexic',L('Adaptée à la dyslexie (OpenDyslexic)','Dyslexievriendelijk (OpenDyslexic)')],['systeme',L('Police de l\'appareil','Lettertype van het toestel')]])}
+  ${sel('theme',L('Apparence','Weergave'),[['auto',L('Selon l\'appareil','Volgens het toestel')],['clair',L('Claire','Licht')],['sombre',L('Mode sombre','Donker')]])}
+  ${sel('couleur',L('Couleur principale','Hoofdkleur'),[['vert',L('Vert','Groen')],['bleu',L('Bleu','Blauw')],['violet',L('Violet','Paars')]])}
+  ${chk('contraste',L('Contraste élevé','Hoog contrast'))}${chk('espLettres',L('Espacer les caractères','Ruimte tussen letters'))}${chk('espLignes',L('Espacer les lignes','Ruimte tussen regels'))}${chk('animations',L('Animations','Animaties'))}
+  ${chk('voix',L('Lecture vocale','Voorlezen'))}${chk('auto',L('Lecture automatique','Automatisch voorlezen'))}
+  <label>${L('Vitesse de lecture :','Leessnelheid:')} <output id="v">${p.vitesse}×</output><input type="range" data-p="vitesse" min="0.6" max="1.6" step="0.1" value="${p.vitesse}"></label>
+  ${sel('voixNom',L('Voix française','Nederlandse stem'),[['',L('Automatique','Automatisch')],...P.voix.liste().map(v=>[v.name,v.name+' ('+v.lang+')'])])}
+  <button type="button" id="essai">${L('Tester la voix','Stem testen')}</button>
+  <p class="note" id="diagnostic" role="status">${E(P.voix.dispo?P.voix.etat():L('Lecture vocale indisponible dans ce navigateur.','Voorlezen is niet beschikbaar in deze browser.'))}</p>
+  ${chk('raccourcis',L('Raccourcis clavier à une touche','Sneltoetsen met één toets'))}${chk('sansChrono',L('Examen sans chronomètre (entraînement adapté, non officiel)','Examen zonder timer (aangepaste oefening, niet officieel)'))}</form>`);
   brancherModes(parametres);
-  main.querySelectorAll('[data-p]').forEach(el=>el.oninput=()=>{ const k=el.dataset.p; p[k]=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value; P.savePrefs(); P.a11y.appliquer(); if(k==='taille') document.getElementById('t').textContent=p.taille+' %'; if(k==='vitesse') document.getElementById('v').textContent=p.vitesse+'×'; if(k==='voix'&&!p.voix) P.voix.stop(); });
-  document.getElementById('essai').onclick=()=>P.voix.lire('Bonjour. Ceci est la voix de Permis Go.');
+  main.querySelectorAll('[data-p]').forEach(el=>el.oninput=()=>{ const k=el.dataset.p; p[k]=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value; P.savePrefs(); P.a11y.appliquer(); if(k==='theme') statique(); if(k==='taille') document.getElementById('t').textContent=p.taille+' %'; if(k==='vitesse') document.getElementById('v').textContent=p.vitesse+'×'; if(k==='voix'&&!p.voix) P.voix.stop(); });
+  document.getElementById('essai').onclick=()=>P.voix.lire(L('Bonjour. Ceci est la voix de Permis Go.','Hallo. Dit is de stem van Permis Go.'));
+}
+
+function merci(){
+  page(L('Remercier Adil','Adil bedanken'),`<section class="carte merci"><p class="etoiles" aria-hidden="true">★★★★★</p>
+  <p>${L('Permis Go est gratuit. S\'il vous a aidé, laissez une note et un petit mot à Adil.','Permis Go is gratis. Heeft het je geholpen? Geef Adil een score en een kort berichtje.')}</p>
+  <a class="bouton principal grand" href="https://forms.gle/t68R6fGukWY1ep9J6" target="_blank" rel="noopener">${L('Donner une note','Geef een score')}</a>
+  <p class="note">${L('Le formulaire Google s\'ouvre dans un nouvel onglet. Une connexion internet est nécessaire. N\'y mettez pas de données sensibles.','Het Google-formulier opent in een nieuw tabblad. Je hebt internet nodig. Vul geen gevoelige gegevens in.')}</p></section>`);
+}
+
+// Langue et thème
+function statique(){
+  document.documentElement.lang=L('fr-BE','nl-BE');
+  document.querySelectorAll('[data-nl]').forEach(el=>{ if(!el.dataset.fr) el.dataset.fr=el.innerHTML; el.innerHTML=L(el.dataset.fr,el.dataset.nl); });
+  const b=document.getElementById('langue'); b.textContent=L('NL','FR'); b.setAttribute('aria-label',L('Nederlands','Français')); b.lang=L('nl','fr');
+  const s=document.documentElement.dataset.theme==='sombre';
+  const t=document.getElementById('theme'); t.innerHTML=P.icone(s?'soleil':'lune'); t.setAttribute('aria-label',s?L('Passer au thème clair','Licht thema'):L('Passer au thème sombre','Donker thema'));
+}
+async function changerLangue(){
+  if(P.examen.e && !confirm(L('Abandonner l\'examen en cours ?','Het lopende examen stoppen?'))) return;
+  const ancienne=P.prefs.langue; P.voix.stop(); P.prefs.langue=ancienne==='nl'?'fr':'nl'; P.prefs.voixNom='';
+  try{ await P.charger(); }catch(e){ P.prefs.langue=ancienne; return; }
+  P.savePrefs(); statique(); P.router();
 }
 
 P.router=function(){
   const [r='accueil',a,b]=location.hash.replace(/^#\/?/,'').split('/');
   P.examen.arreter(); P.voix.stop(); document.getElementById('loupe').close();
-  const vues={accueil,apprendre,questions:banque,panneaux,examens,resultats,favoris,accessibilite,parametres};
+  const vues={merci,accueil,apprendre,questions:banque,panneaux,examens,resultats,favoris,accessibilite,parametres};
   if(r==='serie') demarrerSerie(a,b); else { if(r==='panneau') fiche(a); else (vues[r]||accueil)(); focus(); }
   document.querySelectorAll('nav.menu a').forEach(x=>{ const on=x.getAttribute('href')==='#/'+(r==='panneau'?'panneaux':r==='serie'?'apprendre':r||'accueil'); on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'); });
   document.getElementById('menu').classList.remove('ouvert'); document.getElementById('burger').setAttribute('aria-expanded','false');
-  document.title=(main.querySelector('h1')?.textContent||'Accueil')+' · Permis Go';
+  document.title=(main.querySelector('h1')?.textContent||L('Accueil','Start'))+' · Permis Go';
 };
 
 document.addEventListener('click',ev=>{
   const z=ev.target.closest('[data-zoom]'); if(z){ const d=document.getElementById('loupe'); d.querySelector('img').src=z.dataset.zoom; d.querySelector('img').alt=z.dataset.desc; d.querySelector('p').textContent=z.dataset.desc; d.showModal(); }
   const v=ev.target.closest('[data-v]'); if(v){ const a=v.dataset.v; if(a==='lire') P.voix.lire(P.texteCourant); else P.voix[a](); }
   const l=ev.target.closest('a[href^="#/"]');
-  if(l && P.examen.e && !confirm('Abandonner l\'examen en cours ?')){ ev.preventDefault(); return; }
+  if(l && P.examen.e && !confirm(L('Abandonner l\'examen en cours ?','Het lopende examen stoppen?'))){ ev.preventDefault(); return; }
   if(l && l.getAttribute('href')===location.hash) P.router();
 });
 document.addEventListener('keydown',ev=>{
@@ -175,12 +200,15 @@ document.addEventListener('keydown',ev=>{
 });
 document.getElementById('burger').onclick=ev=>{ const o=document.getElementById('menu').classList.toggle('ouvert'); ev.currentTarget.setAttribute('aria-expanded',o); };
 document.getElementById('fermer-son').onclick=()=>{ document.getElementById('aide-son').hidden=true; };
+document.addEventListener('click',ev=>{ if(ev.target.closest('[data-mode],#raz')) setTimeout(statique,0); });
 if(P.voix.dispo) speechSynthesis.onvoiceschanged=()=>{ if(location.hash==='#/parametres'){ const s=main.querySelector('[data-p=voixNom]'); if(s && s.options.length===1) P.voix.liste().forEach(v=>s.add(new Option(v.name+' ('+v.lang+')',v.name))); } };
 document.getElementById('passer').onclick=ev=>{ ev.preventDefault(); main.focus(); };
 window.addEventListener('beforeunload',ev=>{ if(P.examen.e){ ev.preventDefault(); ev.returnValue=''; } });
-if(new Date()>=new Date('2027-06-01')) document.getElementById('alerte').innerHTML='<strong>Attention :</strong> le nouveau Code de la voie publique est entré en vigueur le 1er juin 2027. Ce contenu suit l\'ancien code et doit être mis à jour.';
-P.a11y.appliquer();
+if(new Date()>=new Date('2027-06-01')) document.getElementById('alerte').innerHTML=L('<strong>Attention :</strong> le nouveau Code de la voie publique est entré en vigueur le 1er juin 2027. Ce contenu suit l\'ancien code et doit être mis à jour.','<strong>Let op:</strong> de nieuwe Code van de openbare weg geldt sinds 1 juni 2027. Deze inhoud volgt de oude wegcode en moet bijgewerkt worden.');
+document.getElementById('langue').onclick=changerLangue;
+document.getElementById('theme').onclick=()=>{ P.prefs.theme=document.documentElement.dataset.theme==='sombre'?'clair':'sombre'; P.savePrefs(); P.a11y.appliquer(); statique(); if(location.hash==='#/parametres') P.router(); };
+P.a11y.appliquer(); statique();
 P.charger().then(()=>{ window.addEventListener('hashchange',P.router); P.router(); })
- .catch(()=>{ main.innerHTML='<h1>Chargement impossible</h1><p>Ouvrez le site depuis son adresse web (GitHub Pages) ou un serveur local, pas en double-cliquant sur le fichier.</p>'; });
+ .catch(()=>{ main.innerHTML=L('<h1>Chargement impossible</h1><p>Ouvrez le site depuis son adresse web (GitHub Pages) ou un serveur local, pas en double-cliquant sur le fichier.</p>','<h1>Laden mislukt</h1><p>Open de site via het webadres (GitHub Pages) of een lokale server, niet door op het bestand te dubbelklikken.</p>'); });
 if('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('service-worker.js').catch(()=>{});
 })();

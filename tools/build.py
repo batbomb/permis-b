@@ -51,12 +51,14 @@ for i,s in enumerate(signs):
         if o['nom'] not in d: d.append(o['nom'])
         if len(d)==2: break
     q={"id":f"S{i+1:04d}","cat":GCAT[s['groupe']],"enonce":"Que signifie ce panneau ?","reponses":[s['nom'],*d],"correcte":0,"explication":s['signification']+' '+s['regle'],"illustration":None,"panneau":s['id'],"difficulte":1 if s['groupe'] in('danger','mandatory') else 2,"grave":False,"reference":s['code']+' ; '+s['reference'],"source":SRC['code'],"verifie":DATE,"type":"panneau"}
-    qs.append(q); s['question']=q['id']
+    qs.append(q); s['question']=q['id']; s['_d']=d
 assert len({q['id'] for q in qs})==len(qs)
+exec(open('tools/build_nl.py').read())
+for s in signs: s.pop('_d')
 def dump(n,o): json.dump(o,open(n,'w'),ensure_ascii=False,indent=1)
 dump('data/questions.json',qs); dump('data/signs.json',{"groupes":groups,"panneaux":signs}); dump('data/categories.json',[{"id":i+1,"nom":c} for i,c in enumerate(CATS)]); dump('data/illustrations.json',ill)
 for i in range(1,39): assert any(q['cat']==i for q in qs),i
-files=['./','index.html','manifest.json','css/style.css']+sorted(glob.glob('js/*.js'))+sorted(glob.glob('data/*.json'))+sorted(f for f in glob.glob('assets/**/*',recursive=True) if os.path.isfile(f))
+files=['./','index.html','manifest.json','css/style.css']+sorted(glob.glob('js/*.js'))+sorted(glob.glob('data/*.json')+glob.glob('data/nl/*.json'))+sorted(f for f in glob.glob('assets/**/*',recursive=True) if os.path.isfile(f))
 files=[f for f in files if f!='data/sources-state.json']
 h=hashlib.sha1()
 for f in files[1:]:

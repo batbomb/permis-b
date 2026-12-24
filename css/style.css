@@ -102,3 +102,8 @@ progress::-webkit-progress-bar{background:var(--bord)}progress::-webkit-progress
 .liste li{padding:.9rem 0}
 footer{padding:1.5rem 1.1rem 2rem;text-align:center;line-height:1.6}
 @media(max-width:22rem){.voix{grid-template-columns:1fr 1fr}.outils{grid-template-columns:1fr}}
+
+.commandes{display:flex;gap:.5rem;align-items:center}#langue,#theme{min-width:2.75rem;padding:.45rem .6rem}
+@media(max-width:30rem){.sr-mobile{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header{gap:.5rem;padding-left:.9rem;padding-right:.9rem}.marque{font-size:1rem}}
+.merci{text-align:center}.etoiles{font-size:2.4rem;color:#f5b301;letter-spacing:.2rem;margin:0}.merci-lien{width:100%;margin-top:.9rem}
+.tuiles>*{min-width:0;overflow-wrap:anywhere;hyphens:auto}@media(max-width:30rem){html[lang^=nl] .tuiles b,html[lang^=nl] .tuiles strong{font-size:.92rem}}

@@ -1,0 +1,154 @@
+[
+ {
+  "id": 1,
+  "nom": "Gevaarsborden"
+ },
+ {
+  "id": 2,
+  "nom": "Verbodsborden"
+ },
+ {
+  "id": 3,
+  "nom": "Gebodsborden"
+ },
+ {
+  "id": 4,
+  "nom": "Aanwijzingsborden"
+ },
+ {
+  "id": 5,
+  "nom": "Voorrangsborden"
+ },
+ {
+  "id": 6,
+  "nom": "Stilstaan- en parkeerborden"
+ },
+ {
+  "id": 7,
+  "nom": "Wegmarkeringen"
+ },
+ {
+  "id": 8,
+  "nom": "Verkeerslichten"
+ },
+ {
+  "id": 9,
+  "nom": "Voorrangsregels"
+ },
+ {
+  "id": 10,
+  "nom": "Kruispunten"
+ },
+ {
+  "id": 11,
+  "nom": "Rotondes"
+ },
+ {
+  "id": 12,
+  "nom": "Snelheidsbeperkingen"
+ },
+ {
+  "id": 13,
+  "nom": "Inhalen"
+ },
+ {
+  "id": 14,
+  "nom": "Van richting veranderen"
+ },
+ {
+  "id": 15,
+  "nom": "Autosnelwegen"
+ },
+ {
+  "id": 16,
+  "nom": "Gewone wegen"
+ },
+ {
+  "id": 17,
+  "nom": "Veiligheidsafstanden"
+ },
+ {
+  "id": 18,
+  "nom": "Stilstaan en parkeren"
+ },
+ {
+  "id": 19,
+  "nom": "Oversteekplaatsen voor voetgangers"
+ },
+ {
+  "id": 20,
+  "nom": "Fietsers"
+ },
+ {
+  "id": 21,
+  "nom": "Motorrijders"
+ },
+ {
+  "id": 22,
+  "nom": "Openbaar vervoer"
+ },
+ {
+  "id": 23,
+  "nom": "Voetgangers en kwetsbare weggebruikers"
+ },
+ {
+  "id": 24,
+  "nom": "Prioritaire voertuigen"
+ },
+ {
+  "id": 25,
+  "nom": "Alcohol achter het stuur"
+ },
+ {
+  "id": 26,
+  "nom": "Drugs en geneesmiddelen"
+ },
+ {
+  "id": 27,
+  "nom": "Vermoeidheid en afleiding"
+ },
+ {
+  "id": 28,
+  "nom": "Weersomstandigheden"
+ },
+ {
+  "id": 29,
+  "nom": "Veiligheidsuitrusting"
+ },
+ {
+  "id": 30,
+  "nom": "Verplichte documenten"
+ },
+ {
+  "id": 31,
+  "nom": "Overtredingen en straffen"
+ },
+ {
+  "id": 32,
+  "nom": "Ongevallen en eerste hulp"
+ },
+ {
+  "id": 33,
+  "nom": "Tunnels"
+ },
+ {
+  "id": 34,
+  "nom": "Overwegen"
+ },
+ {
+  "id": 35,
+  "nom": "Kinderen"
+ },
+ {
+  "id": 36,
+  "nom": "Defensief rijden"
+ },
+ {
+  "id": 37,
+  "nom": "Belgische bijzonderheden"
+ },
+ {
+  "id": 38,
+  "nom": "Specifieke regels in Vlaanderen"
+ }
+]

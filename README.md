@@ -1,5 +1,7 @@
 # Permis Go
 
+Disponible en français et en néerlandais (bouton NL/FR), thème clair ou sombre. Les textes néerlandais sont dans `tools/content/nl/`.
+
 Site gratuit et statique pour préparer l'examen théorique du permis B (Flandre, en français). Sans compte, sans serveur, utilisable hors connexion.
 
 ## Mettre en ligne (gratuit, sans programmer, sur un ordinateur)

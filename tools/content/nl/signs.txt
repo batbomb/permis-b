@@ -1,0 +1,226 @@
+## danger|Gevaar|A|Vertraag, kijk goed uit en pas uw rijgedrag aan het aangekondigde gevaar aan. Buiten de bebouwde kom bevindt het gevaar zich in principe op ongeveer 150 m.|Met dezelfde snelheid doorrijden en pas reageren als het gevaar opduikt.|art. 66 van de wegcode; MB van 11/10/1976
+A1a|Gevaarlijke bocht naar links|Er komt een gevaarlijke bocht naar links.|Op een landweg remt u voordat u de bocht inrijdt.
+A1b|Gevaarlijke bocht naar rechts|Er komt een gevaarlijke bocht naar rechts.|U mindert vaart voor een bocht die door bomen aan het zicht onttrokken is.
+A1c|Dubbele bocht, de eerste naar links|Opeenvolging van bochten waarvan de eerste naar links gaat.|In de Ardennen volgt op een bocht naar links een bocht naar rechts.
+A1d|Dubbele bocht, de eerste naar rechts|Opeenvolging van bochten waarvan de eerste naar rechts gaat.|U blijft rechts rijden en snijdt geen enkele bocht af.
+A3|Gevaarlijke daling|Steile afdaling; het percentage geeft de helling aan.|U schakelt terug om op de motor te remmen.
+A5|Steile helling|Steile klim; het percentage geeft de helling aan.|U schakelt terug voordat de motor het moeilijk krijgt.
+A7a|Rijbaanversmalling aan beide zijden|De rijbaan versmalt links en rechts.|Voor een smalle brug vertraagt u en let u op de tegenliggers.
+A7b|Rijbaanversmalling links|De rijbaan versmalt aan de linkerkant.|Een vluchtheuvel beperkt de beschikbare breedte links.
+A7c|Rijbaanversmalling rechts|De rijbaan versmalt aan de rechterkant.|U anticipeert op een uitwijking naar links zonder te hinderen.
+A9|Beweegbare brug|Ophaal- of draaibrug: het verkeer kan worden stilgelegd.|Bij een kanaal bereidt u zich voor om te stoppen aan de lichten.
+A11|Kaai of oever|De weg komt uit op een kaai of een oever.|In een havengebied vertraagt u sterk.
+A13|Oneffen rijbaan|Kuilen, ezelsruggen of vervormd wegdek.|U vertraagt om de wielen op de grond te houden.
+A14|Verhoogde inrichting|Een of meer verhoogde inrichtingen worden aangekondigd.|Bij een school vertraagt u voor het plateau.
+A15|Glibberige rijbaan|De wegligging kan sterk verminderd zijn.|Bij regen vergroot u de afstand en vermijdt u bruuske handelingen.
+A17|Kiezelprojectie|Er kunnen steentjes opspatten.|Na wegwerken vertraagt u en houdt u meer afstand.
+A19|Vallende stenen|Er kunnen stenen vallen of op de weg liggen.|Langs een rotswand blijft u aandachtig en vermijdt u te stoppen.
+A21|Oversteekplaats voor voetgangers|Aankondiging van een oversteekplaats voor voetgangers.|U houdt de trottoirs in het oog en bereidt u voor om te remmen.
+A23|Kinderen|Plaats waar veel kinderen komen.|Bij een speelplein vertraagt u: een kind kan plots opduiken.
+A25|Oversteekplaats voor fietsers|Aankondiging van een oversteekplaats voor fietsers en bromfietsers.|Een fietspad kruist de weg na een bocht.
+A27|Overstekend groot wild|Kans op overstekend wild.|Bij valavond in het bos mindert u vaart.
+A29|Overstekend vee|Kans op overstekend vee.|Bij een boerderij bent u klaar om te stoppen.
+A31|Werken|Werken op de openbare weg.|U volgt de tijdelijke markeringen en beschermt de arbeiders door te vertragen.
+A33|Verkeerslichten|Er worden driekleurige verkeerslichten aangekondigd.|Na de top van een helling anticipeert u op een file aan het licht.
+A35|Laagvliegende vliegtuigen|Vliegtuigen kunnen u verrassen wanneer ze overvliegen.|Bij een luchthaven houdt u de ogen op de weg.
+A37|Zijwind|Kans op hevige windstoten van opzij.|Op een viaduct houdt u het stuur stevig vast.
+A39|Tweerichtingsverkeer|U zult tegenliggers kruisen.|Na een eenrichtingsstraat houdt u rechts.
+A41|Overweg met slagbomen|Overweg uitgerust met slagbomen.|U rijdt de sporen alleen op als u ze volledig kunt vrijmaken.
+A43|Overweg zonder slagbomen|Overweg zonder slagbomen.|U vertraagt, kijkt naar beide kanten en neemt de lichten in acht.
+A45|Overweg met enkel spoor|Andreaskruis geplaatst aan de overweg, enkel spoor.|U stopt voor het kruis als er een trein nadert.|Denken dat het om een gewone waarschuwing gaat die ver van de overweg staat.
+A47|Overweg met twee of meer sporen|Dubbel andreaskruis: minstens twee spoorwegsporen.|Nadat een trein voorbij is, controleert u of er geen andere aankomt.|Vertrekken zodra de eerste trein voorbij is.
+A49|Kruising van tramsporen|Tramsporen kruisen de weg op de rijbaan.|In de stad stopt u nooit op de sporen.
+A50|Files|Kans op files.|Op de autosnelweg vertraagt u tijdig en houdt u uw achteruitkijkspiegel in de gaten.
+A51|Ander gevaar|Gevaar dat door een onderbord wordt verduidelijkt.|Het bord onder het verkeersbord vermeldt bijvoorbeeld de uitrit van een fabriek.
+## priority|Voorrang|B|Pas de aangegeven voorrangsregel toe en rijd alleen verder als u dat kunt doen zonder te hinderen.|Denken dat voorrang hebben betekent dat u niet hoeft te kijken.|art. 12 en 67 van de wegcode
+B1|Voorrang verlenen|U moet voorrang verlenen aan de bestuurders op de weg die u oprijdt.|Bij het naderen van een gewestweg vertraagt u en laat u het verkeer voorgaan.|Altijd stoppen terwijl dat alleen nodig is als het vereist is, of zich toch ertussen wringen.
+B3|Vooraankondiging voorrang verlenen|Staat vooraf met een afstandsbord: er komt een bord voorrang verlenen aan.|U past uw snelheid al 200 m voor het kruispunt aan.
+B5|Stop|Volledig stoppen verplicht en daarna voorrang verlenen.|U brengt de auto tot stilstand aan de stopstreep, ook al lijkt de weg vrij.|Traag over de streep rijden zonder volledig te stoppen.
+B7|Vooraankondiging stop|Staat vooraf met een afstandsbord: er komt een stopbord aan.|U begint te vertragen voor het kruispunt.
+B9|Voorrangsweg|U rijdt op een voorrangsweg tot aan het eindbord.|Op de volgende kruispunten verlenen de bestuurders van de zijwegen u voorrang.
+B11|Einde van de voorrangsweg|De voorrangsweg houdt op.|Op het volgende kruispunt past u de voorrang van rechts toe als niets anders is aangegeven.|Blijven denken dat u voorrang hebt.
+B13|Vooraankondiging einde voorrangsweg|Het einde van de voorrangsweg is nabij.|U bereidt zich voor op andere voorrangsregels.
+B15|Voorrang op het volgende kruispunt|U hebt alleen op dit kruispunt voorrang.|Een straatje komt uit op uw weg: de gebruikers ervan moeten u voorrang verlenen.|Denken dat de voorrang ook op de volgende kruispunten geldt.
+B17|Voorrang van rechts|Op het volgende kruispunt geldt de voorrang van rechts.|U vertraagt en laat het voertuig van rechts voorgaan.
+B19|Voorrang verlenen aan tegenliggers|In een smalle doorgang hebben de tegenliggers voorrang.|Voor een smalle brug wacht u tot de weg vrij is.|Verwarren met het blauwe bord B21.
+B21|Voorrang ten opzichte van tegenliggers|In een smalle doorgang hebt u voorrang.|U rijdt voorzichtig verder nadat u hebt nagegaan dat de tegenligger stopt.
+B22|Fietsers: rechts afslaan aan het licht|Fietsers mogen bij rood of oranje rechts afslaan als ze voorrang verlenen.|Als autobestuurder blijft u stilstaan voor het rode licht.|Denken dat het bord ook voor auto's geldt.
+B23|Fietsers: rechtdoor aan het licht|Fietsers mogen bij rood of oranje rechtdoor rijden als ze voorrang verlenen.|Met de auto wacht u op groen.|De fietser nadoen.
+## prohibition|Verbod|C|Neem het verbod in acht vanaf het verkeersbord. Tenzij anders aangegeven, geldt het tot aan het volgende kruispunt of het eindbord.|Het onderbord negeren dat het verbod verduidelijkt of beperkt.|art. 68 van de wegcode
+C1|Verboden richting|Verboden richting voor iedere bestuurder.|Aan de uitgang van een eenrichtingsstraat staat dit bord.|Toch even enkele meters inrijden om te parkeren.
+C3|Verboden toegang in beide richtingen|Verboden toegang in beide richtingen voor iedere bestuurder.|Bij een afgesloten straat staat vaak de vermelding uitgezonderd plaatselijk verkeer.
+C5|Verboden voor auto's|Verboden voor motorvoertuigen met meer dan twee wielen en motorfietsen met zijspan.|Met de auto zoekt u een andere route.
+C5___C7|Verboden voor auto's en motorfietsen|Verboden voor motorvoertuigen met meer dan twee wielen en voor motorfietsen.|Fietsers mogen door, auto's en motorfietsen niet.
+C5___C7___C9|Verboden voor alle motorvoertuigen|Auto's, motorfietsen en bromfietsen verboden.|Een weg blijft open voor fietsers.
+C6|Verboden voor quads|Verboden toegang voor quads.|De bestuurder van een quad moet rechtsomkeer maken.
+C7|Verboden voor motorfietsen|Verboden toegang voor motorfietsen.|Een motorfiets mag de straat niet inrijden.
+C9|Verboden voor bromfietsen|Verboden toegang voor bromfietsen.|Een bromscooter klasse B moet elders rijden.
+C11|Verboden voor fietsers|Verboden toegang voor fietsers.|Een fietser moet afstappen of een andere route nemen.
+C11___C9|Verboden voor fietsen en bromfietsen|Verboden toegang voor fietsers en bromfietsers.|Een wegtunnel is verboden voor lichte tweewielers.
+C13|Verboden voor gespannen|Verboden toegang voor gespannen.|Een koets mag er niet in.
+C15|Verboden voor ruiters|Verboden toegang voor ruiters.|Op een stadsweg is doorgang te paard verboden.
+C17|Verboden voor handkarren|Verboden toegang voor bestuurders van handkarren.|Een handkar mag deze weg niet nemen.
+C19|Verboden voor voetgangers|Verboden toegang voor voetgangers.|Aan de oprit van een snelle weg mogen voetgangers niet door.
+C21|Maximale massa|Verboden toegang voor voertuigen waarvan de massa in beladen toestand hoger is dan aangegeven.|Een kleine brug is beperkt tot 5,5 t.
+C22|Verboden voor autocars|Verboden toegang voor autocars.|Een toeristenbus moet om een historisch centrum heen rijden.
+C23|Verboden voor vrachtwagens|Verboden toegang voor de bedoelde voertuigen voor goederenvervoer.|Een woonstraat weert doorgaand vrachtverkeer.
+C24a|Verboden voor gevaarlijke goederen|Verboden toegang voor voertuigen die gesignaleerde gevaarlijke goederen vervoeren.|Voor een tunnel neemt een tankwagen de omleiding.
+C24b|Verboden voor ontvlambare of ontplofbare stoffen|Verboden toegang voor bepaald vervoer van ontplofbare of ontvlambare stoffen.|Een explosieve lading rijdt niet door het dorp.
+C24c|Verboden voor waterverontreinigende goederen|Bescherming van een waterwinningsgebied.|Een tankwagen met vervuilend product vermijdt de zone.
+C25|Maximale lengte|Verboden toegang voor voertuigen die langer zijn dan aangegeven, lading inbegrepen.|Met een aanhangwagen controleert u de totale lengte.|De aanhangwagen of de lading vergeten.
+C27|Maximale breedte|Verboden toegang voor voertuigen die breder zijn dan aangegeven.|Een chicane beperkt de breedte tot 2,50 m.
+C29|Maximale hoogte|Verboden toegang voor voertuigen die hoger zijn dan aangegeven.|Met een dakkoffer controleert u de hoogte voor een parking.|De fietsendrager of de dakkoffer vergeten.
+C31|Afslaan verboden|Verbod om op het volgende kruispunt af te slaan in de richting van de pijl.|De doorstreepte pijl naar links verplicht u om verderop af te slaan.
+C33|Keren verboden|Keren verboden tot en met het volgende kruispunt.|U rijdt een blokje om.
+C35|Inhaalverbod|Verbod om een voertuig met meer dan twee wielen of een gespan links in te halen, tot aan het volgende kruispunt.|U blijft achter een trage auto voor een bocht.|Denken dat dit bord alleen ook het inhalen van een motorfiets verbiedt.
+C37|Einde van het inhaalverbod|Het inhaalverbod houdt op.|U mag inhalen als aan de andere voorwaarden is voldaan.|Inhalen zonder de zichtbaarheid te controleren.
+C39|Inhaalverbod voor vrachtwagens|Bestuurders van zware voertuigen (meer dan 3,5 t) mogen niet inhalen.|Met de auto mag u de vrachtwagen inhalen als het veilig is.
+C41|Einde inhaalverbod voor vrachtwagens|Vrachtwagens mogen opnieuw inhalen.|U anticipeert op een vrachtwagen die uitwijkt.
+C43|Maximumsnelheid|Verbod om sneller te rijden dan aangegeven.|Een bord 70 kondigt een beperkt wegvak aan.|De limiet zien als een streefsnelheid, zelfs bij slecht weer.
+C45|Einde van de snelheidsbeperking|De aangegeven plaatselijke beperking houdt op; de algemene regels gelden.|Buiten de bebouwde kom in Vlaanderen geldt opnieuw de algemene limiet van 70 km/u.|Denken dat de snelheid vrij wordt.
+C46|Einde van alle verbodsbepalingen|Einde van de plaatselijke verbodsbepalingen voor voertuigen in beweging.|Na werken gelden opnieuw de algemene regels.|Denken dat de algemene snelheidslimieten verdwijnen.
+C47|Tol|Verplicht stoppen aan de tolpost.|Aan de tol van de Liefkenshoektunnel stopt u of volgt u de voorziene automatische rijstrook.
+C48|Cruisecontrol verboden|Verbod om de cruisecontrol te gebruiken.|Op een druk wegvak schakelt u de cruisecontrol uit.
+C49|Einde van het cruisecontrolverbod|De cruisecontrol is weer toegelaten.|U mag hem opnieuw inschakelen als de omstandigheden het toelaten.
+## mandatory|Gebod|D|Volg de verplichting die het ronde blauwe verkeersbord aangeeft.|Een andere richting kiezen of negeren voor wie de weg voorbehouden is.|art. 69 van de wegcode
+D1|Verplichte richting|U moet de richting volgen die de pijl aangeeft.|Bij het uitrijden van een parking volgt u de pijl.
+D3|Verplichte richtingen|U moet een van de twee aangegeven richtingen volgen.|Op het kruispunt rijdt u rechtdoor of slaat u rechts af volgens de pijlen.
+D4|Verplichte richting voor gevaarlijke goederen|Verplichte richting voor voertuigen die gevaarlijke goederen vervoeren.|Een tankwagen volgt de opgelegde route voor de tunnel.
+D5|Verplicht rondgaand verkeer|U moet rond het eiland rijden in de aangegeven richting.|Op een rotonde rijdt u in tegenwijzerzin.|Denken dat dit bord alleen voorrang geeft aan wie op de rotonde rijdt.
+D7|Verplicht fietspad|Fietsers moeten het aangegeven fietspad gebruiken.|Met de auto rijdt of parkeert u niet op het fietspad.
+D9|Gescheiden deel voor voetgangers en fietsers|Gedeelde weg met een deel voor fietsers en een deel voor voetgangers.|U rijdt er niet met de auto.
+D10|Weg voor voetgangers en fietsers|Gemeenschappelijke weg voor voetgangers en fietsers.|Fietsers passen er hun snelheid aan de voetgangers aan.
+D11|Verplichte weg voor voetgangers|Verplichte weg voorbehouden aan voetgangers.|Fietsen en auto's gebruiken die niet.
+D13|Verplichte weg voor ruiters|Voorbehouden en verplichte weg voor ruiters.|U let op overstekende paarden in de buurt.
+## parking|Stilstaan en parkeren|E|Neem de dagen, uren, categorieën en pijlen op de onderborden in acht.|Stilstaan (de tijd om te laten instappen of te laden) verwarren met parkeren.|art. 23 tot 27 en 70 van de wegcode
+E1|Parkeerverbod|Parkeren verboden; stilstaan om te laten instappen of te laden blijft toegelaten.|U zet een passagier af en vertrekt meteen weer.|De auto verlaten om een boodschap te doen.
+E3|Stilstaan en parkeren verboden|Noch vrijwillig stilstaan, noch parkeren.|Op een drukke weg stopt u zelfs niet om iemand af te zetten.|Stilstaan met de vier richtingaanwijzers aan.
+E5|Verboden van de 1ste tot de 15de|Parkeren aan deze kant verboden van de 1ste tot de 15de van de maand.|Op de 10de van de maand parkeert u elders.
+E7|Verboden van de 16de tot het einde van de maand|Parkeren aan deze kant verboden van de 16de tot het einde van de maand.|Op de 20ste parkeert u niet aan deze kant.
+E11|Halfmaandelijks beurtelings parkeren|In de hele bebouwde kom: kant van de oneven huisnummers van de 1ste tot de 15de, daarna de even kant.|Op de 3de van de maand parkeert u aan de oneven kant.|Vergeten van kant te veranderen tussen 19.30 en 20 uur.
+E9a|Parkeren toegelaten|Parkeren toegelaten, volgens eventuele bijkomende voorwaarden.|Een onderbord legt het gebruik van de parkeerschijf op.
+E9b|Voorbehouden aan auto's|Parkeren voorbehouden aan motorfietsen, personenauto's, auto's voor dubbel gebruik en minibussen.|Een vrachtwagen mag er niet parkeren.
+E9c|Voorbehouden aan lichte vrachtauto's en vrachtwagens|Parkeren voorbehouden aan voertuigen voor goederenvervoer.|Met een personenauto zoekt u een andere plaats.
+E9d|Voorbehouden aan autocars|Parkeren voorbehouden aan autocars.|Een auto mag er niet parkeren.
+E9e|Op de berm of het trottoir|Verplicht parkeren volledig op de aangewezen berm of het trottoir.|U plaatst de auto zoals op de tekening.|Minder dan 1,50 m overlaten voor de voetgangers.
+E9f|Gedeeltelijk op de berm|Parkeren half op de berm of het trottoir en half op de rijbaan.|Twee wielen op het trottoir, twee op de rijbaan.
+E9g|Op de rijbaan|Verplicht parkeren op de rijbaan.|U rijdt niet op het trottoir.
+E9h|Voorbehouden aan kampeerauto's|Parkeren voorbehouden aan kampeerauto's.|Met de auto gebruikt u deze plaats niet.
+E9i|Voorbehouden aan motorfietsen|Parkeren voorbehouden aan motorfietsen.|Met de auto neemt u die plaats niet in.
+E9j|Gedeeld gebruik door fietsen en auto's|Plaats voorbehouden aan fietsen of auto's volgens de aangegeven uren.|'s Avonds mogen auto's ze volgens het uurrooster gebruiken.|De uren niet lezen.
+## info|Aanwijzing|F|Lees de informatie en pas uw keuze van rijstrook, richting of rijgedrag aan.|Het bord te laat lezen en bruusk van rijstrook veranderen.|art. 71 van de wegcode
+F1|Begin van de bebouwde kom (naam)|Binnenrijden van de bebouwde kom: maximaal 50 km/u behalve bij andere signalisatie.|Bij het binnenrijden van een dorp vertraagt u tot 50.|Wachten tot de eerste huizen om te vertragen.
+F1a|Begin van de bebouwde kom|Binnenrijden van de bebouwde kom: de regels van de bebouwde kom gelden.|U rijdt niet meer dan 50 km/u.
+F1b|Begin van de bebouwde kom (variante)|Binnenrijden van de bebouwde kom.|De grens van de bebouwde kom begint aan het bord.
+F3|Einde van de bebouwde kom (naam)|Einde van de bebouwde kom: de regels buiten de bebouwde kom gelden opnieuw.|In Vlaanderen wordt de algemene limiet 70 km/u.|Versnellen tot 90 in Vlaanderen.
+F3a|Einde van de bebouwde kom|Einde van de bebouwde kom.|U past opnieuw de regels buiten de bebouwde kom toe.
+F3b|Einde van de bebouwde kom (variante)|Einde van de bebouwde kom.|De algemene limiet van het Gewest geldt.
+F4a|Begin van een zone 30|Snelheid beperkt tot 30 km/u in de hele zone.|De beperking blijft na elk kruispunt gelden.|Denken dat ze ophoudt aan het eerste kruispunt.
+F4b|Einde van een zone 30|De zone 30 houdt op.|U keert terug naar de geldende snelheidslimiet.
+F5|Begin van een autosnelweg|De regels voor autosnelwegen gelden.|U gebruikt de invoegstrook en verleent voorrang.|Stoppen of achteruitrijden.
+F7|Einde van een autosnelweg|De regels voor autosnelwegen houden op.|U bereidt zich voor op kruispunten en een lagere snelheid.
+F8|Tunnel|Ingang van een gesignaleerde tunnel.|U ontsteekt uw lichten en vergroot de afstand.
+F9|Autoweg|Weg die vooral voorbehouden is aan motorvoertuigen, met bijzondere regels.|Voetgangers en fietsers mogen er niet komen.|Hem verwarren met een autosnelweg.
+F11|Einde van de autoweg|Einde van de autoweg.|Er kunnen opnieuw trage weggebruikers opduiken.
+F12a|Woonerf|Maximaal 20 km/u; voetgangers mogen de hele breedte van de weg gebruiken en kinderen mogen er spelen.|U rijdt stapvoets achter een kind op de fiets.|Parkeren buiten de plaatsen die met een P zijn aangeduid.
+F12b|Einde van het woonerf|Einde van het woonerf; bij het verlaten verleent u voorrang.|Voordat u de weg oprijdt, laat u de weggebruikers voorgaan.
+F13|Keuze van de rijstroken|Kondigt de voorsorteerpijlen op het wegdek aan.|U kiest tijdig de linkerrijstrook.
+F14|Opgeblazen fietsopstelstrook|Opstelvak voor fietsers voor de verkeerslichten.|Bij rood stopt u aan de eerste stopstreep.|Stoppen in het opstelvak.
+F15|Voorsorteren per richting|Geeft aan welke rijstrook u moet kiezen volgens de bestemming.|U verandert van rijstrook voor de doorlopende strepen.
+F17|Busstrook|Geeft de rijstrook aan die voorbehouden is aan autobussen.|Met de auto rijdt u er niet, behalve om af te slaan waar dat mag.
+F18|Bijzondere overrijdbare bedding voor bus en tram|Strook of bedding voorbehouden aan het openbaar vervoer.|U gebruikt ze niet om de file te vermijden.
+F19|Eenrichtingsverkeer|Openbare weg met eenrichtingsverkeer.|Om links af te slaan houdt u links.|Vergeten dat er fietsers uit de tegenrichting kunnen komen.
+F21|Voorbijrijden langs beide kanten|De hindernis mag links of rechts worden voorbijgereden.|U kiest de kant die past bij uw richting.
+F23a|Nummer van een gewestweg|Nummer van de weg.|De N3 verbindt Brussel met Luik.
+F23b|Nummer van een autosnelweg|Nummer van een autosnelweg.|U volgt de A54.
+F23c|Europese weg|Nummer van een internationale route.|De E40 doorkruist België van west naar oost.
+F23d|Nummer van een ring|Nummer van een ring.|De R0 is de ring rond Brussel.
+F25|Wegwijzer|Kondigt de richtingen op een kruispunt vooraf aan.|U zoekt uw bestemming en kiest uw rijstrook.
+F27|Wegwijzer met wegnummers|Richtingen en wegnummers.|U anticipeert op de verandering van richting.
+F29|Richting van een plaats|Pijl die de richting van een plaats aangeeft.|U volgt de pijl naar Tongeren.
+F31|Richting via de autosnelweg|Richting naar een bestemming via de autosnelweg.|De groene pijl geeft de toegang tot de autosnelweg aan.
+F33a|Richting van een ring of bezienswaardigheid|Richting van een instelling of een bepaald gebied.|U volgt de wegwijzer Ring.
+F33b|Richting van een waterloop of plek|Richting van een bijzondere plek.|U volgt de richting van een toeristische rivier.
+F33c|Toeristische richting|Richting van een toeristische plaats.|Een bruin bord leidt naar een bezienswaardigheid.
+F34b1|Fietsroute|Aanbevolen richting voor fietsers.|Fietsers volgen Tervuren.
+F34b2|Fietsroute (verticaal)|Aanduiding van een route voor fietsers.|Een fietser kan voor u links afslaan.
+F34c1|Toeristische fietsrichting|Toeristische richting voor fietsers.|U let op de fietsen op de route.
+F34c2|Toeristische fietsrichting (verticaal)|Toeristische aanduiding voor fietsers.|Fietstoeristen volgen dit bord.
+F35|Toeristische attractie|Richting van een toeristische plek.|Het bord leidt naar de Leeuw van Waterloo.
+F37|Richting van een instelling|Richting van een herberg, een restaurant of een dienst.|U volgt de gele pijl.
+F39|Vooraankondiging van een omleiding|Kondigt een omleiding en haar traject aan.|Werken leiden u om naar Deinze.
+F41|Omleiding|Tijdelijke omleidingsroute.|U volgt de oranje pijlen.|De gps volgen naar de afgesloten weg.
+F43|Naam van een gemeente of plaats|Geeft een plaats of gemeente aan, zonder een bebouwde kom te vormen.|Het bord kondigt Rupelmonde aan.|Het aanzien als het begin van een bebouwde kom met 50 km/u.
+F45|Doodlopende weg|Via deze straat komt u er niet uit.|U rijdt er niet in met een aanhangwagen als u niet goed kunt manoeuvreren.
+F45b|Doodlopend behalve voor voetgangers en fietsers|Doodlopend voor motorvoertuigen.|Een fiets kan aan het einde van de straat verder.
+F47|Einde van de werken|Einde van de werkzone.|De normale regels gelden opnieuw volgens de andere borden.
+F49|Oversteekplaats voor voetgangers|Plaats van een oversteekplaats voor voetgangers.|U laat de voetganger die oversteekt voorgaan.|Een auto inhalen die voor de oversteekplaats stilstaat.
+F50|Oversteekplaats voor fietsers|Plaats van een oversteekplaats voor fietsers.|U nadert voorzichtig zonder de fietsers in gevaar te brengen.
+F50bis|Opgelet bij het afslaan|Let bij het afslaan op overstekende fietsers of voetgangers.|Voor u rechts afslaat, controleert u de dode hoek.
+F51a|Onderdoorgang of voetgangersbrug|Geeft een oversteek voor voetgangers aan.|Voetgangers steken over via de tunnel op 100 m.
+F52|Nooduitgang|Deur voor noodevacuatie, vooral in tunnels.|Bij brand verlaat u de auto en gaat u naar de uitgang.|In de auto blijven.
+F52bis|Richting van de nooduitgang|Richting en afstand tot de nooduitgang.|Bij rook volgt u de pijl.
+F53|Ziekenhuis|Geeft een ziekenhuis aan.|U vermijdt onnodig lawaai in de buurt.
+F55|Hulppost|Geeft een eerstehulppost aan.|U brengt er een lichtgewonde heen als dat veilig kan.
+F56|Brandblusser|Geeft een brandblusser aan.|In een tunnel staat een brandblusser in de aangeduide nis.
+F57|Waterloop|Naam van een waterloop.|U steekt de Maas over.
+F59|Parking|Richting van een parking.|U volgt de pijl.
+F60|Overdekte parking|Geeft een overdekte parking aan.|U controleert de maximale hoogte voor u binnenrijdt.
+F61|Telefoon|Geeft een telefoon aan.|Er is een praatpaal in de buurt.
+F62|Noodtelefoon|Geeft een noodoproeppost aan.|Bij pech in een tunnel belt u vanaf deze post.
+F63|Tankstation|Geeft een tankstation aan.|U tankt op de volgende parkeerplaats.
+F65|Hotel|Geeft een hotel aan.|U kunt er uitrusten.
+F67|Restaurant|Geeft een restaurant aan.|U houdt een pauze.
+F69|Café of drankgelegenheid|Geeft een drankgelegenheid aan.|U neemt een pauze zonder alcohol.
+F71|Kampeerterrein voor tenten|Geeft een kampeerterrein aan.|U volgt de richting van de camping.
+F73|Kampeerterrein voor caravans|Geeft een terrein voor caravans aan.|Met een caravan volgt u dit bord.
+F75|Jeugdherberg|Geeft een jeugdherberg aan.|Het bord wijst reizigers de weg.
+F77|Informatie|Geeft een informatiepunt aan.|Een dienst voor toerisme is dichtbij.
+F79|Einde van een rijstrook (werken)|Kondigt de tijdelijke afsluiting van een rijstrook aan.|U bereidt zich voor op ritsen.|Heel vroeg met geweld invoegen of de doorgang weigeren.
+F81|Uitwijking van rijstroken|Kondigt een tijdelijke verschuiving van de rijstroken aan.|U volgt de pijlen zonder bruuske bewegingen.
+F83|Overgang naar de andere rijbaan|Kondigt een tijdelijke oversteek van de middenberm aan.|Bij werken op de autosnelweg vertraagt u.
+F85|Tijdelijk tweerichtingsverkeer|Verkeer in beide richtingen op een rijbaan met gewoonlijk eenrichtingsverkeer.|U haalt niet in op de tegenliggende rijstrook.
+F87|Verhoogde inrichting|Plaats van een verkeersdrempel.|U rijdt traag over het plateau.
+F89|Vooraankondiging van een beperking per rijstrook|Kondigt verschillende limieten per rijstrook aan.|U leest de limiet van uw rijstrook.
+F91|Beperking per rijstrook|Eigen maximumsnelheid voor elke rijstrook.|De rechterrijstrook is beperkt tot 70.
+F93|Verkeersradio|Frequentie voor verkeersinformatie.|U stelt de radio in voor de tunnel.
+F95|Noodstopbaan|Baan bedoeld om een voertuig met haperende remmen tot stilstand te brengen.|In een afdaling gebruikt een vrachtwagen zonder remmen die baan.|Er stilstaan of parkeren.
+F97|Wijziging van het aantal rijstroken|Geeft een wijziging van de beschikbare rijstroken aan.|U past uw positie aan zonder te hinderen.
+F98|Vluchthaven|Uitwijkplaats voor noodgevallen met SOS-post.|Bij pech brengt u zich daar in veiligheid.|Ze gebruiken om te pauzeren.
+F99a|Voorbehouden weg|Weg voorbehouden aan voetgangers, fietsers, ruiters en speedpedelecs volgens de symbolen.|U rijdt er niet in met de auto.
+F99b|Voorbehouden weg met gescheiden delen|Voorbehouden weg met een deel voor elke categorie.|Ieder blijft op zijn deel.
+F99c|Voorbehouden landbouwweg|Voorbehouden aan landbouwvoertuigen, voetgangers, fietsers en ruiters.|U gebruikt hem niet als sluipweg.|Denken dat landbouw ook auto's toelaat.
+F101c|Einde van de voorbehouden landbouwweg|Einde van de voorbehouden weg.|Het algemene verkeer geldt opnieuw.
+_|Einde van de voorbehouden weg|Einde van een voorbehouden weg.|U let op weggebruikers die de rijbaan oprijden.
+F103|Begin van een voetgangerszone|Zone voorbehouden aan voetgangers; voertuigen mogen er alleen in de toegelaten gevallen.|Leveringen zijn toegelaten op de aangegeven uren.
+F105|Einde van een voetgangerszone|De voetgangerszone houdt op.|Bij het verlaten verleent u voorrang.
+F107|Inhalen toegelaten voor zware voertuigen|Laat zware voertuigen toe in te halen in de bedoelde situatie.|U anticipeert op een vrachtwagen die uitwijkt.
+F109|Einde van de toelating voor zware voertuigen|De toelating van F107 houdt op.|Voor vrachtwagens gelden weer de normale regels.
+F111|Fietsstraat|Fietsers mogen de hele breedte van de weg gebruiken; motorvoertuigen mogen hen niet inhalen en rijden maximaal 30 km/u.|U blijft achter de groep fietsers.|Een fietser inhalen.
+F113|Einde van de fietsstraat|Einde van de fietsstraat.|De normale regels gelden opnieuw.
+ZF111|Begin van een fietszone|Zone waar de regels van de fietsstraten gelden.|In de hele wijk haalt u geen fietsen in.
+ZF111_|Einde van een fietszone|Einde van de fietszone.|De normale regels gelden opnieuw.
+F117|Lage-emissiezone|Binnenrijden van een zone waar de toegang afhangt van de uitstoot van het voertuig.|In Antwerpen of Gent controleert u vooraf of uw auto toegelaten is.|Veronderstellen dat alle auto's toegelaten zijn.
+F118|Einde van de lage-emissiezone|Verlaten van de lage-emissiezone.|De toegangsvoorwaarden gelden niet meer.
+## additional|Onderborden|M|Lees het onderbord samen met het verkeersbord dat het aanvult: het verduidelijkt wie bedoeld is.|Het hoofdbord lezen zonder zijn aanvulling.|MB van 11/10/1976
+M1|Geldt voor fietsers|Het verkeersbord is bedoeld voor fietsers.|Onder een verkeersbord beperkt het de toepassing tot fietsen.
+M2|Uitgezonderd fietsers|Fietsers zijn niet bedoeld.|Onder een bord verboden richting mogen fietsen inrijden.
+M3|Uitgezonderd fietsers en bromfietsers klasse A|Fietsen en bromfietsen A vrijgesteld.|Ze mogen inrijden ondanks het bord verboden richting.
+M3bis|Uitgezonderd fietsers en bromfietsers|De afgebeelde fietsen en bromfietsen zijn vrijgesteld.|Het hoofdbord geldt niet voor hen.
+M4|Fietsers in beide richtingen|Er kunnen fietsers uit de tegenrichting komen.|Bij het inrijden van een eenrichtingsstraat houdt u rechts.
+M5|Fietsers en bromfietsers A in beide richtingen|Fietsen en bromfietsen A kunnen uit de tegenrichting komen.|In de eenrichtingsstraat wacht u indien nodig op hen.
+M6|Verplicht voor bromfietsen B|Verplichting voor bromfietsen van klasse B.|Ze moeten het aangegeven fietspad nemen.
+M7|Verboden voor bromfietsen B|Verbod voor bromfietsen van klasse B.|Ze blijven op de rijbaan.
+M8|Fietsers en bromfietsers|Het verkeersbord geldt ook voor de afgebeelde tweewielers.|Op het kruispunt wacht u op fietsen en bromfietsen.
+M9|Fietsers uit beide richtingen|Er komen fietsers uit beide richtingen.|Onder een bord voorrang verlenen kijkt u naar links en naar rechts.
+M10|Fietsers en bromfietsers uit beide richtingen|Tweewielers komen uit beide richtingen.|U controleert beide kanten van het fietspad.
+M11|Uitgezonderd fietsers en speedpedelecs|Fietsen en speedpedelecs vrijgesteld.|Een speedpedelec mag door.
+M12|Uitgezonderd fietsers, klasse A en speedpedelecs|Deze tweewielers zijn vrijgesteld.|Ze mogen de weg gebruiken.
+M13|Verplicht voor speedpedelecs|Verplichting voor speedpedelecs.|Ze volgen het aangegeven fietspad.
+M14|Verplicht voor bromfietsen B en speedpedelecs|Verplichting voor deze twee categorieën.|Ze nemen het fietspad.
+M15|Verboden voor speedpedelecs|Verbod voor speedpedelecs.|Ze blijven op de rijbaan.
+M16|Verboden voor klasse B en speedpedelecs|Verbod voor deze categorieën.|Het fietspad is voor hen verboden.
+M17|Fietsen en speedpedelecs in beide richtingen|Ze kunnen uit de tegenrichting komen.|In een eenrichtingsstraat houdt u ze in het oog.
+M18|Fietsen, klasse A en speedpedelecs in beide richtingen|Deze tweewielers kunnen uit de tegenrichting komen.|U houdt voldoende zijdelingse afstand.
+M19|Geldt voor speedpedelecs|Het verkeersbord is bedoeld voor speedpedelecs.|De weergegeven regel geldt voor hen.
+M20|Fietsers en speedpedelecs|Het verkeersbord is bedoeld voor deze twee categorieën.|De regel erboven geldt voor hen.
