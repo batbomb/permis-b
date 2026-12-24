@@ -283,3 +283,45 @@ button,.bouton{position:relative;overflow:hidden;isolation:isolate}
   article.carte .zoom img{max-width:40rem}
 }
 @media(min-width:100rem){.onglets a{font-size:min(1.25rem,24px)}.onglets svg{width:2rem;height:2rem}.marque{font-size:1.45rem}}
+
+/* Scène de l'accueil */
+.scene{max-width:24rem;margin:.4rem auto -.2rem;border-radius:1rem}
+.scene .arbres{animation:defiler 7s linear infinite}.scene .nuages{animation:nuager 40s linear infinite}
+.scene .bandes{stroke-dasharray:22 18;animation:rouler .5s linear infinite}
+.scene .auto{animation:vibrer .45s ease-in-out infinite alternate}.scene .vitesse path{animation:filer .7s linear infinite}
+.scene .vitesse path:nth-child(2){animation-delay:.25s}.scene .vitesse path:nth-child(3){animation-delay:.45s}
+@keyframes defiler{to{transform:translateX(-180px)}}@keyframes nuager{to{transform:translateX(-360px)}}
+@keyframes rouler{to{stroke-dashoffset:40}}@keyframes filer{from{transform:translateX(10px);opacity:0}40%{opacity:1}to{transform:translateX(-22px);opacity:0}}
+/* Zones cliquables : au moins 44 px, et qui ne bougent pas sous le doigt ou la souris. */
+.marque,#arriere{display:inline-flex;align-items:center;min-height:2.75rem;min-width:2.75rem}#arriere[hidden]{display:none}
+@media(min-width:48rem){#arriere{display:flex;width:-moz-fit-content;width:fit-content;min-width:8rem}body>#arriere{align-self:flex-start;margin-left:max(0px,calc((100% - var(--l))/2))}}
+summary{min-height:2.75rem;box-sizing:border-box;align-content:center}
+input[type=range],input[type=date],input[type=file]{min-height:2.75rem}input[type=date]{font:inherit;padding:0 .6rem}
+label:has(input[type=checkbox]){display:flex;align-items:center;gap:.7rem;min-height:2.75rem;cursor:pointer}
+input[type=checkbox]{width:1.5rem;height:1.5rem;flex:none;accent-color:var(--accent)}
+button:hover,.bouton:hover,button:active,.bouton:active,.rep:hover,.categories a:hover,.panneaux a:hover,.categories a:active,.panneaux a:active,.onglets a:active,.principal:active{transform:none!important}
+.principal:active{filter:brightness(.92);box-shadow:inset 0 3px 8px #0006}
+
+/* Calendrier */
+#cal{max-width:26rem;padding:.8rem .5rem}
+.cal-tete{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem}.cal-tete b{text-transform:capitalize}
+.cal-tete button{min-width:2.75rem;min-height:2.75rem;font-size:1.4rem;line-height:1;padding:0}
+.cal-grille{display:grid;grid-template-columns:repeat(7,1fr);justify-items:stretch}
+.cal-jour{text-align:center;font-size:.8rem;opacity:.65;padding:.3rem 0;text-transform:capitalize}
+.cal-grille button{min-width:0;width:100%;min-height:2.75rem;padding:0;margin:0;background:transparent;border:2px solid transparent;border-radius:.8rem;color:inherit;font:inherit;box-shadow:none}
+.cal-grille button.auj{border-color:var(--accent)}
+.cal-grille button[aria-pressed=true]{background:var(--accent);color:var(--sur);font-weight:700}
+.cal-grille button:disabled,.cal-tete button:disabled{opacity:.3;cursor:default}
+.cal-effacer{display:block;margin:.6rem auto 0;min-height:2.75rem}
+/* Barre de défilement (ordinateur ; les téléphones gardent la leur). */
+html{scrollbar-gutter:stable}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 55%,transparent);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:var(--accent)}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--accent) transparent;scrollbar-width:thin}}
+.puces{scrollbar-width:none}.puces::-webkit-scrollbar{display:none}
+/* Les pages apparaissent en fondu, sans déplacer les zones cliquables. */
+@keyframes monte{from{opacity:0}}
+/* Images de situation */
+.media img{border-radius:.9rem;box-shadow:0 10px 24px -16px #0b1f3a}
+@media(max-width:24rem){#cal{margin-inline:-.7rem;padding-inline:.2rem}}

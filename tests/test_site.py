@@ -65,7 +65,7 @@ try:
     g.click('.rep >> nth=0'); g.click('[data-signal]'); t('signalement','Permis Go Q' in g.inner_text('.signalement') or 'Permis Go S' in g.inner_text('.signalement'))
     t('répétition espacée',g.evaluate("Object.values(P.stats.get().q).every(e=>e.du>Date.now()) && P.seance.serie()===1 && P.seance.dues().length===0"))
     t('erreur qui revient',g.evaluate("(()=>{const s=P.stats.get(); Object.values(s.q)[0].du=0; P.stats.set(s); return P.seance.composer()[0].id===Object.keys(s.q)[0]})()"))
-    go('pret'); g.fill('#dex','2099-01-01'); g.dispatch_event('#dex','change'); t('compte à rebours','Examen dans' in g.inner_text('#rebours')); t('critères',g.locator('.criteres li').count()==3); large('pret')
+    go('pret'); g.click('[data-m="1"]'); g.click('[data-d] >> nth=14'); t('compte à rebours','Examen dans' in g.inner_text('#rebours')); t('date choisie',g.locator('[data-d][aria-pressed=true]').count()==1); g.click('.cal-effacer'); t('date effacée',g.inner_text('#rebours')=='' and g.locator('.cal-effacer').count()==0); g.click('[data-d]:not([disabled]) >> nth=20'); t('critères',g.locator('.criteres li').count()==3); large('pret')
     go('cours'); t('38 fiches',g.locator('.categories a').count()==38)
     go('cours/1'); t('fiche panneaux',g.locator('.mini img').count()>0); large('cours/1')
     go('cours/9'); t('fiche à retenir',g.locator('.retenir li').count()>5); large('cours/9')
@@ -103,6 +103,7 @@ try:
     g.evaluate("document.querySelectorAll('.confetti').forEach(x=>x.remove()); P.prefs.animations=false; P.fete()"); t('animations coupées',g.locator('.confetti').count()==0)
     go('accueil'); t('scène animée et icônes',g.locator('.scene').count()==1 and g.locator('.lignes .puce').count()==2)
     g.evaluate("P.prefs.animations=true"); go('accueil'); g.locator('.hero .grand').dispatch_event('pointerdown'); t('onde au clic',g.locator('.onde').count()==1)
+    go('serie/cat/10'); g.click('.zoom'); g.evaluate("location.hash='#/accueil'"); g.wait_for_timeout(300); t('loupe fermée au retour',not g.evaluate("document.getElementById('loupe').open"))
     # hors connexion
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
     c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)

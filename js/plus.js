@@ -33,15 +33,38 @@ P.preparation = () => {
 P.joursAvantExamen = () => { const v=P.store.lire('dateExamen',''); if(!v) return null; return Math.round((new Date(v+'T00:00')-new Date(P.jour()+'T00:00'))/864e5); };
 P.texteRebours = () => { const n=P.joursAvantExamen(); if(n==null||n<0) return ''; return n===0 ? L('Votre examen est aujourd\'hui. Bonne chance !','Je examen is vandaag. Veel succes!') : L(`Examen dans ${n} jour${n>1?'s':''}`,`Examen over ${n} dag${n>1?'en':''}`); };
 
+// Calendrier maison : mêmes couleurs que le site, grandes cases.
+function calendrier(boite){
+  const auj=P.jour(), choisi=()=>P.store.lire('dateExamen',''), loc=()=>L('fr-BE','nl-BE');
+  const depart=new Date((choisi()>=auj?choisi():auj)+'T00:00'); let a=depart.getFullYear(), m=depart.getMonth();
+  const dessiner=focus=>{
+    const vide=(new Date(a,m,1).getDay()+6)%7, n=new Date(a,m+1,0).getDate();
+    const jours=Array.from({length:7},(_,i)=>new Date(2024,0,1+i).toLocaleDateString(loc(),{weekday:'short'}).slice(0,2));
+    const debut=a===+auj.slice(0,4) && m===+auj.slice(5,7)-1;
+    boite.innerHTML=`<div class="cal-tete"><button type="button" data-m="-1" aria-label="${L('Mois précédent','Vorige maand')}"${debut?' disabled':''}>‹</button><b aria-live="polite">${new Date(a,m,1).toLocaleDateString(loc(),{month:'long',year:'numeric'})}</b><button type="button" data-m="1" aria-label="${L('Mois suivant','Volgende maand')}">›</button></div>
+    <div class="cal-grille">${jours.map(j=>`<span class="cal-jour" aria-hidden="true">${j}</span>`).join('')}${'<span></span>'.repeat(vide)}${Array.from({length:n},(_,i)=>{ const v=P.jour(new Date(a,m,i+1)); return `<button type="button" data-d="${v}" aria-label="${new Date(a,m,i+1).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}" aria-pressed="${v===choisi()}"${v===auj?' class="auj"':''}${v<auj?' disabled':''}>${i+1}</button>`; }).join('')}</div>
+    ${choisi()?`<button type="button" class="cal-effacer">${L('Effacer la date','Datum wissen')}</button>`:''}`;
+    if(focus) boite.querySelector(focus)?.focus({preventScroll:true});
+  };
+  boite.onclick=ev=>{
+    const b=ev.target.closest('button'); if(!b||b.disabled) return;
+    let focus;
+    if(b.dataset.m){ const d=new Date(a,m+ +b.dataset.m,1); a=d.getFullYear(); m=d.getMonth(); focus=`[data-m="${b.dataset.m}"]:not([disabled])`; }
+    else { const v=b.dataset.d||''; P.store.ecrire('dateExamen',v); document.getElementById('rebours').textContent=P.texteRebours(); focus=v?`[data-d="${v}"]`:'[data-m="1"]'; }
+    dessiner(focus);
+  };
+  dessiner();
+}
+
 P.vues = {
   pret(){
-    const p=P.preparation(), d=P.store.lire('dateExamen','');
+    const p=P.preparation();
     const faibles=P.data.categories.map(c=>({c,s:P.stats.categorie(c.id)})).filter(x=>x.s.vues && x.s.pct<80).sort((a,b)=>a.s.pct-b.s.pct).slice(0,3);
     page(L('Suis-je prêt ?','Ben ik klaar?'),`<p class="score">${p.ok} / 3</p><p>${p.ok===3?L('Vous êtes bien parti. Ce n\'est pas une garantie de réussite.','Je bent goed op weg. Dit is geen garantie op slagen.'):L('Pas encore. Voici ce qui reste à faire.','Nog niet. Dit moet je nog doen.')}</p>
     <ul class="criteres">${p.criteres.map(([ok,t])=>`<li><span aria-hidden="true">${ok?'✅':'⬜'}</span> <span class="sr">${ok?L('Atteint : ','Gehaald: '):L('À faire : ','Te doen: ')}</span>${t}</li>`).join('')}</ul>
     ${faibles.length?`<h2>${L('À travailler en priorité','Eerst oefenen')}</h2><ul>${faibles.map(x=>`<li><a href="#/cours/${x.c.id}">${E(x.c.nom)}</a> (${x.s.pct} %)</li>`).join('')}</ul>`:''}
-    <h2>${L('Mon examen','Mijn examen')}</h2><label>${L('Date de l\'examen','Examendatum')} <input type="date" id="dex" min="${P.jour()}" value="${E(d)}"></label><p id="rebours" role="status">${P.texteRebours()}</p>`);
-    document.getElementById('dex').onchange=ev=>{ P.store.ecrire('dateExamen',ev.target.value); document.getElementById('rebours').textContent=P.texteRebours(); };
+    <h2>${L('Mon examen','Mijn examen')}</h2><p id="rebours" role="status">${P.texteRebours()}</p><div id="cal" class="carte"></div>`);
+    calendrier(document.getElementById('cal'));
   },
   cours(a){
     const c=P.data.categories.find(x=>x.id===+a);
