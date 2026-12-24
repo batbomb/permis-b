@@ -4,6 +4,15 @@ const main=document.getElementById('contenu');
 const E=P.esc;
 const page=(titre,html)=>{ main.innerHTML=`<h1 tabindex="-1">${titre}</h1>${html}`; P.texteCourant=titre+'. '+[...main.querySelectorAll('p,li')].slice(0,12).map(x=>x.textContent).join('. '); };
 P.ui={page, E, main};
+// Onde au point touché.
+document.addEventListener('pointerdown',ev=>{
+  const b=ev.target.closest('button,.bouton,.lignes a,.categories a,.panneaux a,.theme-cat summary,.onglets a');
+  if(!b || b.disabled || !P.prefs.animations) return;
+  const r=b.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.2, o=document.createElement('i');
+  o.className='onde'; o.setAttribute('aria-hidden','true');
+  o.style.cssText=`width:${d}px;height:${d}px;left:${ev.clientX-r.left-d/2}px;top:${ev.clientY-r.top-d/2}px`;
+  b.append(o); setTimeout(()=>o.remove(),600);
+});
 // Confettis de réussite, coupés si les animations sont désactivées.
 P.fete=()=>{ if(!P.prefs.animations || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const c=['#4ade80','#fbbf24','#60a5fa','#f472b6','#a78bfa'];

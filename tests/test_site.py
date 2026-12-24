@@ -102,6 +102,7 @@ try:
     g.evaluate("P.prefs.animations=true; P.fete()"); t('confettis',g.locator('.confetti').count()==70)
     g.evaluate("document.querySelectorAll('.confetti').forEach(x=>x.remove()); P.prefs.animations=false; P.fete()"); t('animations coupées',g.locator('.confetti').count()==0)
     go('accueil'); t('scène animée et icônes',g.locator('.scene').count()==1 and g.locator('.lignes .puce').count()==2)
+    g.evaluate("P.prefs.animations=true"); go('accueil'); g.locator('.hero .grand').dispatch_event('pointerdown'); t('onde au clic',g.locator('.onde').count()==1)
     # hors connexion
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
     c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)

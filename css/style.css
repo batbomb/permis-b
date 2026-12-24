@@ -140,47 +140,62 @@ body:not([data-vue=accueil]):not([data-vue=profil]) footer{display:none}
 .theme-cat summary{display:flex;justify-content:space-between;gap:1rem;list-style:none}.theme-cat summary::-webkit-details-marker{display:none}
 .theme-cat summary::after{content:"+";font-size:1.3rem;line-height:1}.theme-cat[open] summary::after{content:"−"}.theme-cat summary span{flex:1}.theme-cat small{opacity:.7;font-weight:400}
 
-/* Tablette et ordinateur : les onglets passent sur le côté, le contenu s'élargit. */
+.panneaux a{hyphens:auto}
+/* ---------- Tablette et ordinateur ---------- */
 @media(min-width:48rem){
-  body{--l:52rem;--cote:7rem;padding:0 0 0 var(--cote)}
-  .onglets{left:0;right:auto;top:0;bottom:0;transform:none;width:var(--cote);border-radius:0;display:flex;flex-direction:column;justify-content:flex-start;gap:.5rem;padding:5rem .5rem 1rem;overflow-y:auto}
-  .onglets a{padding:.8rem .2rem;font-size:.8rem}.onglets svg{width:1.7rem;height:1.7rem}
-  body:has(#chrono){padding-left:0}
-  main{max-width:var(--l);padding:1.5rem 2rem 3rem}
-  #arriere{display:block;box-sizing:border-box;max-width:var(--l);margin:1rem auto 0;padding:.5rem 2rem}#arriere[hidden]{display:none}#arriere+main{padding-top:0}
+  body{--l:62rem;--cote:min(7rem,130px);padding:0 0 0 var(--cote)}
+  /* Une seule colonne latérale : logo en haut, menu dessous. */
+  .onglets{left:0;right:auto;top:0;bottom:0;transform:none;width:var(--cote);border-radius:0;display:flex;flex-direction:column;justify-content:flex-start;gap:.35rem;padding:5.5rem .6rem 1rem;overflow-y:auto}
+  .onglets a{padding:.8rem .2rem;font-size:min(.8rem,18px)}.onglets svg{width:1.6rem;height:1.6rem}
+  header{background:transparent;color:var(--texte);justify-content:flex-end;box-sizing:border-box;width:100%;max-width:var(--l);margin:0 auto;padding:1rem 2rem 0}
+  header button{background:var(--carte);border-color:var(--bord);color:var(--texte)}
+  .marque{position:fixed;left:0;top:0;z-index:30;width:var(--cote);box-sizing:border-box;padding:1.3rem 1rem;color:#fff;justify-content:center}
+  .marque span{display:none}
+  .commandes{margin-left:auto}
+  #alerte{box-sizing:border-box;max-width:var(--l);margin:-2.6rem auto 0;padding:.4rem 2rem;text-align:left;width:100%;pointer-events:none;background:transparent}
+  main,#arriere,footer{box-sizing:border-box;width:100%;max-width:var(--l);margin-left:auto;margin-right:auto}
+  main{padding:1.5rem 2rem 3rem}
+  #arriere{display:block;margin-top:1rem;padding:.3rem 2rem}#arriere[hidden]{display:none}#arriere+main{padding-top:.5rem}
+  footer{padding:1.5rem 2rem 2rem;text-align:left;border-top:1px solid var(--bord)}
+  main>h1{font-size:1.9rem;margin:.2rem 0 1.2rem}
+  .grand{max-width:26rem}
+  article.carte .grand,.hero .grand{max-width:none}
+  body:has(#chrono){padding-left:0}body:has(#chrono) .marque{position:static;width:auto;padding:0;color:var(--texte)}
   #maj{left:calc(var(--cote) + 1rem);bottom:1rem;right:1rem;max-width:30rem}
-  body[data-vue=accueil],body[data-vue=apprendre],body[data-vue=panneaux],body[data-vue=profil],body[data-vue=cours],body:has(.carte .media){--l:68rem}
   body[data-vue=apprendre] main>.lignes{display:grid;grid-template-columns:1fr 1fr}
   body[data-vue=apprendre] main>.lignes li{border-bottom:1px solid var(--bord)}
   body[data-vue=apprendre] main>.lignes li:nth-child(odd){border-right:1px solid var(--bord)}
   body[data-vue=apprendre] main>.lignes li:nth-child(n+3){border-bottom:0}
+  body[data-vue=apprendre] main{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem;align-content:start;align-items:start}
+  body[data-vue=apprendre] main>h1,body[data-vue=apprendre] main>h2,body[data-vue=apprendre] main>.lignes,.theme-cat[open]{grid-column:1/-1}
+  body[data-vue=apprendre] main>.theme-cat{margin:0 0 1rem}
   .theme-cat[open] .categories,.retenir{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:start}
   .theme-cat .categories li,.retenir li{margin:0}
 }
 @media(min-width:62rem){
-  body{--cote:12rem}
-  .onglets a{flex-direction:row;justify-content:flex-start;gap:.8rem;padding:.9rem 1rem;font-size:1rem}
-  body[data-vue=accueil] main{display:grid;grid-template-columns:1.2fr 1fr;column-gap:1.5rem;align-content:start}
-  body[data-vue=accueil] main>h1{grid-column:1/-1}
-  body[data-vue=accueil] main>.hero{grid-row:2/span 2;align-self:start;padding-top:3rem;padding-bottom:3rem}
-  body[data-vue=accueil] main>.lignes{margin-top:0}
-  body[data-vue=accueil] main>.note{grid-column:2}
-  body[data-vue=profil] main{columns:2;column-gap:1.5rem}
+  body{--cote:min(14rem,260px);font-size:1.125rem}
+  .marque{justify-content:flex-start;padding-left:1.4rem}.marque span{display:inline}
+  .onglets{padding-left:.8rem;padding-right:.8rem}
+  .onglets a{flex-direction:row;justify-content:flex-start;gap:.8rem;padding:.85rem 1rem;font-size:min(1.05rem,24px)}
+  /* Accueil : un grand bandeau, puis les raccourcis côte à côte. */
+  body[data-vue=accueil] main>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body[data-vue=accueil] .hero{display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem;align-items:center;align-content:center;min-height:19rem;padding:2.5rem 3rem;text-align:left}
+  body[data-vue=accueil] .hero>*{grid-column:1}
+  body[data-vue=accueil] .hero .accroche{font-size:2.5rem;line-height:1.2;text-align:left}
+  body[data-vue=accueil] .hero .scene{grid-column:2;grid-row:1/span 4;max-width:none}
+  body[data-vue=accueil] main>.lignes{display:grid;grid-template-columns:1fr 1fr;margin-top:1.5rem}
+  body[data-vue=accueil] main>.lignes li+li{border-top:0;border-left:1px solid var(--bord)}
+  body[data-vue=accueil] main>.lignes a{padding:1.5rem}
+  body[data-vue=profil] main{columns:3;column-gap:1.2rem}
   body[data-vue=profil] main>h1{column-span:all}
-  body[data-vue=profil] main>h2{margin-top:0;break-after:avoid}body[data-vue=profil] main>.lignes{break-inside:avoid}
+  body[data-vue=profil] main>h2{margin-top:0;font-size:1.15rem;break-after:avoid}body[data-vue=profil] main>.lignes{break-inside:avoid;margin-top:.6rem}
   /* Question : l'image à gauche, les réponses à droite. */
   article.carte:has(>.media){display:flow-root}
   article.carte>.media{float:left;width:45%;margin:0 1.5rem 1rem 0}
-  article.carte>.media~h2,article.carte>.media~.reponses,article.carte>.media~#retour,article.carte>.media~#resultat{display:flow-root}
+  article.carte>.media~h2,article.carte>.media~#retour,article.carte>.media~#resultat{display:flow-root}
   article.carte>.media~.reponses{display:grid;margin-left:calc(45% + 1.5rem)}
   article.carte>.media~.outils,article.carte>.media~.voix{clear:both}
 }
-@media(min-width:62rem){body[data-vue=accueil] main{grid-template-rows:auto auto 1fr}body[data-vue=accueil] main>.lignes,body[data-vue=accueil] main>.note{align-self:start}}
-.panneaux a{hyphens:auto}
-@media(min-width:48rem){.puces{flex-wrap:wrap;overflow:visible}.panneaux{grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))}}
-/* Texte agrandi : le menu latéral ne doit pas manger l'écran. */
-@media(min-width:48rem){body{--cote:min(7rem,130px)}.onglets a{font-size:min(.8rem,18px)}}
-@media(min-width:62rem){body{--cote:min(12rem,240px)}.onglets a{font-size:min(1rem,24px)}}
 
 /* ---------- Habillage et effets ---------- */
 header{background:linear-gradient(115deg,var(--nuit),color-mix(in srgb,var(--nuit) 70%,#2457a6))}
@@ -230,3 +245,41 @@ details[open]>:not(summary){animation:monte .3s backwards}
 .contraste .lignes,.contraste .theme-cat{box-shadow:none}
 .sans-anim *::before,.sans-anim *::after,.sans-anim .confetti{animation:none!important;transition:none!important}.sans-anim .confetti{display:none}
 @media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+
+/* ---------- Effets des boutons ---------- */
+button,.bouton{position:relative;overflow:hidden;isolation:isolate}
+.principal::before,.bouton::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);pointer-events:none;transition:left .6s}
+.principal{box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 60%,#000),0 14px 24px -10px var(--accent)}
+.principal:active{transform:translateY(4px)!important;box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+@media(hover:hover){
+  .principal:hover::before,.bouton:hover::before{left:130%}
+  .principal:hover{filter:brightness(1.1);box-shadow:0 7px 0 color-mix(in srgb,var(--accent) 60%,#000),0 0 28px -4px var(--accent)}
+  button:not(.principal):not([aria-disabled]):hover,.bouton:not(.principal):hover{border-color:var(--accent);box-shadow:0 8px 20px -10px var(--accent)}
+  .rep:not([aria-disabled]):hover{transform:translateX(6px)}.rep:not([aria-disabled]):hover b{background:var(--accent);color:var(--sur)}
+  .lignes a:hover .puce{transform:scale(1.15) rotate(-8deg)}
+  .onglets a:hover{background:#ffffff14;color:#fff}.onglets a:hover svg{transform:scale(1.18)}
+}
+.puce,.onglets svg,.rep b{transition:transform .2s,background-color .2s,color .2s}
+.lignes a,.categories a,.panneaux a,.theme-cat summary,.onglets a{position:relative;overflow:hidden}
+.onde{position:absolute;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none;transform:scale(0);animation:onde .55s ease-out forwards}
+@keyframes onde{to{transform:scale(1);opacity:0}}
+.contraste .principal{box-shadow:none}.contraste .principal::before,.contraste .bouton::before{display:none}
+.sans-anim .onde{display:none}
+@media(prefers-reduced-motion:reduce){.onde{display:none}}
+@media(min-width:48rem){
+  header,.contraste header{background:transparent;background-image:none;padding-top:1rem}
+  #alerte{margin-top:-2.4rem}
+  body{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box}
+  body>header,body>#alerte,body>#arriere,body>main,body>footer,body>#aide-son{flex:none}body>#arriere{align-self:center}
+  body>footer{margin-top:auto}
+}
+@media(min-width:62rem){body{--cote:min(14rem,240px)}}
+/* Grands écrans : texte et colonne plus grands. */
+@media(min-width:100rem){
+  body{--l:80rem;font-size:1.3rem}
+  main>h1{font-size:2.4rem}h2{font-size:1.6rem}
+  .lignes span.puce,.puce{width:3rem;height:3rem}.puce svg{width:1.7rem;height:1.7rem}
+  body[data-vue=accueil] .hero{min-height:26rem}body[data-vue=accueil] .hero .accroche{font-size:3.2rem}
+  article.carte .zoom img{max-width:40rem}
+}
+@media(min-width:100rem){.onglets a{font-size:min(1.25rem,24px)}.onglets svg{width:2rem;height:2rem}.marque{font-size:1.45rem}}
