@@ -132,3 +132,10 @@ body:not([data-vue=accueil]):not([data-vue=profil]) footer{display:none}
 .voix:not(.active) button:not([data-v=lire]){display:none}[data-mode=aveugle] .voix button:not([data-v=lire]){display:flex}
 .outils{grid-template-columns:1fr}summary{cursor:pointer;font-weight:700;padding:.9rem 0}
 .hero.jour .grand{margin-top:1.4rem}
+
+#arriere{display:inline-block;margin:.6rem 1rem 0;padding:.5rem 0;text-decoration:none;font-weight:700}#arriere[hidden]{display:none}
+#arriere+main{padding-top:0}body:has(#chrono) #arriere{display:none}
+@media(min-width:52rem){#arriere{display:block;max-width:50rem;margin-left:auto;margin-right:auto}}
+.theme-cat{border:1px solid var(--bord);border-radius:1rem;margin:.6rem 0;padding:0 1rem}
+.theme-cat summary{display:flex;justify-content:space-between;gap:1rem;list-style:none}.theme-cat summary::-webkit-details-marker{display:none}
+.theme-cat summary::after{content:"+";font-size:1.3rem;line-height:1}.theme-cat[open] summary::after{content:"−"}.theme-cat summary span{flex:1}.theme-cat small{opacity:.7;font-weight:400}

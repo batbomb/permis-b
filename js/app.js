@@ -19,8 +19,14 @@ function accueil(){
 
 function apprendre(){
   page(L('Apprendre','Leren'),`${lignes([['serie/tout',L('20 questions mélangées','20 gemengde vragen')],['panneaux',L('Les panneaux','De verkeersborden')],['jeu',L('Jeu des panneaux','Bordenspel')],['defi',L('Défi 3 vies','3-levens-uitdaging')]])}
-  <h2>${L('Par catégorie','Per categorie')}</h2><ul class="categories">${P.data.categories.map(c=>{ const s=P.stats.categorie(c.id); return `<li><a href="#/cours/${c.id}"><b>${E(c.nom)}</b><span>${s.vues}/${s.total} ${L('vues','gezien')}${s.vues?' · '+s.pct+L(' % justes',' % juist'):''}${s.maitrisee?L(' · ✅ maîtrisée',' · ✅ beheerst'):''}</span><progress max="${s.total}" value="${s.justes}" aria-hidden="true"></progress></a></li>`; }).join('')}</ul>`);
+  <h2>${L('Par thème','Per thema')}</h2>${themes().map(([nom,ids],i)=>{
+    const st=ids.map(n=>P.stats.categorie(n)), vues=st.reduce((x,y)=>x+y.vues,0), total=st.reduce((x,y)=>x+y.total,0);
+    return `<details class="theme-cat" data-t="${i}"${ouvert===i?' open':''}><summary><span>${nom}</span><small>${vues}/${total}</small></summary><ul class="categories">${ids.map(n=>{ const s=P.stats.categorie(n); return `<li><a href="#/cours/${n}"><b>${E(P.categorie(n))}</b><span>${s.vues}/${s.total} ${L('vues','gezien')}${s.vues?' · '+s.pct+L(' % justes',' % juist'):''}${s.maitrisee?' · ✅':''}</span><progress max="${s.total}" value="${s.justes}" aria-hidden="true"></progress></a></li>`; }).join('')}</ul></details>`; }).join('')}`);
+  main.querySelectorAll('.theme-cat').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) ouvert=+d.dataset.t; else if(ouvert===+d.dataset.t) ouvert=null; }));
 }
+// Les 38 catégories, rangées en six thèmes.
+let ouvert=null;
+const themes=()=>[[L('Panneaux et signaux','Borden en signalen'),[1,2,3,4,5,6,7,8]],[L('Priorité et manœuvres','Voorrang en manoeuvres'),[9,10,11,13,14]],[L('Route et vitesse','Weg en snelheid'),[12,15,16,17,18,33,34]],[L('Les autres usagers','Andere weggebruikers'),[19,20,21,22,23,24,35]],[L('Vous et votre véhicule','Jij en je voertuig'),[25,26,27,28,29,36]],[L('Loi, accidents et Belgique','Wet, ongevallen en België'),[30,31,32,37,38]]];
 
 function profil(){
   const s=P.stats.get(), b=P.badges();
@@ -102,11 +108,12 @@ function fiche(id){
 
 function examens(){
   const h=P.stats.get().examens;
-  page(L('Examens blancs','Proefexamens'),`<div class="carte">${L(`<ul><li>50 questions, tirées au hasard à chaque essai.</li><li>15 secondes pour répondre, une fois la question lue.</li><li>On part de 50 points : faute grave −5, autre erreur ou absence de réponse −1.</li><li>Réussite à partir de 41 sur 50.</li><li>Pas de retour en arrière, corrections à la fin.</li></ul>
+  page(L('Examens blancs','Proefexamens'),`  ${P.prefs.sansChrono?L('<p><strong>Entraînement adapté activé : sans chronomètre. Ce n\'est pas la condition officielle.</strong></p>','<p><strong>Aangepaste oefening: zonder timer. Dit is niet de officiële voorwaarde.</strong></p>'):''}
+  <button class="principal grand" id="go">${L('Commencer un examen','Start een examen')}</button>
+  <details><summary>${L('Règles de l\'examen','Examenregels')}</summary>
+  <div class="carte">${L(`<ul><li>50 questions, tirées au hasard à chaque essai.</li><li>15 secondes pour répondre, une fois la question lue.</li><li>On part de 50 points : faute grave −5, autre erreur ou absence de réponse −1.</li><li>Réussite à partir de 41 sur 50.</li><li>Pas de retour en arrière, corrections à la fin.</li></ul>
   <p class="note">Modalités pour la Flandre (et le barème commun belge). La composition exacte d'un examen réel (nombre de questions graves et de panneaux) n'est pas reproduite : ici, 8 questions graves et 10 panneaux.</p>`,`<ul><li>50 vragen, bij elke poging willekeurig gekozen.</li><li>15 seconden om te antwoorden nadat de vraag gelezen is.</li><li>Je start met 50 punten: zware fout −5, andere fout of geen antwoord −1.</li><li>Geslaagd vanaf 41 op 50.</li><li>Niet terugkeren, verbetering op het einde.</li></ul>
-  <p class="note">Regels voor Vlaanderen (en de gemeenschappelijke Belgische puntentelling). De exacte samenstelling van een echt examen (aantal zware vragen en borden) wordt niet nagebootst: hier 8 zware vragen en 10 borden.</p>`)}
-  ${P.prefs.sansChrono?L('<p><strong>Entraînement adapté activé : sans chronomètre. Ce n\'est pas la condition officielle.</strong></p>','<p><strong>Aangepaste oefening: zonder timer. Dit is niet de officiële voorwaarde.</strong></p>'):''}
-  <button class="principal grand" id="go">${L('Commencer un examen','Start een examen')}</button></div>
+  <p class="note">Regels voor Vlaanderen (en de gemeenschappelijke Belgische puntentelling). De exacte samenstelling van een echt examen (aantal zware vragen en borden) wordt niet nagebootst: hier 8 zware vragen en 10 borden.</p>`)}</details></div>
   ${lignes([['pret',L('Suis-je prêt ?','Ben ik klaar?')],['resultats',L('Mes résultats','Mijn resultaten')]])}<h2>${L('Historique','Geschiedenis')}</h2>${historique(h)}`);
   document.getElementById('go').onclick=()=>P.examen.demarrer();
 }
@@ -192,6 +199,10 @@ P.router=function(){
   const onglet=(vue==='accueil'||(vue==='serie'&&a==='jour'))?'accueil':['apprendre','serie','panneaux','panneau','jeu','defi','cours'].includes(vue)&&a!=='erreurs'&&a!=='favoris'?'apprendre':['examens','pret'].includes(vue)?'examens':'profil';
   document.querySelectorAll('.onglets a').forEach(x=>{ x.getAttribute('href')==='#/'+onglet?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'); });
   document.body.dataset.vue=vue;
+  const retour=document.getElementById('arriere');
+  retour.hidden=['accueil','apprendre','examens','profil'].includes(vue);
+  retour.href='#/'+(vue==='cours'?'apprendre':vue==='panneau'?'panneaux':vue==='serie'&&a==='cat'?'cours/'+b:onglet);
+  retour.textContent='← '+L('Retour','Terug');
   document.title=(main.querySelector('h1')?.textContent||L('Accueil','Start'))+' · Permis Go';
 };
 

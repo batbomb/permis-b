@@ -88,6 +88,10 @@ try:
         go(h); t('onglet '+h,g.get_attribute('.onglets a[aria-current]','href')=='#/'+o)
     go('profil'); t('profil complet',g.locator('.lignes a').count()==10); large('profil')
     t('4 onglets sans menu',g.locator('.onglets a').count()==4 and g.locator('#burger').count()==0)
+    go('apprendre'); t('6 thèmes',g.locator('.theme-cat').count()==6)
+    ids=g.evaluate("[...document.querySelectorAll('.theme-cat a')].map(a=>+a.getAttribute('href').split('/').pop()).sort((a,b)=>a-b)"); t('38 catégories rangées une fois',ids==list(range(1,39)))
+    g.click('.theme-cat >> nth=1 >> summary'); g.click('.theme-cat >> nth=1 >> a >> nth=0'); g.wait_for_selector('#arriere:not([hidden])'); g.click('#arriere'); g.wait_for_timeout(300); t('retour garde le thème ouvert',g.locator('.theme-cat >> nth=1').get_attribute('open') is not None)
+    go('accueil'); t('pas de retour à la racine',g.is_hidden('#arriere'))
     # hors connexion
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
     c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)
