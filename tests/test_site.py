@@ -84,6 +84,10 @@ try:
     go('sauvegarde'); large('sauvegarde')
     t('sauvegarde restaurée',g.evaluate("(()=>{const x=P.exporter(), n=Object.keys(P.stats.get().q).length; P.store.effacer(); P.importer(x); return n>0 && Object.keys(P.stats.get().q).length===n})()"))
     t('fichier étranger refusé',g.evaluate("(()=>{try{P.importer('{}');return false}catch(e){return true}})()"))
+    for h,o in [('accueil','accueil'),('apprendre','apprendre'),('examens','examens'),('profil','profil'),('badges','profil'),('panneaux','apprendre')]:
+        go(h); t('onglet '+h,g.get_attribute('.onglets a[aria-current]','href')=='#/'+o)
+    go('profil'); t('profil complet',g.locator('.lignes a').count()==10); large('profil')
+    t('4 onglets sans menu',g.locator('.onglets a').count()==4 and g.locator('#burger').count()==0)
     # hors connexion
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
     c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)

@@ -114,3 +114,21 @@ footer{padding:1.5rem 1.1rem 2rem;text-align:center;line-height:1.6}
 .badges{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.7rem}.badges li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem;margin:0}.badges li:not(.obtenu) .embleme{filter:grayscale(1);opacity:.45}.embleme{font-size:2.2rem}.badges progress{width:100%}
 #maj{position:fixed;left:.8rem;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));display:flex;gap:.8rem;align-items:center;justify-content:space-between;background:#0b1f3a;color:#fff;padding:.8rem 1rem;border-radius:1rem;z-index:50;box-shadow:0 6px 20px #0006}
 .qr{width:min(15rem,80%);height:auto;background:#fff;padding:.6rem;border-radius:.8rem}.signaler{font-size:.85rem}.signalement code{overflow-wrap:anywhere}
+
+/* Navigation unifiée : quatre onglets */
+.commandes{margin-left:auto}
+.onglets{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:var(--nuit);padding:.35rem .25rem calc(.35rem + env(safe-area-inset-bottom))}
+.onglets a{display:flex;flex-direction:column;align-items:center;gap:.15rem;color:#c5d0e6;text-decoration:none;font-size:.75rem;padding:.4rem 0;border-radius:.7rem;min-width:0}
+.onglets a[aria-current]{color:#fff;background:#ffffff1f;font-weight:700}.onglets svg{width:1.4rem;height:1.4rem}
+@media(min-width:48rem){.onglets{left:50%;right:auto;transform:translateX(-50%);width:32rem;border-radius:1rem 1rem 0 0}}
+body{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+body:has(#chrono){padding-bottom:0}body:has(#chrono) .onglets{display:none}
+body:not([data-vue=accueil]):not([data-vue=profil]) footer{display:none}
+#maj{bottom:calc(5rem + env(safe-area-inset-bottom))}
+.lignes{list-style:none;padding:0;margin:1rem 0;border:1px solid var(--bord);border-radius:1rem;overflow:hidden}
+.lignes li{margin:0}.lignes li+li{border-top:1px solid var(--bord)}
+.lignes a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem;text-decoration:none;color:inherit}
+.lignes a::after{content:"›";opacity:.5;font-size:1.3rem;line-height:1}.lignes b{flex:1}.lignes span{opacity:.7;font-size:.9rem}
+.voix:not(.active) button:not([data-v=lire]){display:none}[data-mode=aveugle] .voix button:not([data-v=lire]){display:flex}
+.outils{grid-template-columns:1fr}summary{cursor:pointer;font-weight:700;padding:.9rem 0}
+.hero.jour .grand{margin-top:1.4rem}

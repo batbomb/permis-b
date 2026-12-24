@@ -33,11 +33,6 @@ P.preparation = () => {
 P.joursAvantExamen = () => { const v=P.store.lire('dateExamen',''); if(!v) return null; return Math.round((new Date(v+'T00:00')-new Date(P.jour()+'T00:00'))/864e5); };
 P.texteRebours = () => { const n=P.joursAvantExamen(); if(n==null||n<0) return ''; return n===0 ? L('Votre examen est aujourd\'hui. Bonne chance !','Je examen is vandaag. Veel succes!') : L(`Examen dans ${n} jour${n>1?'s':''}`,`Examen over ${n} dag${n>1?'en':''}`); };
 
-P.blocAccueil = () => { const s=P.seance.serie(), r=P.texteRebours();
-  return `<section class="carte jour">${r?`<p class="rebours">${r}</p>`:''}<a class="bouton principal grand" href="#/serie/jour">${L('Séance du jour : 10 questions','Sessie van de dag: 10 vragen')}</a>
-  ${s?`<p>🔥 ${L(`${s} jour${s>1?'s':''} d'affilée`,`${s} dag${s>1?'en':''} op rij`)}</p>`:''}
-  <div class="actions"><a class="bouton" href="#/pret">${L('Suis-je prêt ?','Ben ik klaar?')}</a><a class="bouton" href="#/cours">${L('Fiches de révision','Samenvattingen')}</a><a class="bouton" href="#/jeu">${L('Jeu des panneaux','Bordenspel')}</a><a class="bouton" href="#/defi">${L('Défi 3 vies','3-levens-uitdaging')}</a><a class="bouton" href="#/badges">${L('Mes badges','Mijn badges')}</a><a class="bouton" href="#/partager">${L('Partager','Delen')}</a></div></section>`; };
-
 P.vues = {
   pret(){
     const p=P.preparation(), d=P.store.lire('dateExamen','');
@@ -50,11 +45,11 @@ P.vues = {
   },
   cours(a){
     const c=P.data.categories.find(x=>x.id===+a);
-    if(!c){ page(L('Fiches de révision','Samenvattingen'),`<ul class="categories">${P.data.categories.map(c=>`<li><a href="#/cours/${c.id}"><b>${E(c.nom)}</b></a></li>`).join('')}</ul>`); return; }
+    if(!c){ location.replace('#/apprendre'); return; }
     const qs=P.data.questions.filter(q=>q.cat===c.id), sit=qs.filter(q=>q.type!=='panneau');
     const ids=new Set(qs.filter(q=>q.type==='panneau').map(q=>q.panneau)), pans=P.data.panneaux.filter(p=>ids.has(p.id));
-    page(c.nom,`<div class="actions"><a class="bouton principal" href="#/serie/cat/${c.id}">${L('S\'entraîner','Oefenen')}</a><a class="bouton" href="#/cours">${L('Toutes les fiches','Alle samenvattingen')}</a></div>
-    ${sit.length?`<h2>${L('À retenir','Onthouden')}</h2><ul class="retenir">${sit.map(q=>`<li class="carte"><p><b>${E(q.enonce)}</b></p><p class="bonne">✓ ${E(q.reponses[q.correcte])}</p><p>${E(q.explication)}</p></li>`).join('')}</ul>${P.barreVoix()}`:''}
+    page(c.nom,`<div class="actions"><a class="bouton principal grand" href="#/serie/cat/${c.id}">${L('S\'entraîner','Oefenen')}</a></div>
+    ${sit.length?`<details><summary>${L('À retenir','Onthouden')} (${sit.length})</summary><ul class="retenir">${sit.map(q=>`<li class="carte"><p><b>${E(q.enonce)}</b></p><p class="bonne">✓ ${E(q.reponses[q.correcte])}</p><p>${E(q.explication)}</p></li>`).join('')}</ul>${P.barreVoix()}</details>`:''}
     ${pans.length?`<h2>${L('Les panneaux','De borden')}</h2><ul class="mini">${pans.map(p=>`<li><a href="#/panneau/${encodeURIComponent(p.id)}"><img src="assets/signs/${p.id}.svg" alt="" loading="lazy"><span>${E(p.nom)}</span></a></li>`).join('')}</ul>`:''}`);
     P.texteCourant=sit.map(q=>`${q.enonce} ${q.reponses[q.correcte]}. ${q.explication}`).join(' ');
   },

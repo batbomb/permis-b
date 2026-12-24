@@ -4,22 +4,29 @@ const main=document.getElementById('contenu');
 const E=P.esc;
 const page=(titre,html)=>{ main.innerHTML=`<h1 tabindex="-1">${titre}</h1>${html}`; P.texteCourant=titre+'. '+[...main.querySelectorAll('p,li')].slice(0,12).map(x=>x.textContent).join('. '); };
 P.ui={page, E, main};
+// Liste de liens, la seule forme de navigation à l'intérieur des pages.
+const lignes=l=>`<ul class="lignes">${l.map(([h,t,d])=>`<li><a href="#/${h}"><b>${t}</b>${d?`<span>${d}</span>`:''}</a></li>`).join('')}</ul>`;
+P.ui.lignes=lignes;
 
 function accueil(){
-  const g=P.stats.global(), nb=P.data.questions.filter(q=>q.type==='situation').length, np=P.data.panneaux.length;
-  page('Permis Go',`<section class="hero"><p class="accroche">${L('Votre théorie,','Jouw theorie,')}<br><em>${L('en toute confiance.','met vertrouwen.')}</em></p><p class="sous">${L('Gratuit, sans compte, même hors connexion.','Gratis, zonder account, ook offline.')}</p>
-  <svg class="route" viewBox="0 0 320 90" aria-hidden="true"><path d="M0 90L130 8h60l130 82z" fill="#26344f"/><path d="M160 12v10M160 32v16M160 60v30" stroke="#fff" stroke-width="4"/><circle cx="62" cy="30" r="16" fill="#fff" stroke="#e11d2e" stroke-width="6"/><path d="M62 46v30M260 40v36" stroke="#8fa3c4" stroke-width="4"/><path d="M260 8l22 36h-44z" fill="#fff" stroke="#e11d2e" stroke-width="5" stroke-linejoin="round"/></svg>
-  <a class="bouton principal grand" href="#/apprendre">${L('Commencer à apprendre','Begin met leren')}</a></section>
-  ${P.blocAccueil()}
-  <div class="tuiles">${[['examens','examen',L('Examen blanc','Proefexamen'),L('50 questions, 41 pour réussir','50 vragen, 41 om te slagen')],['panneaux','panneau',np+L(' panneaux',' borden'),L('Catalogue illustré','Geïllustreerde catalogus')],['questions','liste',P.data.questions.length+L(' questions',' vragen'),nb+L(' situations et ',' situaties en ')+np+L(' sur les panneaux',' over borden')],['accessibilite','acces',L('Accessibilité','Toegankelijkheid'),L('Voix, grand texte, dyslexie','Stem, grote tekst, dyslexie')]].map(([h,i,t,d])=>`<a href="#/${h}">${P.icone(i)}<b>${t}</b><span>${d}</span></a>`).join('')}</div>
-  ${g.reponses?`<p>${L(`Vous avez répondu ${g.reponses} fois, avec ${g.pct} % de bonnes réponses.`,`Je hebt ${g.reponses} keer geantwoord, met ${g.pct} % juiste antwoorden.`)} <a href="#/resultats">${L('Voir ma progression','Mijn vooruitgang bekijken')}</a></p>`:''}
-  <a class="bouton merci-lien" href="#/merci">⭐ ${L('Remercier Adil','Adil bedanken')}</a>
-  <p class="note">${L('Questions d\'entraînement originales : ce ne sont pas des questions officielles d\'examen. Ce site n\'est lié à aucune autorité ni à aucun centre d\'examen.','Eigen oefenvragen: dit zijn geen officiële examenvragen. Deze site is niet verbonden aan een overheid of examencentrum.')}</p>`);
+  const s=P.seance.serie(), r=P.texteRebours(), p=P.preparation();
+  page('Permis Go',`<section class="hero jour"><p class="accroche">${L('Votre théorie,','Jouw theorie,')}<br><em>${L('en toute confiance.','met vertrouwen.')}</em></p>
+  ${r?`<p class="rebours">${r}</p>`:''}<a class="bouton principal grand" href="#/serie/jour">${L('Séance du jour : 10 questions','Sessie van de dag: 10 vragen')}</a>
+  ${s?`<p class="sous">🔥 ${L(`${s} jour${s>1?'s':''} d'affilée`,`${s} dag${s>1?'en':''} op rij`)}</p>`:''}</section>
+  ${lignes([['pret',L('Suis-je prêt ?','Ben ik klaar?'),p.ok+' / 3'],['examens',L('Examen blanc','Proefexamen'),L('50 questions','50 vragen')]])}
+  <p class="note">${L('Gratuit, sans compte, même hors connexion. Questions originales, non officielles.','Gratis, zonder account, ook offline. Eigen vragen, niet officieel.')}</p>`);
 }
 
 function apprendre(){
-  page(L('Apprendre','Leren'),`<div class="actions"><a class="bouton principal" href="#/serie/tout">${L('Toutes les matières mélangées','Alle onderwerpen gemengd')}</a><a class="bouton" href="#/serie/progressif">${L('Difficulté progressive','Oplopende moeilijkheid')}</a><a class="bouton" href="#/serie/erreurs">${L('Revoir mes erreurs','Mijn fouten herhalen')}</a></div>
-  <ul class="categories">${P.data.categories.map(c=>{ const s=P.stats.categorie(c.id); return `<li><a href="#/serie/cat/${c.id}"><b>${E(c.nom)}</b><span>${s.vues}/${s.total} ${L('vues','gezien')}${s.vues?' · '+s.pct+L(' % justes',' % juist'):''}${s.maitrisee?L(' · ✅ maîtrisée',' · ✅ beheerst'):''}</span><progress max="${s.total}" value="${s.justes}" aria-hidden="true"></progress></a></li>`; }).join('')}</ul>`);
+  page(L('Apprendre','Leren'),`${lignes([['serie/tout',L('20 questions mélangées','20 gemengde vragen')],['panneaux',L('Les panneaux','De verkeersborden')],['jeu',L('Jeu des panneaux','Bordenspel')],['defi',L('Défi 3 vies','3-levens-uitdaging')]])}
+  <h2>${L('Par catégorie','Per categorie')}</h2><ul class="categories">${P.data.categories.map(c=>{ const s=P.stats.categorie(c.id); return `<li><a href="#/cours/${c.id}"><b>${E(c.nom)}</b><span>${s.vues}/${s.total} ${L('vues','gezien')}${s.vues?' · '+s.pct+L(' % justes',' % juist'):''}${s.maitrisee?L(' · ✅ maîtrisée',' · ✅ beheerst'):''}</span><progress max="${s.total}" value="${s.justes}" aria-hidden="true"></progress></a></li>`; }).join('')}</ul>`);
+}
+
+function profil(){
+  const s=P.stats.get(), b=P.badges();
+  page(L('Profil','Profiel'),`<h2>${L('Ma progression','Mijn vooruitgang')}</h2>${lignes([['resultats',L('Mes résultats','Mijn resultaten')],['serie/erreurs',L('Revoir mes erreurs','Mijn fouten herhalen'),P.stats.erreurs().length],['favoris',L('Mes favoris','Mijn favorieten'),s.favoris.length],['badges',L('Mes badges','Mijn badges'),b.filter(x=>x.ok).length+' / '+b.length]])}
+  <h2>${L('Réglages','Instellingen')}</h2>${lignes([['parametres',L('Affichage et voix','Weergave en stem')],['accessibilite',L('Accessibilité','Toegankelijkheid')],['sauvegarde',L('Sauvegarde','Back-up')]])}
+  <h2>${L('Aussi','Ook')}</h2>${lignes([['questions',L('Toutes les questions','Alle vragen')],['partager',L('Partager l\'application','De app delen')],['merci',L('⭐ Remercier Adil','⭐ Adil bedanken')]])}`);
 }
 
 let serie=null;
@@ -46,7 +53,7 @@ function question(){
   <article class="carte">${P.media(q)}<h2>${E(q.enonce)}</h2><div class="reponses" role="group" aria-label="${L('Réponses','Antwoorden')}">${ordre.map((r,i)=>`<button class="rep" data-r="${r}"><b>${i+1}</b> ${E(q.reponses[r])}</button>`).join('')}</div>
   <div id="retour"></div>
   <button id="suivant" class="principal grand" hidden>${L('Question suivante','Volgende vraag')}</button>
-  <div class="outils"><button id="fav" aria-pressed="${fav}">${P.icone('etoile')}<span>${fav?L('En favori','Favoriet'):L('Favori','Bewaren')}</span></button><button id="melanger">${P.icone('melanger')}<span>${L('Mélanger','Schudden')}</span></button></div>${P.barreVoix()}</article>`;
+  <div class="outils"><button id="fav" aria-pressed="${fav}">${P.icone('etoile')}<span>${fav?L('En favori','Favoriet'):L('Favori','Bewaren')}</span></button></div>${P.barreVoix()}</article>`;
   P.texteCourant=P.texteQuestion(q,ordre);
   main.querySelectorAll('.rep').forEach(b=>b.onclick=()=>{
     if(b.getAttribute('aria-disabled')) return;
@@ -60,7 +67,6 @@ function question(){
   });
   document.getElementById('suivant').onclick=()=>{ P.voix.stop(); s.i++; question(); };
   document.getElementById('fav').onclick=ev=>{ const on=P.stats.favori(q.id); const b=ev.currentTarget; b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=on?L('En favori','Favoriet'):L('Favori','Bewaren'); };
-  document.getElementById('melanger').onclick=()=>{ s.qs=s.qs.slice(0,s.i).concat(P.melanger(s.qs.slice(s.i))); question(); };
   focus(); if(P.prefs.auto) P.voix.lire(P.texteCourant);
 }
 function focus(){ const h=main.querySelector('h1'); if(h) h.focus({preventScroll:true}); window.scrollTo(0,0); }
@@ -101,7 +107,7 @@ function examens(){
   <p class="note">Regels voor Vlaanderen (en de gemeenschappelijke Belgische puntentelling). De exacte samenstelling van een echt examen (aantal zware vragen en borden) wordt niet nagebootst: hier 8 zware vragen en 10 borden.</p>`)}
   ${P.prefs.sansChrono?L('<p><strong>Entraînement adapté activé : sans chronomètre. Ce n\'est pas la condition officielle.</strong></p>','<p><strong>Aangepaste oefening: zonder timer. Dit is niet de officiële voorwaarde.</strong></p>'):''}
   <button class="principal grand" id="go">${L('Commencer un examen','Start een examen')}</button></div>
-  <h2>${L('Historique','Geschiedenis')}</h2>${historique(h)}`);
+  ${lignes([['pret',L('Suis-je prêt ?','Ben ik klaar?')],['resultats',L('Mes résultats','Mijn resultaten')]])}<h2>${L('Historique','Geschiedenis')}</h2>${historique(h)}`);
   document.getElementById('go').onclick=()=>P.examen.demarrer();
 }
 const historique=h=>h.length?`<ul class="liste">${h.map(e=>`<li><span>${new Date(e.date).toLocaleString(L('fr-BE','nl-BE'))} : <strong>${e.score}/50</strong> ${e.reussi?L('✅ réussi','✅ geslaagd'):L('❌ échec','❌ niet geslaagd')} (${e.graves} ${L('grave(s)','zware')})${e.adapte?L(' · sans chrono',' · zonder timer'):''}</span></li>`).join('')}</ul>`:L('<p>Aucun examen pour le moment.</p>','<p>Nog geen examen.</p>');
@@ -163,8 +169,9 @@ function merci(){
 
 // Langue et thème
 function statique(){
+  document.querySelectorAll('.onglets a').forEach(a=>{ if(!a.dataset.fr) a.dataset.fr=a.textContent; a.innerHTML=P.icone(a.dataset.ic)+`<span>${L(a.dataset.fr,a.dataset.nl)}</span>`; });
   document.documentElement.lang=L('fr-BE','nl-BE');
-  document.querySelectorAll('[data-nl]').forEach(el=>{ if(!el.dataset.fr) el.dataset.fr=el.innerHTML; el.innerHTML=L(el.dataset.fr,el.dataset.nl); });
+  document.querySelectorAll('[data-nl]:not([data-ic])').forEach(el=>{ if(!el.dataset.fr) el.dataset.fr=el.innerHTML; el.innerHTML=L(el.dataset.fr,el.dataset.nl); });
   const b=document.getElementById('langue'); b.textContent=L('NL','FR'); b.setAttribute('aria-label',L('Nederlands','Français')); b.lang=L('nl','fr');
   const s=document.documentElement.dataset.theme==='sombre';
   const t=document.getElementById('theme'); t.innerHTML=P.icone(s?'soleil':'lune'); t.setAttribute('aria-label',s?L('Passer au thème clair','Licht thema'):L('Passer au thème sombre','Donker thema'));
@@ -179,16 +186,18 @@ async function changerLangue(){
 P.router=function(){
   const [r='accueil',a,b]=location.hash.replace(/^#\/?/,'').split('/');
   P.examen.arreter(); P.voix.stop(); document.getElementById('loupe').close();
-  const vues={merci,accueil,apprendre,questions:banque,panneaux,examens,resultats,favoris,accessibilite,parametres};
+  const vues={profil,merci,accueil,apprendre,questions:banque,panneaux,examens,resultats,favoris,accessibilite,parametres};
   if(r==='serie') demarrerSerie(a,b); else { if(r==='panneau') fiche(a); else if(P.vues[r]) P.vues[r](a); else (vues[r]||accueil)(); focus(); }
-  document.querySelectorAll('nav.menu a').forEach(x=>{ const on=x.getAttribute('href')==='#/'+(r==='panneau'?'panneaux':r==='serie'?'apprendre':r||'accueil'); on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'); });
-  document.getElementById('menu').classList.remove('ouvert'); document.getElementById('burger').setAttribute('aria-expanded','false');
+  const vue=r||'accueil';
+  const onglet=(vue==='accueil'||(vue==='serie'&&a==='jour'))?'accueil':['apprendre','serie','panneaux','panneau','jeu','defi','cours'].includes(vue)&&a!=='erreurs'&&a!=='favoris'?'apprendre':['examens','pret'].includes(vue)?'examens':'profil';
+  document.querySelectorAll('.onglets a').forEach(x=>{ x.getAttribute('href')==='#/'+onglet?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'); });
+  document.body.dataset.vue=vue;
   document.title=(main.querySelector('h1')?.textContent||L('Accueil','Start'))+' · Permis Go';
 };
 
 document.addEventListener('click',ev=>{
   const z=ev.target.closest('[data-zoom]'); if(z){ const d=document.getElementById('loupe'); d.querySelector('img').src=z.dataset.zoom; d.querySelector('img').alt=z.dataset.desc; d.querySelector('p').textContent=z.dataset.desc; d.showModal(); }
-  const v=ev.target.closest('[data-v]'); if(v){ const a=v.dataset.v; if(a==='lire') P.voix.lire(P.texteCourant); else P.voix[a](); }
+  const v=ev.target.closest('[data-v]'); if(v){ const a=v.dataset.v; if(a==='lire'){ v.closest('.voix')?.classList.add('active'); P.voix.lire(P.texteCourant); } else P.voix[a](); }
   const l=ev.target.closest('a[href^="#/"]');
   if(l && P.examen.e && !confirm(L('Abandonner l\'examen en cours ?','Het lopende examen stoppen?'))){ ev.preventDefault(); return; }
   if(l && l.getAttribute('href')===location.hash) P.router();
@@ -201,7 +210,6 @@ document.addEventListener('keydown',ev=>{
   else if(k==='l') P.voix.lire(P.texteCourant); else if(k==='p') P.voix.enPause?P.voix.reprendre():P.voix.pause();
   else if(k==='r') P.voix.repeter(); else if(k==='s'||k==='escape') P.voix.stop();
 });
-document.getElementById('burger').onclick=ev=>{ const o=document.getElementById('menu').classList.toggle('ouvert'); ev.currentTarget.setAttribute('aria-expanded',o); };
 document.getElementById('fermer-son').onclick=()=>{ document.getElementById('aide-son').hidden=true; };
 document.addEventListener('click',ev=>{ if(ev.target.closest('[data-mode],#raz')) setTimeout(statique,0); });
 if(P.voix.dispo) speechSynthesis.onvoiceschanged=()=>{ if(location.hash==='#/parametres'){ const s=main.querySelector('[data-p=voixNom]'); if(s && s.options.length===1) P.voix.liste().forEach(v=>s.add(new Option(v.name+' ('+v.lang+')',v.name))); } };
