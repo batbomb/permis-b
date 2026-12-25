@@ -103,7 +103,7 @@ try:
     g.evaluate("document.querySelectorAll('.confetti').forEach(x=>x.remove()); P.prefs.animations=false; P.fete()"); t('animations coupées',g.locator('.confetti').count()==0)
     go('accueil'); t('scène animée et icônes',g.locator('.scene').count()==1 and g.locator('.lignes .puce').count()==2)
     g.evaluate("P.prefs.animations=true"); go('accueil'); g.locator('.hero .grand').dispatch_event('pointerdown'); t('onde au clic',g.locator('.onde').count()==1)
-    go('serie/cat/10'); g.click('.zoom'); g.evaluate("location.hash='#/accueil'"); g.wait_for_timeout(300); t('loupe fermée au retour',not g.evaluate("document.getElementById('loupe').open"))
+    go('serie/une/'+g.evaluate("P.data.questions.find(q=>q.illustration).id")); g.click('.zoom'); g.evaluate("location.hash='#/accueil'"); g.wait_for_timeout(300); t('loupe fermée au retour',not g.evaluate("document.getElementById('loupe').open"))
     # hors connexion
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(2500)
     c.set_offline(True); srv.terminate(); g.reload(); g.wait_for_selector('main h1'); go('panneaux'); g.wait_for_timeout(1500)
